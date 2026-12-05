@@ -463,6 +463,20 @@
       white-space: nowrap;
     }
 
+    .circle-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--po-color);
+      background-color: var(--accent-blue-light);
+      border: 1px solid var(--accent-blue-border);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
     /* Clean 2-Tab Method Switcher inside Multi-Method Card (No "All" tab) */
     .card-method-tabs {
       display: grid;
@@ -962,6 +976,137 @@
       background-color: var(--card-bg);
     }
 
+    /* Pour-Over Circles & Blue Bottle Schedule Panel */
+    .po-section {
+      background-color: var(--accent-blue-light);
+      border: 1px solid var(--accent-blue-border);
+      border-radius: 10px;
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .po-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--po-color);
+    }
+
+    .po-circles-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .circle-chip-group {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .circle-chip-btn {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-blue-border);
+      background-color: var(--card-bg);
+      color: var(--po-color);
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .circle-chip-btn.active {
+      background-color: var(--po-color);
+      color: #ffffff;
+      border-color: var(--po-color);
+    }
+
+    .po-circles-input-wrap {
+      position: relative;
+      width: 90px;
+    }
+
+    .po-circles-input-wrap input {
+      padding: 5px 28px 5px 18px;
+      font-size: 0.84rem;
+      background-color: var(--card-bg);
+    }
+
+    .po-circles-prefix {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--po-color);
+      font-size: 0.8rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .po-dial-helper {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.35;
+    }
+
+    .po-schedule-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .po-section input[type="text"] {
+      background-color: var(--card-bg);
+      font-size: 0.82rem;
+    }
+
+    .bb-guide-details {
+      background-color: var(--card-bg);
+      border: 1px solid var(--accent-blue-border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .bb-guide-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--po-color);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .bb-guide-details summary::-webkit-details-marker { display: none; }
+
+    .bb-guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border-subtle);
+      line-height: 1.4;
+    }
+
+    .bb-guide-step strong {
+      color: var(--text-primary);
+    }
+
     .form-group {
       display: flex;
       flex-direction: column;
@@ -1380,6 +1525,36 @@
           </div>
         </div>
 
+        <div id="addPoSection" class="po-section">
+          <input type="hidden" id="addFullTurns" value="">
+          <div class="po-section-head">
+            <span>Full Turns Coarser (before stopping at Grind)</span>
+            <span id="addPoEspRef" style="font-weight:600;color:var(--text-muted);"></span>
+          </div>
+          <div class="circle-chip-group" id="addTurnChips">
+            <button type="button" class="circle-chip-btn" data-turns="0">+0</button>
+            <button type="button" class="circle-chip-btn" data-turns="1">+1 turn</button>
+            <button type="button" class="circle-chip-btn" data-turns="2">+2 turns</button>
+            <button type="button" class="circle-chip-btn" data-turns="3">+3 turns</button>
+            <button type="button" class="circle-chip-btn" data-turns="4">+4 turns</button>
+          </div>
+          <div id="addPoDialHelper" class="po-dial-helper"></div>
+          <div class="form-group">
+            <div class="po-schedule-head">
+              <label for="addPourSchedule" style="font-size:0.74rem;color:var(--text-secondary);">Blue Bottle Pour Schedule (optional)</label>
+              <button type="button" id="addAutoBbScheduleBtn" class="target-btn" style="font-size:0.72rem;">↻ Auto Blue Bottle</button>
+            </div>
+            <input type="text" id="addPourSchedule" placeholder="Bloom 50g (0:40) → 130g (1:10) → 210g (1:40) → 290g">
+          </div>
+          <details class="bb-guide-details">
+            <summary>
+              <span id="addBbGuideTitle">Blue Bottle Dripper Guide (18g → 290g)</span>
+              <span style="font-size:0.68rem;">▾</span>
+            </summary>
+            <div id="addBbGuideSteps" class="bb-guide-steps"></div>
+          </details>
+        </div>
+
         <div class="form-group">
           <label for="brewComments" id="addNotesLabel">Latte Notes &amp; Next Adjustments</label>
           <textarea id="brewComments" rows="2" placeholder="Balanced sweetness? Grind finer/coarser next time?"></textarea>
@@ -1472,6 +1647,36 @@
           </div>
         </div>
 
+        <div id="editPoSection" class="po-section">
+          <input type="hidden" id="editFullTurns" value="">
+          <div class="po-section-head">
+            <span>Full Turns Coarser (before stopping at Grind)</span>
+            <span id="editPoEspRef" style="font-weight:600;color:var(--text-muted);"></span>
+          </div>
+          <div class="circle-chip-group" id="editTurnChips">
+            <button type="button" class="circle-chip-btn" data-turns="0">+0</button>
+            <button type="button" class="circle-chip-btn" data-turns="1">+1 turn</button>
+            <button type="button" class="circle-chip-btn" data-turns="2">+2 turns</button>
+            <button type="button" class="circle-chip-btn" data-turns="3">+3 turns</button>
+            <button type="button" class="circle-chip-btn" data-turns="4">+4 turns</button>
+          </div>
+          <div id="editPoDialHelper" class="po-dial-helper"></div>
+          <div class="form-group">
+            <div class="po-schedule-head">
+              <label for="editPourSchedule" style="font-size:0.74rem;color:var(--text-secondary);">Blue Bottle Pour Schedule (optional)</label>
+              <button type="button" id="editAutoBbScheduleBtn" class="target-btn" style="font-size:0.72rem;">↻ Auto Blue Bottle</button>
+            </div>
+            <input type="text" id="editPourSchedule" placeholder="Bloom 50g (0:40) → 130g (1:10) → 210g (1:40) → 290g">
+          </div>
+          <details class="bb-guide-details">
+            <summary>
+              <span id="editBbGuideTitle">Blue Bottle Dripper Guide</span>
+              <span style="font-size:0.68rem;">▾</span>
+            </summary>
+            <div id="editBbGuideSteps" class="bb-guide-steps"></div>
+          </details>
+        </div>
+
         <div class="form-group">
           <label for="editBrewComments" id="editNotesLabel">Notes</label>
           <textarea id="editBrewComments" rows="3"></textarea>
@@ -1560,7 +1765,7 @@
         </div>
       </div>
 
-      <div class="settings-version">Coffee Journal · v2.1</div>
+      <div class="settings-version">Coffee Journal · v2.3</div>
     </div>
   </div>
 
@@ -1933,6 +2138,212 @@
         return '';
       }
 
+      // --- Pour-Over Grinder Circles (30 clicks per full circle on 0..9'2 dial) & Blue Bottle Schedule ---
+
+      function grindToTicks(grindStr) {
+        if (!grindStr) return null;
+        const m = String(grindStr).trim().match(/^([0-9])(?:'([0-2])?)?$/);
+        if (!m) return null;
+        return parseInt(m[1], 10) * 3 + (m[2] ? parseInt(m[2], 10) : 0);
+      }
+
+      function ticksToGrind(ticks) {
+        const mod = ((Math.round(ticks) % 30) + 30) % 30;
+        const whole = Math.floor(mod / 3);
+        const sub = mod % 3;
+        return sub === 0 ? `${whole}` : `${whole}'${sub}`;
+      }
+
+      function computePouroverGrindFromCircles(espGrind, circles) {
+        const baseTicks = grindToTicks(espGrind);
+        const c = parseFloat(circles);
+        if (baseTicks === null || isNaN(c) || c <= 0) return null;
+        return ticksToGrind(baseTicks + Math.round(c * 30));
+      }
+
+      function getCoffeeEspressoRefGrind(coffee) {
+        if (!coffee) return null;
+        const targets = getTargetRecipes(coffee);
+        if (targets.espresso) {
+          const m = targets.espresso.match(/^([0-9](?:'[0-2]?)?)\s*,/);
+          if (m && grindToTicks(m[1]) !== null) return m[1];
+        }
+        if (Array.isArray(coffee.brews)) {
+          const espBrew = coffee.brews.find(b => inferBrewMethod(b) === 'espresso' && grindToTicks(b.grind) !== null);
+          if (espBrew) return espBrew.grind;
+        }
+        return null;
+      }
+
+      function computeDeltaFromEsp(espGrind, endGrind, fullTurns) {
+        const espT = grindToTicks(espGrind);
+        const endT = grindToTicks(endGrind);
+        const t = parseInt(fullTurns, 10);
+        if (espT === null || endT === null || isNaN(t) || t < 0) return null;
+        const partial = (endT - espT + 30) % 30;
+        const totalClicks = t * 30 + partial;
+        return {
+          clicks: totalClicks,
+          circles: (totalClicks / 30).toFixed(1)
+        };
+      }
+
+      function formatTurnsBadgeText(fullTurns) {
+        const t = parseInt(fullTurns, 10);
+        if (isNaN(t) || t <= 0) return '';
+        return t === 1 ? '+1 turn' : `+${t} turns`;
+      }
+
+      /**
+       * Non-destructive back-support parser for Pour-Over logs:
+       * Reads structured fullTurns (integer) & pourSchedule if stored, falls back to any
+       * legacy grindCircles or comments like "2.8 circles back from espresso settings."
+       */
+      function parsePouroverDetails(brew) {
+        const rawNotes = String((brew && brew.comments) || '').trim();
+        const hasStructuredTurns = brew && brew.fullTurns !== undefined && brew.fullTurns !== null && brew.fullTurns !== '';
+        const hasLegacyCircles = brew && brew.grindCircles !== undefined && brew.grindCircles !== null && brew.grindCircles !== '';
+        const hasStructuredSchedule = brew && typeof brew.pourSchedule === 'string' && brew.pourSchedule.trim();
+
+        if (hasStructuredTurns || hasLegacyCircles || hasStructuredSchedule) {
+          let turnsVal = null;
+          if (hasStructuredTurns) {
+            const n = parseInt(brew.fullTurns, 10);
+            if (!isNaN(n) && n >= 0) turnsVal = n;
+          } else if (hasLegacyCircles) {
+            const c = parseFloat(brew.grindCircles);
+            if (!isNaN(c) && c > 0) turnsVal = Math.floor(c);
+          }
+          return {
+            fullTurns: turnsVal,
+            pourSchedule: hasStructuredSchedule ? brew.pourSchedule.trim() : '',
+            mainNotes: rawNotes
+          };
+        }
+
+        if (!rawNotes) return { fullTurns: null, pourSchedule: '', mainNotes: '' };
+
+        const circleMatch = rawNotes.match(/(\d+(?:\.\d+)?)\s*(?:circles?|turns?)\s*(?:back|coarser|from\s*espresso)?/i);
+        const turns = circleMatch ? Math.floor(parseFloat(circleMatch[1])) : null;
+
+        let displayNotes = rawNotes;
+        if (turns !== null) {
+          const lines = rawNotes.split('\n').map(l => l.trim()).filter(Boolean);
+          const kept = lines.filter(l => !/^pour[\s-]?over\s*:\s*grind\s+\d+(?:\.\d+)?\s*circles?\s*back\s*from\s*espresso\s*settings?\.?$/i.test(l));
+          displayNotes = kept.join('\n').trim();
+        }
+
+        return {
+          fullTurns: turns,
+          pourSchedule: '',
+          mainNotes: displayNotes
+        };
+      }
+
+      function buildBlueBottleSchedule(doseVal, yieldVal) {
+        const d = parseFloat(doseVal);
+        const y = parseFloat(yieldVal);
+        const dose = (!isNaN(d) && d > 0) ? Math.round(d * 10) / 10 : 18;
+        const total = (!isNaN(y) && y > 0) ? Math.round(y) : 290;
+
+        let bloom, p1, p2, p3;
+        if (total === 290) {
+          bloom = 50; p1 = 130; p2 = 210; p3 = 290;
+        } else {
+          bloom = total >= 150 ? Math.round((total * 50 / 290) / 5) * 5 : Math.max(15, Math.round(total * 50 / 290));
+          const step = Math.round((total - bloom) / 3);
+          p1 = bloom + step;
+          p2 = bloom + step * 2;
+          p3 = total;
+        }
+        const add1 = p1 - bloom;
+        const add2 = p2 - p1;
+        const add3 = p3 - p2;
+
+        return {
+          dose,
+          total: p3,
+          bloom,
+          p1,
+          p2,
+          p3,
+          summary: `Bloom ${bloom}g (0:40) → ${p1}g (1:10) → ${p2}g (1:40) → ${p3}g`,
+          steps: [
+            { title: 'Prep dry', body: `Add ${dose}g coffee into dry filter and shake gently to flatten the bed.` },
+            { title: 'Bloom (0:00–0:40)', body: `Pour ${bloom}g from center in 10s (3 laps out, 3 laps in), then wait.` },
+            { title: 'Pour 1 (0:40)', body: `Spiral out to ruffles & back in 10s (+${add1}g) until scale hits ${p1}g.` },
+            { title: 'Pour 2 (1:10)', body: `Repeat steady 10s spiral out & in (+${add2}g) to reach ${p2}g.` },
+            { title: 'Pour 3 (1:40)', body: `Spiral in final +${add3}g to hit ${p3}g, letting it drain by 2:30–3:00.` }
+          ]
+        };
+      }
+
+      function renderBlueBottleGuide(prefix) {
+        const isAdd = prefix === 'add';
+        const dose = document.getElementById(isAdd ? 'doseVal' : 'editDoseVal').value;
+        const yieldOut = document.getElementById(isAdd ? 'yieldVal' : 'editYieldVal').value;
+        const sched = buildBlueBottleSchedule(dose, yieldOut);
+
+        const titleEl = document.getElementById(isAdd ? 'addBbGuideTitle' : 'editBbGuideTitle');
+        const stepsEl = document.getElementById(isAdd ? 'addBbGuideSteps' : 'editBbGuideSteps');
+        if (titleEl) titleEl.textContent = `Blue Bottle Dripper Guide (${sched.dose}g → ${sched.total}g)`;
+        if (stepsEl) {
+          stepsEl.replaceChildren();
+          sched.steps.forEach(st => {
+            const row = document.createElement('div');
+            row.className = 'bb-guide-step';
+            const strong = document.createElement('strong');
+            strong.textContent = `${st.title}: `;
+            row.appendChild(strong);
+            row.appendChild(document.createTextNode(st.body));
+            stepsEl.appendChild(row);
+          });
+        }
+      }
+
+      function updatePoDialHelper(prefix, coffee) {
+        const isAdd = prefix === 'add';
+        const turnsHidden = document.getElementById(isAdd ? 'addFullTurns' : 'editFullTurns');
+        const refEl = document.getElementById(isAdd ? 'addPoEspRef' : 'editPoEspRef');
+        const helperEl = document.getElementById(isAdd ? 'addPoDialHelper' : 'editPoDialHelper');
+        const chipsWrap = document.getElementById(isAdd ? 'addTurnChips' : 'editTurnChips');
+        const grindSel = isAdd ? grindSettingSelect : editGrindSettingSelect;
+
+        const turnsRaw = turnsHidden ? turnsHidden.value.trim() : '';
+        const turnsNum = turnsRaw === '' ? NaN : parseInt(turnsRaw, 10);
+        const endDial = grindSel ? grindSel.value : '';
+
+        if (chipsWrap) {
+          chipsWrap.querySelectorAll('.circle-chip-btn').forEach(btn => {
+            const bVal = parseInt(btn.dataset.turns, 10);
+            btn.classList.toggle('active', !isNaN(turnsNum) && bVal === turnsNum);
+          });
+        }
+
+        const espRef = getCoffeeEspressoRefGrind(coffee);
+        if (refEl) refEl.textContent = espRef ? `ESP ref: ${espRef}` : '';
+
+        if (!helperEl) return;
+
+        if (!isNaN(turnsNum) && turnsNum >= 0 && endDial) {
+          const turnWord = turnsNum === 1 ? '1 full turn' : `${turnsNum} full turns`;
+          if (espRef) {
+            const delta = computeDeltaFromEsp(espRef, endDial, turnsNum);
+            if (delta) {
+              helperEl.textContent = `From ESP ${espRef}: +${turnWord} → stop at ${endDial} (= ${delta.circles} circles · ${delta.clicks} clicks)`;
+              return;
+            }
+          }
+          helperEl.textContent = turnsNum === 0
+            ? `Same rotation → stop at ${endDial}`
+            : `Turn coarser +${turnWord}, then stop at ${endDial}`;
+        } else {
+          helperEl.textContent = espRef
+            ? `Pick your exact Grind above (${endDial || "2'1"}) + tap full turns coarser from ESP ${espRef}`
+            : `Pick your exact Grind above (${endDial || "2'1"}) + tap how many full turns coarser`;
+        }
+      }
+
       function getTargetRecipes(coffee) {
         if (coffee.targetRecipes && typeof coffee.targetRecipes === 'object') {
           return {
@@ -1968,7 +2379,7 @@
         const raw = String(rawText || '').trim();
         if (!raw) return { hasParams: false, notes: [] };
 
-        const re = /^([0-9]+(?:'[0-9]*)?)\s*,\s*(\d+(?:\.\d+)?g)\s*(?:to|→|->)\s*([\d.-]+g)(?:\s*\((1:[\d.]+)\))?(?:\s*,\s*(\d+:\d+|\d+(?:\.\d+)?s))?(?:\s*,\s*(\d+(?:\.\d+)?°C))?(?:\s*,\s*((?:Hot|Iced)\s+Latte(?:\s*·\s*\d+g)?|Straight))?(.*)$/is;
+        const re = /^([0-9]+(?:'[0-9]*)?)(?:\s*\(\+(\d+(?:\.\d+)?)\s*(?:turns?|c|circles?)\))?\s*,\s*(\d+(?:\.\d+)?g)\s*(?:to|→|->)\s*([\d.-]+g)(?:\s*\((1:[\d.]+)\))?(?:\s*,\s*(\d+:\d+|\d+(?:\.\d+)?s))?(?:\s*,\s*(\d+(?:\.\d+)?°C))?(?:\s*,\s*((?:Hot|Iced)\s+Latte(?:\s*·\s*\d+g)?|Straight))?(.*)$/is;
         const m = raw.match(re);
         if (!m) {
           return {
@@ -1978,25 +2389,26 @@
         }
 
         const grind = m[1].trim();
-        const doseYield = `${m[2]} → ${m[3]}`;
-        const ratio = m[4] ? m[4].trim() : '';
-        const time = m[5] ? formatBrewTimeDisplay(m[5].trim(), method) : '';
-        const temp = m[6] ? m[6].trim() : '';
-        const drinkBadge = m[7] ? m[7].trim() : '';
-        let rest = (m[8] || '').trim();
+        const turnsBadge = m[2] ? formatTurnsBadgeText(Math.floor(parseFloat(m[2]))) : '';
+        const doseYield = `${m[3]} → ${m[4]}`;
+        const ratio = m[5] ? m[5].trim() : '';
+        const time = m[6] ? formatBrewTimeDisplay(m[6].trim(), method) : '';
+        const temp = m[7] ? m[7].trim() : '';
+        const drinkBadge = m[8] ? m[8].trim() : '';
+        let rest = (m[9] || '').trim();
         rest = rest.replace(/^\.\s*/, '').trim();
 
         const notes = [];
         if (rest) {
           // Break clogged inline sections like ".)Espresso:" or "punchy. 1st +160g" onto clean lines
           const normalized = rest
-            .replace(/([.)!])\s*(?=(?:Espresso|Esp|Iced Latte|Hot Latte|Latte)\s*:)/gi, '$1\n')
+            .replace(/([.)!])\s*(?=(?:Espresso|Esp|Iced Latte|Hot Latte|Latte|Pours)\s*:)/gi, '$1\n')
             .replace(/\.\s+(?=1st\s+\+|2nd\s+(?:hot|ice))/gi, '.\n');
 
           normalized.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
             const clean = line.replace(/^[-•*]\s*/, '').trim();
             if (!clean) return;
-            const labelMatch = clean.match(/^(Espresso|Esp|Iced Latte|Hot Latte|Latte)\s*:\s*(.+)$/i);
+            const labelMatch = clean.match(/^(Espresso|Esp|Iced Latte|Hot Latte|Latte|Pours)\s*:\s*(.+)$/i);
             if (labelMatch) {
               const lbl = labelMatch[1].toLowerCase() === 'esp' ? 'Espresso' : labelMatch[1];
               notes.push({ label: lbl, text: labelMatch[2].trim() });
@@ -2009,6 +2421,7 @@
         return {
           hasParams: true,
           grind,
+          turnsBadge,
           doseYield,
           ratio,
           time,
@@ -2058,17 +2471,24 @@
         const roast = (coffee.roastLevel || 'Unknown').toLowerCase();
 
         if (method === 'pourover') {
-          if (roast === 'dark' || roast === 'medium-dark') {
-            return {
-              grind: "9'2", dose: 18, yield: 270, time: '2:45', temp: 89,
-              drinkStyle: '', milkGrams: null,
-              rationale: `Darker roast (${coffee.roastLevel}): cooler 89°C water and a 1:15 ratio prevent bitterness while keeping body round.`
-            };
-          }
+          const espRef = getCoffeeEspressoRefGrind(coffee);
+          const isDark = roast === 'dark' || roast === 'medium-dark';
+          const targetDial = espRef ? computePouroverGrindFromCircles(espRef, isDark ? 2.8 : 2.5) : "2'1";
+          const targetYield = isDark ? 270 : 290;
+          const sched = buildBlueBottleSchedule(18, targetYield);
           return {
-            grind: "9'2", dose: 18, yield: 285, time: '2:50', temp: 92,
-            drinkStyle: '', milkGrams: null,
-            rationale: `Calibrated to your TANAT Pour-Over logs (9'2, 1:15–1:16) with 92°C for ${coffee.roastLevel || 'light-medium'} clarity.`
+            grind: targetDial || "2'1",
+            fullTurns: 2,
+            pourSchedule: sched.summary,
+            dose: 18,
+            yield: targetYield,
+            time: isDark ? '2:40' : '2:45',
+            temp: isDark ? 90 : (roast === 'light' ? 94 : 92),
+            drinkStyle: '',
+            milkGrams: null,
+            rationale: espRef
+              ? `Blue Bottle 4-pour baseline scaled to 18g → ${targetYield}g: +2 full turns coarser from ESP ${espRef} stopping at ${targetDial}.`
+              : `Blue Bottle 18g → ${targetYield}g cafe schedule (+2 full turns, dial 2'1) tuned for ${coffee.roastLevel || 'light-medium'} roast.`
           };
         }
 
@@ -2135,17 +2555,21 @@
           .filter(Boolean)
           .join('\n');
 
+        const espRef = method === 'pourover' ? getCoffeeEspressoRefGrind(coffee) : null;
         const promptText = [
-          `You are a specialty coffee barista helping dial in a NEW coffee bag for ${method === 'pourover' ? 'Pour-Over' : 'Espresso'}.`,
+          `You are a specialty coffee barista helping dial in a NEW coffee bag for ${method === 'pourover' ? 'Pour-Over (Blue Bottle dripper)' : 'Espresso'}.`,
           `Coffee Name: ${coffee.name}`,
           `Roast Level: ${coffee.roastLevel || 'Unknown'}`,
-          `Grinder Dial Scale: 0 to 9 with 3 ticks per integer (0, 0'1, 0'2, 1, 1'1, 1'2, ... 9'2). Lower number = finer; higher = coarser.`,
+          `Grinder Dial Scale: 0 to 9 with 3 ticks per integer (0, 0'1, 0'2, 1, 1'1, 1'2, ... 9'2 = 30 clicks per full circle). Lower = finer; higher = coarser. Pour-over typically turns 2.0 to 3.0 full circles coarser from espresso, wrapping around the 0-9 dial.`,
+          espRef ? `This coffee's Espresso baseline grind is ${espRef}.` : '',
           historySummary ? `User's previously dialed-in ${method === 'pourover' ? 'Pour-Over' : 'Espresso'} recipes on this same grinder:\n${historySummary}` : '',
           `If a coffee bag photo is attached, read origin, process, variety, roast level, and tasting notes from the bag.`,
           `Return ONLY valid JSON with these exact keys:`,
-          `{"grind":"5'1","dose":18,"yield":42,"time":"28","temp":93,"drinkStyle":"hot_latte","milkGrams":160,"rationale":"1-2 concise sentences citing bag traits and user history."}`,
           method === 'pourover'
-            ? `For Pour-Over: time should be m:ss (e.g. "2:50"), drinkStyle "", milkGrams null.`
+            ? `{"grind":"2'1","fullTurns":2,"dose":18,"yield":290,"time":"2:45","temp":93,"pourSchedule":"Bloom 50g (0:40) → 130g (1:10) → 210g (1:40) → 290g","rationale":"1-2 concise sentences citing bag traits, Blue Bottle dripper, and user history."}`
+            : `{"grind":"5'1","dose":18,"yield":42,"time":"28","temp":93,"drinkStyle":"hot_latte","milkGrams":160,"rationale":"1-2 concise sentences citing bag traits and user history."}`,
+          method === 'pourover'
+            ? `For Pour-Over (Blue Bottle dripper): use 4-pour structure (Bloom 0:00-0:40 + 3 pours at 0:40, 1:10, 1:40 scaled to dose/yield), time as m:ss (e.g. "2:45"), grind as exact end dial (e.g. "2'1"), and fullTurns as integer full circles coarser from espresso before stopping at grind (usually 2).`
             : `For Espresso: time should be integer seconds as string (e.g. "28"), drinkStyle one of "hot_latte", "iced_latte", "straight", milkGrams 140-180 for latte or null for straight.`
         ].filter(Boolean).join('\n\n');
 
@@ -2203,10 +2627,22 @@
         const rawTimeStr = parsed.time !== undefined && parsed.time !== null ? String(parsed.time).trim() : fallback.time;
         const timeSec = parseTimeToSeconds(rawTimeStr);
 
+        const rawTurns = parsed.fullTurns !== undefined ? parseInt(parsed.fullTurns, 10) : (parsed.grindCircles !== undefined ? Math.floor(parseFloat(parsed.grindCircles)) : NaN);
+        const validTurns = (method === 'pourover' && !isNaN(rawTurns) && rawTurns >= 0 && rawTurns <= 5)
+          ? rawTurns : (method === 'pourover' ? fallback.fullTurns : null);
+        const resolvedDose = (!isNaN(doseNum) && doseNum >= 5 && doseNum <= 40) ? Math.round(doseNum * 10) / 10 : fallback.dose;
+        const resolvedYield = (!isNaN(yieldNum) && yieldNum >= 15 && yieldNum <= 650) ? Math.round(yieldNum * 10) / 10 : fallback.yield;
+
         return {
           grind: validGrind,
-          dose: (!isNaN(doseNum) && doseNum >= 5 && doseNum <= 40) ? Math.round(doseNum * 10) / 10 : fallback.dose,
-          yield: (!isNaN(yieldNum) && yieldNum >= 15 && yieldNum <= 650) ? Math.round(yieldNum * 10) / 10 : fallback.yield,
+          fullTurns: validTurns,
+          pourSchedule: method === 'pourover'
+            ? (typeof parsed.pourSchedule === 'string' && parsed.pourSchedule.trim()
+                ? parsed.pourSchedule.trim()
+                : buildBlueBottleSchedule(resolvedDose, resolvedYield).summary)
+            : '',
+          dose: resolvedDose,
+          yield: resolvedYield,
           time: timeSec !== null ? formatTimeForInput(timeSec, method) : fallback.time,
           temp: (!isNaN(tempNum) && tempNum >= 80 && tempNum <= 100) ? Math.round(tempNum * 2) / 2 : fallback.temp,
           drinkStyle: method === 'espresso' ? validDrink : '',
@@ -2225,6 +2661,7 @@
         const method = document.getElementById(isAdd ? 'addBrewMethod' : 'editBrewMethod').value;
         const drinkStyle = document.getElementById(isAdd ? 'addDrinkStyle' : 'editDrinkStyle').value;
         const milkSection = document.getElementById(isAdd ? 'addMilkSection' : 'editMilkSection');
+        const poSection = document.getElementById(isAdd ? 'addPoSection' : 'editPoSection');
         const milkGramsWrap = document.getElementById(isAdd ? 'addMilkGramsWrap' : 'editMilkGramsWrap');
         const espSipGroup = document.getElementById(isAdd ? 'addEspSipGroup' : 'editEspSipGroup');
         const notesLabel = document.getElementById(isAdd ? 'addNotesLabel' : 'editNotesLabel');
@@ -2236,11 +2673,18 @@
 
         if (method === 'pourover') {
           milkSection.style.display = 'none';
+          if (poSection) poSection.style.display = 'flex';
           notesLabel.textContent = 'Pour-Over Notes & Adjustments';
+          renderBlueBottleGuide(prefix);
+          const targetCoffee = isAdd
+            ? activeLogCoffee
+            : coffeeData.find(c => c.id === document.getElementById('editBrewCoffeeId').value);
+          updatePoDialHelper(prefix, targetCoffee);
           return;
         }
 
         milkSection.style.display = 'flex';
+        if (poSection) poSection.style.display = 'none';
         const isLatte = drinkStyle === 'hot_latte' || drinkStyle === 'iced_latte';
         milkGramsWrap.style.display = isLatte ? 'flex' : 'none';
         espSipGroup.style.display = isLatte ? 'flex' : 'none';
@@ -2299,13 +2743,32 @@
         } else {
           timeHelperEl.textContent = '';
         }
+        if (method === 'pourover') {
+          renderBlueBottleGuide(prefix);
+          const targetCoffee = isAdd
+            ? activeLogCoffee
+            : coffeeData.find(c => c.id === document.getElementById('editBrewCoffeeId').value);
+          updatePoDialHelper(prefix, targetCoffee);
+        }
       }
 
-      function getMethodDefaults(method) {
+      function getMethodDefaults(method, coffee) {
         if (method === 'pourover') {
-          return { grind: "9'2", dose: 18, yield: 285, time: '2:45', temp: 92, drinkStyle: '', milkGrams: null };
+          const espRef = getCoffeeEspressoRefGrind(coffee);
+          const grind = (espRef && computePouroverGrindFromCircles(espRef, 2.5)) || "2'1";
+          return {
+            grind,
+            fullTurns: 2,
+            pourSchedule: buildBlueBottleSchedule(18, 290).summary,
+            dose: 18,
+            yield: 290,
+            time: '2:45',
+            temp: 93,
+            drinkStyle: '',
+            milkGrams: null
+          };
         }
-        return { grind: "5'1", dose: 18, yield: 40, time: '28', temp: 92, drinkStyle: 'hot_latte', milkGrams: 160 };
+        return { grind: "5'1", fullTurns: null, pourSchedule: '', dose: 18, yield: 40, time: '28', temp: 92, drinkStyle: 'hot_latte', milkGrams: 160 };
       }
 
       function applyPrefillForMethod(coffee, method) {
@@ -2329,16 +2792,21 @@
             const ds = parsed.drinkStyle || 'hot_latte';
             document.getElementById('addDrinkStyle').value = ds;
             document.getElementById('addMilkGrams').value = parsed.milkGrams || (ds !== 'straight' ? 160 : '');
+            document.getElementById('addFullTurns').value = '';
+            document.getElementById('addPourSchedule').value = '';
           } else {
+            const parsedPo = parsePouroverDetails(latestForMethod);
             document.getElementById('addDrinkStyle').value = '';
             document.getElementById('addMilkGrams').value = '';
+            document.getElementById('addFullTurns').value = parsedPo.fullTurns !== null ? String(parsedPo.fullTurns) : '2';
+            document.getElementById('addPourSchedule').value = parsedPo.pourSchedule || buildBlueBottleSchedule(latestForMethod.dose, latestForMethod.yield).summary;
           }
 
           const label = method === 'pourover' ? 'Pour-Over' : 'Espresso';
           bannerText.textContent = `Prefilled from last ${label} (${latestForMethod.timestamp || 'recent'})`;
         } else {
-          const defs = getMethodDefaults(method);
-          populateGrindOptions(grindSettingSelect);
+          const defs = getMethodDefaults(method, coffee);
+          populateGrindOptions(grindSettingSelect, defs.grind);
           grindSettingSelect.value = defs.grind;
           document.getElementById('doseVal').value = defs.dose;
           document.getElementById('yieldVal').value = defs.yield;
@@ -2346,9 +2814,11 @@
           document.getElementById('tempInput').value = defs.temp;
           document.getElementById('addDrinkStyle').value = defs.drinkStyle;
           document.getElementById('addMilkGrams').value = defs.milkGrams || '';
+          document.getElementById('addFullTurns').value = defs.fullTurns !== null ? String(defs.fullTurns) : '';
+          document.getElementById('addPourSchedule').value = defs.pourSchedule || '';
           bannerText.textContent = coffee.brews.length === 0
             ? 'New bean — tap ✨ AI First Try for a guess'
-            : `First ${method === 'pourover' ? 'Pour-Over' : 'Espresso'} on this bean`;
+            : `First ${method === 'pourover' ? 'Pour-Over (Blue Bottle)' : 'Espresso'} on this bean`;
         }
 
         document.getElementById('addEspSipNotes').value = '';
@@ -2575,6 +3045,13 @@
               headerLeft.appendChild(labelEl);
               headerLeft.appendChild(makeMethodPill(entry.key, false));
 
+              if (parsedTarget.hasParams && parsedTarget.turnsBadge) {
+                const cPill = document.createElement('span');
+                cPill.className = 'circle-pill';
+                cPill.textContent = parsedTarget.turnsBadge;
+                headerLeft.appendChild(cPill);
+              }
+
               if (parsedTarget.hasParams && parsedTarget.drinkBadge) {
                 const drinkPill = document.createElement('span');
                 drinkPill.className = 'milk-pill';
@@ -2748,7 +3225,10 @@
               const method = inferBrewMethod(brew);
               const parsedEsp = method === 'espresso'
                 ? parseEspressoDetails(brew)
-                : { drinkStyle: '', milkGrams: null, espressoNotes: '', mainNotes: (brew.comments || '').trim(), isStructured: false };
+                : { drinkStyle: '', milkGrams: null, espressoNotes: '', mainNotes: '', isStructured: false };
+              const parsedPo = method === 'pourover'
+                ? parsePouroverDetails(brew)
+                : { fullTurns: null, pourSchedule: '', mainNotes: '' };
 
               const brewEl = document.createElement('div');
               brewEl.className = 'brew-item';
@@ -2768,6 +3248,14 @@
                   milkPill.className = 'milk-pill';
                   milkPill.textContent = drinkBadgeText;
                   badgesLeft.appendChild(milkPill);
+                }
+              } else if (method === 'pourover') {
+                const turnsBadgeText = formatTurnsBadgeText(parsedPo.fullTurns);
+                if (turnsBadgeText) {
+                  const circlePill = document.createElement('span');
+                  circlePill.className = 'circle-pill';
+                  circlePill.textContent = turnsBadgeText;
+                  badgesLeft.appendChild(circlePill);
                 }
               }
 
@@ -2815,10 +3303,22 @@
               numbersRow.appendChild(secondaryMetrics);
               brewEl.appendChild(numbersRow);
 
-              // Row 3: Structured notes with plain bold primary labels
-              if (parsedEsp.espressoNotes || parsedEsp.mainNotes) {
+              // Row 3: Structured notes (Espresso/Latte OR Pour-Over Pours/Notes)
+              const displayMainNotes = method === 'pourover' ? parsedPo.mainNotes : parsedEsp.mainNotes;
+              if (parsedEsp.espressoNotes || parsedPo.pourSchedule || displayMainNotes) {
                 const notesStack = document.createElement('div');
                 notesStack.className = 'brew-notes-stack';
+
+                if (method === 'pourover' && parsedPo.pourSchedule) {
+                  const poursEl = document.createElement('div');
+                  poursEl.className = 'brew-note-line';
+                  const lbl = document.createElement('span');
+                  lbl.className = 'note-label';
+                  lbl.textContent = 'Pours:';
+                  poursEl.appendChild(lbl);
+                  poursEl.appendChild(document.createTextNode(parsedPo.pourSchedule));
+                  notesStack.appendChild(poursEl);
+                }
 
                 if (parsedEsp.espressoNotes) {
                   const sipEl = document.createElement('div');
@@ -2831,7 +3331,7 @@
                   notesStack.appendChild(sipEl);
                 }
 
-                if (parsedEsp.mainNotes) {
+                if (displayMainNotes) {
                   const mainEl = document.createElement('div');
                   mainEl.className = parsedEsp.espressoNotes ? 'brew-note-line' : 'brew-note-line plain-note';
                   if (parsedEsp.espressoNotes) {
@@ -2840,7 +3340,7 @@
                     lbl.textContent = parsedEsp.drinkStyle === 'iced_latte' ? 'Iced Latte:' : 'Latte:';
                     mainEl.appendChild(lbl);
                   }
-                  mainEl.appendChild(document.createTextNode(parsedEsp.mainNotes));
+                  mainEl.appendChild(document.createTextNode(displayMainNotes));
                   notesStack.appendChild(mainEl);
                 }
 
@@ -2870,15 +3370,18 @@
                 const dTxt = method === 'espresso'
                   ? formatDrinkBadgeText(parsedEsp.drinkStyle, parsedEsp.milkGrams) : '';
                 const drinkPart = dTxt ? `, ${dTxt}` : '';
+                const turnsPart = (method === 'pourover' && parsedPo.fullTurns > 0)
+                  ? ` (${formatTurnsBadgeText(parsedPo.fullTurns)})` : '';
                 const noteLines = [];
+                if (method === 'pourover' && parsedPo.pourSchedule) noteLines.push(`Pours: ${parsedPo.pourSchedule}`);
                 if (parsedEsp.espressoNotes) noteLines.push(`Espresso: ${parsedEsp.espressoNotes}`);
-                if (parsedEsp.mainNotes) {
+                if (displayMainNotes) {
                   const mPrefix = parsedEsp.espressoNotes
                     ? (parsedEsp.drinkStyle === 'iced_latte' ? 'Iced Latte: ' : 'Latte: ')
                     : '';
-                  noteLines.push(`${mPrefix}${parsedEsp.mainNotes}`);
+                  noteLines.push(`${mPrefix}${displayMainNotes}`);
                 }
-                const headStr = `${brew.grind}, ${brew.dose}g → ${brew.yield}g${ratioPart}, ${displayTime}, ${brew.temp || '90°C'}${drinkPart}`;
+                const headStr = `${brew.grind}${turnsPart}, ${brew.dose}g → ${brew.yield}g${ratioPart}, ${displayTime}, ${brew.temp || '90°C'}${drinkPart}`;
                 const recipeStr = noteLines.length > 0 ? `${headStr}\n${noteLines.join('\n')}` : headStr;
                 const curr = getTargetRecipes(coffee);
                 if (method === 'pourover') setTargetRecipes(coffee, curr.espresso, recipeStr);
@@ -2969,6 +3472,42 @@
         });
       });
 
+      // Pour-Over full-turn pills & Auto Blue Bottle schedule wiring (Add & Edit)
+      ['add', 'edit'].forEach(prefix => {
+        const isAdd = prefix === 'add';
+        const chipsWrap = document.getElementById(isAdd ? 'addTurnChips' : 'editTurnChips');
+        const turnsHidden = document.getElementById(isAdd ? 'addFullTurns' : 'editFullTurns');
+        const autoBbBtn = document.getElementById(isAdd ? 'addAutoBbScheduleBtn' : 'editAutoBbScheduleBtn');
+        const schedInput = document.getElementById(isAdd ? 'addPourSchedule' : 'editPourSchedule');
+
+        const getTargetCoffee = () => isAdd
+          ? activeLogCoffee
+          : coffeeData.find(c => c.id === document.getElementById('editBrewCoffeeId').value);
+
+        if (chipsWrap && turnsHidden) {
+          chipsWrap.querySelectorAll('.circle-chip-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              turnsHidden.value = btn.dataset.turns;
+              if (isAdd) addFormDirty = true;
+              else editFormDirty = true;
+              updatePoDialHelper(prefix, getTargetCoffee());
+            });
+          });
+        }
+
+        if (autoBbBtn && schedInput) {
+          autoBbBtn.addEventListener('click', () => {
+            const dose = document.getElementById(isAdd ? 'doseVal' : 'editDoseVal').value;
+            const yieldOut = document.getElementById(isAdd ? 'yieldVal' : 'editYieldVal').value;
+            schedInput.value = buildBlueBottleSchedule(dose, yieldOut).summary;
+            if (isAdd) addFormDirty = true;
+            else editFormDirty = true;
+            renderBlueBottleGuide(prefix);
+            showToast('Updated Blue Bottle pour schedule from dose & yield');
+          });
+        }
+      });
+
       // AI First Try button
       document.getElementById('addAiGuessBtn').addEventListener('click', async () => {
         if (!activeLogCoffee) return;
@@ -2999,6 +3538,9 @@
         if (method === 'espresso') {
           document.getElementById('addDrinkStyle').value = guess.drinkStyle || 'hot_latte';
           document.getElementById('addMilkGrams').value = guess.milkGrams || '';
+        } else {
+          document.getElementById('addFullTurns').value = (guess.fullTurns !== undefined && guess.fullTurns !== null) ? String(guess.fullTurns) : '2';
+          document.getElementById('addPourSchedule').value = guess.pourSchedule || buildBlueBottleSchedule(guess.dose, guess.yield).summary;
         }
         addFormDirty = true;
         syncDrinkAndNotesUI('add');
@@ -3024,6 +3566,10 @@
 
       ['grindSettingSelect', 'doseVal', 'yieldVal', 'timeTakenInput', 'tempInput', 'addMilkGrams'].forEach(id => {
         document.getElementById(id).addEventListener('input', () => {
+          addFormDirty = true;
+          updateLiveHelpers('add');
+        });
+        document.getElementById(id).addEventListener('change', () => {
           addFormDirty = true;
           updateLiveHelpers('add');
         });
@@ -3079,10 +3625,18 @@
           })
         };
 
+        const rawTurns = parseInt(document.getElementById('addFullTurns').value, 10);
+        const fullTurns = (method === 'pourover' && !isNaN(rawTurns) && rawTurns >= 0) ? rawTurns : null;
+        const pourSchedule = method === 'pourover'
+          ? document.getElementById('addPourSchedule').value.trim() : '';
+
         if (method === 'espresso' && drinkStyle) {
           newBrew.drinkStyle = drinkStyle;
           if (milkGrams) newBrew.milkGrams = milkGrams;
           if (espressoNotes) newBrew.espressoNotes = espressoNotes;
+        } else if (method === 'pourover') {
+          if (fullTurns !== null && fullTurns > 0) newBrew.fullTurns = fullTurns;
+          if (pourSchedule) newBrew.pourSchedule = pourSchedule;
         }
 
         coffee.brews.unshift(newBrew);
@@ -3100,7 +3654,10 @@
         const method = inferBrewMethod(brew);
         const parsedEsp = method === 'espresso'
           ? parseEspressoDetails(brew)
-          : { drinkStyle: '', milkGrams: null, espressoNotes: '', mainNotes: (brew.comments || '').trim() };
+          : { drinkStyle: '', milkGrams: null, espressoNotes: '', mainNotes: '' };
+        const parsedPo = method === 'pourover'
+          ? parsePouroverDetails(brew)
+          : { fullTurns: null, pourSchedule: '', mainNotes: '' };
 
         document.getElementById('editBrewCoffeeId').value = coffeeId;
         document.getElementById('editBrewId').value = brew.id;
@@ -3117,14 +3674,21 @@
         document.getElementById('editDrinkStyle').value = parsedEsp.drinkStyle || '';
         document.getElementById('editMilkGrams').value = parsedEsp.milkGrams || '';
         document.getElementById('editEspSipNotes').value = parsedEsp.espressoNotes || '';
-        document.getElementById('editBrewComments').value = parsedEsp.mainNotes || '';
+        document.getElementById('editFullTurns').value = parsedPo.fullTurns !== null ? String(parsedPo.fullTurns) : '';
+        document.getElementById('editPourSchedule').value = parsedPo.pourSchedule || '';
+        document.getElementById('editBrewComments').value = method === 'pourover'
+          ? (parsedPo.mainNotes || '') : (parsedEsp.mainNotes || '');
 
         setSegmentedMethod('edit', method);
         openModal(editBrewModal);
       }
 
-      ['editDoseVal', 'editYieldVal', 'editTimeTakenInput'].forEach(id => {
+      ['editGrindSettingSelect', 'editDoseVal', 'editYieldVal', 'editTimeTakenInput'].forEach(id => {
         document.getElementById(id).addEventListener('input', () => {
+          editFormDirty = true;
+          updateLiveHelpers('edit');
+        });
+        document.getElementById(id).addEventListener('change', () => {
           editFormDirty = true;
           updateLiveHelpers('edit');
         });
@@ -3170,16 +3734,36 @@
         brew.temp = rawTemp ? `${rawTemp}°C` : '92°C';
         brew.comments = comments;
 
+        const rawTurns = parseInt(document.getElementById('editFullTurns').value, 10);
+        const fullTurns = (method === 'pourover' && !isNaN(rawTurns) && rawTurns >= 0) ? rawTurns : null;
+        const pourSchedule = method === 'pourover'
+          ? document.getElementById('editPourSchedule').value.trim() : '';
+
         if (method === 'espresso' && drinkStyle) {
           brew.drinkStyle = drinkStyle;
           if (milkGrams) brew.milkGrams = milkGrams;
           else delete brew.milkGrams;
           if (espressoNotes) brew.espressoNotes = espressoNotes;
           else delete brew.espressoNotes;
+          delete brew.fullTurns;
+          delete brew.grindCircles;
+          delete brew.pourSchedule;
+        } else if (method === 'pourover') {
+          delete brew.drinkStyle;
+          delete brew.milkGrams;
+          delete brew.espressoNotes;
+          delete brew.grindCircles;
+          if (fullTurns !== null && fullTurns > 0) brew.fullTurns = fullTurns;
+          else delete brew.fullTurns;
+          if (pourSchedule) brew.pourSchedule = pourSchedule;
+          else delete brew.pourSchedule;
         } else {
           delete brew.drinkStyle;
           delete brew.milkGrams;
           delete brew.espressoNotes;
+          delete brew.fullTurns;
+          delete brew.grindCircles;
+          delete brew.pourSchedule;
         }
 
         saveData();
