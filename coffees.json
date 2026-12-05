@@ -8,6 +8,20 @@
     "finalRecipe": "",
     "brews": [
       {
+        "id": "b_1796514308304",
+        "method": "pourover",
+        "grind": "2'1",
+        "dose": 18,
+        "yield": 290,
+        "ratio": "16.1",
+        "time": "180s",
+        "temp": "93°C",
+        "comments": "Spot on flow rate. Faint leather on first hot sip, then smooth and mellow all the way. Slightly plain, easy drinking.",
+        "timestamp": "Dec 5 at 03:45 PM",
+        "fullTurns": 2,
+        "pourSchedule": "Bloom 20g (0:40) → 47g (1:10) → 74g (1:40) → 100g"
+      },
+      {
         "id": "b_1796408185583",
         "grind": "5'1",
         "dose": 18,
