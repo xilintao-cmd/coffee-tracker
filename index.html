@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Coffee Journal</title>
-  
   <!-- Modern Tech Google Font: Space Grotesk + Noto Sans SC for Chinese -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,39 +15,66 @@
   <meta name="apple-mobile-web-app-title" content="CoffeeJournal">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
-
   <style>
     :root {
       --bg-color: #faf9f6;
       --card-bg: #ffffff;
       --text-primary: #1c1c1e;
+      --text-secondary: #48484a;
       --text-muted: #8e8e93;
       --accent-blue: #00a3e0;
       --accent-blue-hover: #0088bc;
       --accent-blue-light: #f0f9fd;
+      --accent-blue-border: rgba(0, 163, 224, 0.28);
+      --esp-color: #b45309;
+      --esp-bg: #fef3c7;
+      --esp-border: rgba(217, 119, 6, 0.30);
+      --po-color: #0284c7;
+      --po-bg: #e0f2fe;
+      --po-border: rgba(2, 132, 199, 0.28);
+      --milk-color: #7c5338;
+      --milk-bg: #f6efe9;
+      --milk-border: rgba(124, 83, 56, 0.22);
+      --ai-color: #6d28d9;
+      --ai-bg: #f5f3ff;
+      --ai-border: rgba(109, 40, 217, 0.26);
       --border-color: #e5e5ea;
       --border-subtle: #f0f0f2;
+      --divider-strong: #d1d1d6;
       --danger-color: #d93829;
       --radius-card: 14px;
       --radius-btn: 8px;
-      
-      /* Space Grotesk + Chinese Font Stack */
       --font-body: 'Space Grotesk', 'Noto Sans SC', -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg-color: #121214;
-        --card-bg: #1c1c1e;
-        --text-primary: #f2f2f7;
-        --text-muted: #8e8e93;
-        --accent-blue: #00a3e0;
-        --accent-blue-hover: #33b5e7;
-        --accent-blue-light: #102833;
-        --border-color: #2c2c2e;
-        --border-subtle: #242426;
-        --danger-color: #ff453a;
-      }
+      --bg-color: #121214;
+      --card-bg: #1c1c1e;
+      --text-primary: #f2f2f7;
+      --text-secondary: #d1d1d6;
+      --text-muted: #98989f;
+      --accent-blue: #22b8f0;
+      --accent-blue-hover: #38c4f7;
+      --accent-blue-light: #0f2935;
+      --accent-blue-border: rgba(34, 184, 240, 0.35);
+      --esp-color: #fbbf24;
+      --esp-bg: rgba(217, 119, 6, 0.20);
+      --esp-border: rgba(251, 191, 36, 0.32);
+      --po-color: #38bdf8;
+      --po-bg: rgba(2, 132, 199, 0.22);
+      --po-border: rgba(56, 189, 248, 0.32);
+      --milk-color: #e2c5af;
+      --milk-bg: rgba(168, 122, 90, 0.20);
+      --milk-border: rgba(226, 197, 175, 0.28);
+      --ai-color: #c4b5fd;
+      --ai-bg: rgba(109, 40, 217, 0.22);
+      --ai-border: rgba(196, 181, 253, 0.30);
+      --border-color: #2c2c2e;
+      --border-subtle: #242426;
+      --divider-strong: #3a3a3c;
+      --danger-color: #ff453a;
+    }
     }
 
     * {
@@ -57,12 +83,24 @@
       padding: 0;
     }
 
+    /* Remove tiny unusable number input spinner arrows everywhere */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
     body {
       font-family: var(--font-body);
       background-color: var(--bg-color);
       color: var(--text-primary);
       line-height: 1.5;
-      padding: env(safe-area-inset-top, 24px) 16px env(safe-area-inset-bottom, 24px) 16px;
+      padding: env(safe-area-inset-top, 20px) 16px env(safe-area-inset-bottom, 28px) 16px;
       display: flex;
       justify-content: center;
       min-height: 100vh;
@@ -78,17 +116,44 @@
       margin-top: 4px;
     }
 
-    /* Minimal Intentional Header (Single-Line Guarantee) */
+    .preview-sandbox-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--accent-blue-light);
+      border: 1px solid var(--accent-blue-border);
+      color: var(--accent-blue);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .preview-reload-btn {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background-color: var(--card-bg);
+      border: 1px solid var(--accent-blue-border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Header */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 4px 0 2px 0;
+      padding: 2px 0;
       gap: 8px;
     }
 
     header h1 {
-      font-family: var(--font-body);
       font-size: 1.2rem;
       font-weight: 700;
       letter-spacing: -0.01em;
@@ -121,9 +186,7 @@
       transition: background-color 0.15s ease;
     }
 
-    .btn-text-nav:hover {
-      background-color: var(--border-subtle);
-    }
+    .btn-text-nav:hover { background-color: var(--border-subtle); }
 
     .btn-primary {
       padding: 6px 14px;
@@ -136,57 +199,53 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: opacity 0.15s ease;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
     }
 
-    .btn-primary:active {
-      opacity: 0.85;
-    }
+    .btn-primary:hover { background-color: var(--accent-blue-hover); }
+    .btn-primary:active { opacity: 0.85; }
 
     .btn-secondary {
-      padding: 6px 12px;
+      padding: 6px 11px;
       background-color: transparent;
       color: var(--text-primary);
       border: 1px solid var(--border-color);
-      border-radius: 6px;
+      border-radius: 8px;
       font-family: var(--font-body);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--text-muted);
-    }
+    .btn-secondary:hover { border-color: var(--text-muted); }
 
-    /* Seamless Transparent Hero Banner (No White Box) */
+    /* Hero Banner */
     .hero-drawing-banner {
       width: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
-      background: transparent;
-      border: none;
-      padding: 4px 0;
+      padding: 2px 0;
     }
 
     .cute-hero-svg {
       width: 100%;
       height: auto;
-      max-height: 55px;
+      max-height: 52px;
       display: block;
     }
 
-    /* Filter & Sort Section */
+    /* Filter & Sort */
     .filter-section {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .search-box {
       width: 100%;
-      padding: 11px 16px;
+      padding: 10px 15px;
       border: 1px solid var(--border-color);
       border-radius: 20px;
       background-color: var(--card-bg);
@@ -196,11 +255,9 @@
       font-family: var(--font-body);
     }
 
-    .search-box::placeholder {
-      color: var(--text-muted);
-    }
+    .search-box:focus { border-color: var(--accent-blue); }
+    .search-box::placeholder { color: var(--text-muted); }
 
-    /* Sleek Horizontal Filter Chips Bar */
     .filter-pills-row {
       display: flex;
       align-items: center;
@@ -217,17 +274,15 @@
       -ms-overflow-style: none;
     }
 
-    .filter-chips-group::-webkit-scrollbar {
-      display: none;
-    }
+    .filter-chips-group::-webkit-scrollbar { display: none; }
 
     .chip-btn {
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
       color: var(--text-primary);
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 14px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -241,11 +296,10 @@
       border-color: var(--accent-blue);
     }
 
-    /* Ultra-Narrow Sleek Sort Dropdown */
     .sort-dropdown-custom {
       position: relative;
       flex-shrink: 0;
-      max-width: 105px;
+      max-width: 108px;
     }
 
     .sort-select-custom {
@@ -254,7 +308,7 @@
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
       color: var(--text-primary);
-      padding: 4px 16px 4px 8px;
+      padding: 4px 18px 4px 8px;
       border-radius: 14px;
       font-size: 0.74rem;
       font-weight: 600;
@@ -262,27 +316,25 @@
       cursor: pointer;
       outline: none;
       width: 100%;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     .sort-icon-arrow {
       position: absolute;
-      right: 6px;
+      right: 7px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 0.6rem;
+      font-size: 0.65rem;
       color: var(--text-muted);
       pointer-events: none;
     }
 
+    /* Coffee Cards */
     .coffee-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
-    /* Clean Unsquished Card Design */
     .coffee-card {
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
@@ -291,18 +343,17 @@
     }
 
     .coffee-header {
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
       cursor: pointer;
       user-select: none;
     }
 
-    /* Coffee Bag Thumbnail */
     .coffee-thumb {
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       border-radius: 12px;
       object-fit: cover;
       border: 1px solid var(--border-color);
@@ -318,13 +369,10 @@
       min-width: 0;
     }
 
-    /* Unsquished Multiline Title */
     .coffee-name {
-      font-family: var(--font-body);
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
-      line-height: 1.35;
-      letter-spacing: 0;
+      line-height: 1.3;
       word-break: break-word;
     }
 
@@ -332,8 +380,8 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
+      gap: 6px;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
@@ -343,122 +391,328 @@
     }
 
     .roast-badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       color: var(--text-muted);
       border: 1px solid var(--border-color);
       padding: 1px 6px;
-      border-radius: 4px;
+      border-radius: 5px;
       background-color: var(--bg-color);
     }
 
     .expand-icon {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       transition: transform 0.2s ease;
       flex-shrink: 0;
     }
 
-    .expanded .expand-icon {
-      transform: rotate(180deg);
-    }
+    .coffee-card.expanded .expand-icon { transform: rotate(180deg); }
 
-    /* Uncrowded Coffee Body */
     .coffee-body {
       display: none;
-      padding: 0 16px 16px 16px;
+      padding: 0 15px 15px 15px;
       flex-direction: column;
-      gap: 16px;
+      gap: 11px;
     }
 
-    .coffee-card.expanded .coffee-body {
-      display: flex;
+    .coffee-card.expanded .coffee-body { display: flex; }
+
+    /* Method & Milk Badges */
+    .method-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border-radius: 999px;
+      line-height: 1.35;
+      flex-shrink: 0;
+      text-transform: uppercase;
     }
 
-    /* Target Recipe Box */
-    .recipe-box {
-      border: 1px solid var(--accent-blue);
+    .method-pill.esp {
+      color: var(--esp-color);
+      background-color: var(--esp-bg);
+      border: 1px solid var(--esp-border);
+    }
+
+    .method-pill.po {
+      color: var(--po-color);
+      background-color: var(--po-bg);
+      border: 1px solid var(--po-border);
+    }
+
+    .method-pill.micro {
+      font-size: 0.62rem;
+      padding: 0px 5px;
+    }
+
+    .milk-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--milk-color);
+      background-color: var(--milk-bg);
+      border: 1px solid var(--milk-border);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Clean 2-Tab Method Switcher inside Multi-Method Card (No "All" tab) */
+    .card-method-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .card-method-tab {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .card-method-tab.active-esp {
+      background-color: var(--esp-bg);
+      color: var(--esp-color);
+      box-shadow: inset 0 0 0 1px var(--esp-border);
+    }
+
+    .card-method-tab.active-po {
+      background-color: var(--po-bg);
+      color: var(--po-color);
+      box-shadow: inset 0 0 0 1px var(--po-border);
+    }
+
+    /* Decluttered, Structured Target Recipe Box */
+    .target-recipes-box {
+      border: 1px solid var(--accent-blue-border);
       background-color: var(--accent-blue-light);
-      color: var(--text-primary);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.84rem;
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .target-entry {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .target-entry + .target-entry {
+      padding-top: 9px;
+      border-top: 1px solid var(--accent-blue-border);
+    }
+
+    .target-entry-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 4px;
     }
 
-    .recipe-tag {
+    .target-header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .target-header-label {
       font-weight: 700;
       color: var(--accent-blue);
       text-transform: uppercase;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      margin-right: 6px;
+      font-size: 0.69rem;
+      letter-spacing: 0.06em;
     }
 
+    .target-params-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .target-notes-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(0, 163, 224, 0.16);
+    }
+
+    .target-note-line {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.44;
+      word-break: break-word;
+    }
+
+    /* Action Bar */
     .body-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--border-subtle);
+      gap: 8px;
     }
 
-    /* Brew Timeline */
+    .left-actions {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    /* Brew Timeline — Calm Layered Hierarchy with Crisp Dividers */
     .brew-timeline {
       display: flex;
       flex-direction: column;
-      gap: 0;
     }
 
     .brew-item {
-      padding: 14px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      background: none;
+      gap: 7px;
     }
 
-    .brew-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+    .brew-item:first-child { padding-top: 2px; }
+    .brew-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* Row 1: Method + Drink pills (left), Timestamp (right) */
+    .brew-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    /* Ultra-Minimalist Parameter String */
-    .brew-stats-row {
+    .brew-badges-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .brew-timestamp {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Row 2: Crisp grind badge + bold dose/yield | time, muted temp/ratio right */
+    .brew-numbers-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .brew-primary-metrics {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--text-primary);
       letter-spacing: -0.01em;
     }
 
-    .brew-comments {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-      font-weight: 400;
-    }
-
-    .brew-footer {
-      display: flex;
-      justify-content: space-between;
+    .grind-chip {
+      display: inline-flex;
       align-items: center;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 2px;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1px 7px;
+      line-height: 1.35;
+      min-width: 28px;
     }
 
-    .brew-actions {
+    .target-params-bar .grind-chip {
+      background-color: var(--card-bg);
+      border-color: var(--accent-blue-border);
+    }
+
+    .metric-divider {
+      display: inline-block;
+      width: 1px;
+      height: 13px;
+      background-color: var(--divider-strong);
+      flex-shrink: 0;
+    }
+
+    .brew-secondary-metrics {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Row 3: Structured Notes with Plain Bold Primary Labels */
+    .brew-notes-stack {
       display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 1px;
+    }
+
+    .brew-note-line {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.44;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .brew-note-line.plain-note {
+      color: var(--text-muted);
+    }
+
+    .note-label {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-right: 5px;
+    }
+
+    /* Row 4: Quiet right-aligned actions */
+    .brew-actions-row {
+      display: flex;
+      justify-content: flex-end;
       align-items: center;
       gap: 14px;
+      padding-top: 2px;
     }
 
     .delete-btn {
@@ -466,9 +720,10 @@
       border: none;
       color: var(--danger-color);
       font-family: var(--font-body);
-      font-size: 0.78rem;
-      font-weight: 500;
+      font-size: 0.75rem;
+      font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .target-btn {
@@ -476,88 +731,61 @@
       border: none;
       color: var(--accent-blue);
       font-family: var(--font-body);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .target-btn:hover {
-      text-decoration: underline;
+    .target-btn:hover,
+    .delete-btn:hover { text-decoration: underline; }
+
+    .empty-card-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 0 2px 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
     }
 
     .empty-state {
       text-align: center;
       color: var(--text-muted);
-      padding: 40px 16px;
-      font-size: 0.9rem;
+      padding: 36px 16px;
+      font-size: 0.88rem;
     }
 
-    .input-unit-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-unit-wrapper input {
-      padding-right: 28px;
-    }
-
-    .input-unit-suffix {
-      position: absolute;
-      right: 10px;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      font-weight: bold;
-      pointer-events: none;
-    }
-
-    /* Image Upload Preview in Modal */
-    .photo-upload-container {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .photo-preview-box {
-      width: 54px;
-      height: 54px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      object-fit: cover;
-      background-color: var(--bg-color);
-      flex-shrink: 0;
-    }
-
-    /* Clean Modal Styling */
+    /* Modals */
     .modal-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: rgba(0, 0, 0, 0.35);
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.44);
       backdrop-filter: blur(4px);
       display: none;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 100;
     }
 
-    .modal-overlay.open {
-      display: flex;
-    }
+    .modal-overlay.open { display: flex; }
 
     .modal-content {
       background-color: var(--card-bg);
+      color: var(--text-primary);
       border-radius: var(--radius-card);
       width: 100%;
-      max-width: 420px;
-      padding: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 440px;
+      max-height: 92%;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 11px;
+      border: 1px solid var(--border-color);
     }
 
     .modal-header {
@@ -567,7 +795,7 @@
     }
 
     .modal-header h2 {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 700;
     }
 
@@ -575,14 +803,169 @@
       background: none;
       border: none;
       font-size: 1.4rem;
+      line-height: 1;
       cursor: pointer;
       color: var(--text-muted);
+      padding: 2px 6px;
+    }
+
+    /* Segmented Control for Espresso | Pour-Over */
+    .method-segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .method-seg-btn {
+      border: none;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .method-seg-btn.active-esp {
+      background-color: var(--esp-bg);
+      color: var(--esp-color);
+      box-shadow: inset 0 0 0 1px var(--esp-border);
+    }
+
+    .method-seg-btn.active-po {
+      background-color: var(--po-bg);
+      color: var(--po-color);
+      box-shadow: inset 0 0 0 1px var(--po-border);
+    }
+
+    .prefill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .ai-guess-btn {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ai-color);
+      background-color: var(--ai-bg);
+      border: 1px solid var(--ai-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ai-guess-btn:hover { opacity: 0.88; }
+    .ai-guess-btn:disabled { opacity: 0.55; cursor: wait; }
+
+    .ai-rationale-card {
+      background-color: var(--ai-bg);
+      border: 1px solid var(--ai-border);
+      color: var(--text-primary);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      line-height: 1.44;
+      display: none;
+    }
+
+    .ai-rationale-card.visible { display: block; }
+
+    .ai-rationale-title {
+      font-weight: 700;
+      color: var(--ai-color);
+      margin-bottom: 2px;
+    }
+
+    /* Espresso Milk / Drink Sub-Panel */
+    .milk-section {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .milk-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .drink-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .drink-pill-btn {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background-color: var(--card-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .drink-pill-btn.active {
+      background-color: var(--milk-bg);
+      color: var(--milk-color);
+      border-color: var(--milk-border);
+      font-weight: 700;
+    }
+
+    .milk-grams-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .milk-grams-inline label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .milk-grams-input-wrap {
+      position: relative;
+      width: 82px;
+    }
+
+    .milk-grams-input-wrap input {
+      padding: 5px 24px 5px 8px;
+      font-size: 0.84rem;
+      background-color: var(--card-bg);
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .form-grid {
@@ -598,16 +981,16 @@
     }
 
     label {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-primary);
     }
 
     input, textarea, select {
       width: 100%;
-      padding: 9px 12px;
+      padding: 8px 10px;
       border: 1px solid var(--border-color);
-      border-radius: 6px;
+      border-radius: 7px;
       background-color: var(--bg-color);
       color: var(--text-primary);
       font-size: 0.9rem;
@@ -615,30 +998,152 @@
       font-family: var(--font-body);
     }
 
+    input:focus, textarea:focus, select:focus { border-color: var(--accent-blue); }
+
     textarea {
       resize: vertical;
-      min-height: 55px;
+      min-height: 54px;
+    }
+
+    .input-unit-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-unit-wrapper input { padding-right: 26px; }
+
+    .input-unit-suffix {
+      position: absolute;
+      right: 9px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .live-helpers-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 22px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .live-ratio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--accent-blue-light);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue-border);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .live-time-helper {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .photo-upload-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .photo-preview-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      object-fit: cover;
+      background-color: var(--bg-color);
+      flex-shrink: 0;
     }
 
     .sync-section {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       background-color: var(--bg-color);
-      padding: 14px;
+      padding: 12px;
       border-radius: 8px;
       border: 1px solid var(--border-color);
+      font-size: 0.8rem;
     }
 
     .sync-title {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      color: var(--text-primary);
+    }
+
+    .settings-version {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding-top: 2px;
+    }
+
+    /* In-App Toast */
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom, 18px));
+      transform: translate(-50%, 12px);
+      width: calc(100% - 28px);
+      max-width: 420px;
+      background-color: #1c1c1e;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+      text-align: center;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .toast-banner {
+        background-color: #f2f2f7;
+        color: #121214;
+      }
+    }
+
+    .toast-banner.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+
+    .btn-danger {
+      padding: 7px 14px;
+      background-color: var(--danger-color);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-
   <main class="container">
     <header>
       <h1>🩵 Coffee Journal</h1>
@@ -649,56 +1154,39 @@
       </div>
     </header>
 
-    <!-- Seamless Transparent Hero Drawing Banner -->
     <div class="hero-drawing-banner">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 50" class="cute-hero-svg">
-        <!-- Rising Steam Hearts -->
         <path d="M125 14 Q122 9 118 12 Q115 15 125 22 Q135 15 132 12 Q128 9 125 14 Z" fill="#00a3e0" opacity="0.85"/>
         <path d="M160 8 Q157 3 153 6 Q150 9 160 16 Q170 9 167 6 Q163 3 160 8 Z" fill="#00a3e0" opacity="0.6"/>
         <path d="M195 16 Q193 12 189 14 Q187 16 195 22 Q203 16 201 14 Q197 12 195 16 Z" fill="#00a3e0" opacity="0.75"/>
-        
-        <!-- Cute Coffee Cup -->
         <path d="M144 24 L176 24 Q180 24 178 42 Q176 49 160 49 Q144 49 142 42 Z" fill="#ffffff" stroke="#4a4a4d" stroke-width="2" stroke-linejoin="round"/>
-        <!-- Handle -->
         <path d="M176 29 Q185 29 184 36 Q183 42 175 41" fill="none" stroke="#4a4a4d" stroke-width="2" stroke-linecap="round"/>
-        <!-- Blue Heart Emblem on Cup -->
         <path d="M160 32 Q158 29 155 31 Q153 33 160 38 Q167 33 165 31 Q162 29 160 32 Z" fill="#00a3e0"/>
-
-        <!-- Floating Beans -->
         <g transform="translate(90, 30) rotate(-25)">
           <ellipse cx="0" cy="0" rx="5" ry="8" fill="none" stroke="#4a4a4d" stroke-width="1.8"/>
           <path d="M0 -6 Q-2 0 0 6" fill="none" stroke="#4a4a4d" stroke-width="1.3"/>
         </g>
         <g transform="translate(230, 32) rotate(20)">
           <ellipse cx="0" cy="0" rx="5" ry="8" fill="none" stroke="#4a4a4d" stroke-width="1.8"/>
-          <path d="M0 -6 Q2 0 0 6" fill="none" stroke="#4a4a4d" stroke-width="1.3"/>
+          <path d="M0 -6 Q-2 0 0 6" fill="none" stroke="#4a4a4d" stroke-width="1.3"/>
         </g>
-        
-        <!-- Cyan Stars & Leaves -->
-        <circle cx="110" cy="20" r="1.5" fill="#00a3e0"/>
-        <circle cx="210" cy="22" r="1.6" fill="#00a3e0"/>
-        <path d="M64 32 Q70 27 76 33 Q70 39 64 32 Z" fill="none" stroke="#00a3e0" stroke-width="1.2" opacity="0.7"/>
-        <path d="M256 30 Q250 25 244 31 Q250 37 256 30 Z" fill="none" stroke="#00a3e0" stroke-width="1.2" opacity="0.7"/>
       </svg>
     </div>
 
     <div class="filter-section">
-      <input type="text" id="searchInput" class="search-box" placeholder="Search coffees or roasters...">
-      
-      <!-- Sleek Mobile Filter Pills & Ultra-Narrow Custom Sort Bar -->
+      <input type="text" id="searchInput" class="search-box" placeholder="Search coffee beans...">
       <div class="filter-pills-row">
-        <div class="filter-chips-group">
-          <button class="chip-btn active" data-rating="all">All</button>
-          <button class="chip-btn" data-rating="5">5★</button>
-          <button class="chip-btn" data-rating="4">4★+</button>
-          <button class="chip-btn" data-rating="3">3★+</button>
+        <div class="filter-chips-group" id="ratingFilterChips">
+          <button class="chip-btn active" data-rating="all" type="button">All</button>
+          <button class="chip-btn" data-rating="5" type="button">★ 5</button>
+          <button class="chip-btn" data-rating="4" type="button">★ 4+</button>
+          <button class="chip-btn" data-rating="3" type="button">★ 3+</button>
         </div>
-
         <div class="sort-dropdown-custom">
           <select id="sortSelect" class="sort-select-custom">
-            <option value="default">Sort: Default</option>
-            <option value="rating_desc">Rating: High → Low</option>
-            <option value="rating_asc">Rating: Low → High</option>
+            <option value="recent">Recent</option>
+            <option value="rating_desc">Top Rated</option>
+            <option value="rating_asc">Lowest</option>
             <option value="name_asc">Name: A → Z</option>
             <option value="name_desc">Name: Z → A</option>
             <option value="brews_desc">Most Brewed</option>
@@ -708,32 +1196,25 @@
       </div>
     </div>
 
-    <!-- Accordion List of Coffees -->
     <section id="coffeeList" class="coffee-list"></section>
   </main>
-
-  <!-- MODAL 1: Add New Coffee Bean -->
+  <!-- Modal: Add New Coffee -->
   <div id="addCoffeeModal" class="modal-overlay">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>Add Coffee Bean</h2>
-        <button class="close-btn" data-close="addCoffeeModal">&times;</button>
+        <h2>New Coffee Entry</h2>
+        <button class="close-btn" data-close="addCoffeeModal" type="button">&times;</button>
       </div>
-      <form id="addCoffeeForm">
-        <div class="form-group" style="margin-bottom: 10px;">
-          <label for="coffeeName">Coffee Name</label>
-          <input type="text" id="coffeeName" placeholder="e.g. DAK Peach on the beach" required>
+      <form id="addCoffeeForm" style="display:flex;flex-direction:column;gap:11px;">
+        <div class="form-group">
+          <label for="coffeeName">Coffee Name / Roaster</label>
+          <input type="text" id="coffeeName" placeholder="e.g., SEY Burundi Washed" required>
         </div>
-        
-        <div class="form-grid" style="margin-bottom: 10px;">
-          <div class="form-group">
-            <label for="coffeeRating">Initial Rating (1-5)</label>
-            <input type="number" id="coffeeRating" min="1" max="5" step="0.5" placeholder="e.g. 4.5">
-          </div>
+        <div class="form-grid">
           <div class="form-group">
             <label for="coffeeRoast">Roast Level</label>
             <select id="coffeeRoast">
-              <option value="Unknown" selected>Unknown</option>
+              <option value="Unknown">Select...</option>
               <option value="Light">Light</option>
               <option value="Light-Medium">Light-Medium</option>
               <option value="Medium">Medium</option>
@@ -741,265 +1222,1084 @@
               <option value="Dark">Dark</option>
             </select>
           </div>
-        </div>
-
-        <div class="form-group" style="margin-bottom: 10px;">
-          <label>Coffee Bag Photo (Camera / Gallery)</label>
-          <div class="photo-upload-container">
-            <img id="addPhotoPreview" class="photo-preview-box" alt="Preview">
-            <input type="file" id="coffeePhotoInput" accept="image/*" style="font-size: 0.8rem;">
+          <div class="form-group">
+            <label for="coffeeRating">Rating (0–5)</label>
+            <input type="number" id="coffeeRating" step="0.5" min="0" max="5" inputmode="decimal" placeholder="e.g., 4.5">
           </div>
         </div>
-
-        <div class="form-group" style="margin-bottom: 14px;">
-          <label for="coffeeFinalRecipe">Target Dialed Recipe (Optional)</label>
-          <input type="text" id="coffeeFinalRecipe" placeholder="e.g. 5'1, 18g to 36g, 25s, 90°C">
+        <div class="form-group">
+          <label for="coffeePhotoInput">Coffee Bag Photo (Optional)</label>
+          <div class="photo-upload-container">
+            <img id="addPhotoPreview" class="photo-preview-box" alt="Preview">
+            <input type="file" id="coffeePhotoInput" accept="image/*" style="font-size:0.78rem;padding:6px;">
+          </div>
         </div>
-        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Save Coffee</button>
+        <button type="submit" class="btn-primary" style="width:100%;padding:10px;border-radius:10px;">Add Coffee</button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL 2: Add New Brew Attempt Entry -->
+  <!-- Modal: Edit Coffee -->
+  <div id="editCoffeeModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit Coffee Details</h2>
+        <button class="close-btn" data-close="editCoffeeModal" type="button">&times;</button>
+      </div>
+      <form id="editCoffeeForm" style="display:flex;flex-direction:column;gap:11px;">
+        <input type="hidden" id="editCoffeeId">
+        <div class="form-group">
+          <label for="editCoffeeName">Coffee Name / Roaster</label>
+          <input type="text" id="editCoffeeName" required>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="editCoffeeRoast">Roast Level</label>
+            <select id="editCoffeeRoast">
+              <option value="Unknown">Select...</option>
+              <option value="Light">Light</option>
+              <option value="Light-Medium">Light-Medium</option>
+              <option value="Medium">Medium</option>
+              <option value="Medium-Dark">Medium-Dark</option>
+              <option value="Dark">Dark</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editCoffeeRating">Rating (0–5)</label>
+            <input type="number" id="editCoffeeRating" step="0.5" min="0" max="5" inputmode="decimal" placeholder="e.g., 4.5">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editCoffeePhotoInput">Update Bag Photo</label>
+          <div class="photo-upload-container">
+            <img id="editPhotoPreview" class="photo-preview-box" alt="Preview">
+            <input type="file" id="editCoffeePhotoInput" accept="image/*" style="font-size:0.78rem;padding:6px;">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editEspressoTarget">Espresso Target Recipe (Optional)</label>
+          <textarea id="editEspressoTarget" rows="2" placeholder="e.g., 5'1, 18g → 48.7g, 28s, 93°C"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="editPouroverTarget">Pour-Over Target Recipe (Optional)</label>
+          <textarea id="editPouroverTarget" rows="2" placeholder="e.g., 9'2, 22g → 330g, 3:30, 91°C"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;padding:10px;border-radius:10px;">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Log Brew Attempt -->
   <div id="addBrewModal" class="modal-overlay">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>Log Brew Attempt</h2>
-        <button class="close-btn" data-close="addBrewModal">&times;</button>
+        <h2 id="addBrewModalTitle">Log Brew Attempt</h2>
+        <button class="close-btn" data-close="addBrewModal" type="button">&times;</button>
       </div>
-      <form id="addBrewForm">
+      <form id="addBrewForm" style="display:flex;flex-direction:column;gap:10px;">
         <input type="hidden" id="targetCoffeeId">
-        
-        <div class="form-group" style="margin-bottom: 10px;">
-          <label>Target Coffee</label>
-          <input type="text" id="targetCoffeeNameDisplay" readonly disabled style="opacity: 0.8;">
+        <input type="hidden" id="addBrewMethod" value="espresso">
+        <input type="hidden" id="addDrinkStyle" value="hot_latte">
+
+        <div class="method-segmented" role="tablist" aria-label="Brew Method">
+          <button type="button" id="addMethodEspBtn" class="method-seg-btn active-esp">Espresso</button>
+          <button type="button" id="addMethodPoBtn" class="method-seg-btn">Pour-Over</button>
         </div>
 
-        <div class="form-grid-3" style="margin-bottom: 10px;">
+        <div class="prefill-row">
+          <span id="addPrefillBannerText">Prefilled from last Espresso brew</span>
+          <button type="button" id="addAiGuessBtn" class="ai-guess-btn">✨ AI First Try</button>
+        </div>
+
+        <div id="addAiRationale" class="ai-rationale-card">
+          <div id="addAiRationaleTitle" class="ai-rationale-title">✨ AI Suggested Starting Point</div>
+          <div id="addAiRationaleText"></div>
+        </div>
+
+        <div class="form-grid-3">
           <div class="form-group">
             <label for="grindSettingSelect">Grind</label>
             <select id="grindSettingSelect" required></select>
           </div>
           <div class="form-group">
-            <label for="timeTakenInput">Time</label>
+            <label for="doseVal">Dose</label>
             <div class="input-unit-wrapper">
-              <input type="number" id="timeTakenInput" step="1" min="1" max="600" placeholder="25" required>
-              <span class="input-unit-suffix">s</span>
+              <input type="number" id="doseVal" step="0.1" min="0.1" inputmode="decimal" required>
+              <span class="input-unit-suffix">g</span>
             </div>
           </div>
           <div class="form-group">
-            <label for="tempInput">Temp</label>
+            <label for="yieldVal">Yield</label>
             <div class="input-unit-wrapper">
-              <input type="number" id="tempInput" step="1" min="60" max="100" value="90" placeholder="90" required>
+              <input type="number" id="yieldVal" step="0.1" min="0.1" inputmode="decimal" required>
+              <span class="input-unit-suffix">g</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="timeTakenInput" id="addTimeLabel">Time (sec)</label>
+            <div class="input-unit-wrapper">
+              <input type="text" id="timeTakenInput" inputmode="text" placeholder="e.g., 28">
+              <span class="input-unit-suffix" id="addTimeSuffix">s</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="tempInput">Water Temp</label>
+            <div class="input-unit-wrapper">
+              <input type="number" id="tempInput" step="0.5" min="50" max="100" inputmode="decimal" placeholder="93">
               <span class="input-unit-suffix">°C</span>
             </div>
           </div>
         </div>
 
-        <div class="form-grid" style="margin-bottom: 10px;">
-          <div class="form-group">
-            <label for="doseVal">Dose In (g)</label>
-            <input type="number" id="doseVal" step="0.1" value="18" required>
+        <div class="live-helpers-row">
+          <span id="addLiveRatio" class="live-ratio-badge">Ratio 1:2.0</span>
+          <span id="addLiveTimeHelper" class="live-time-helper"></span>
+        </div>
+
+        <div id="addMilkSection" class="milk-section">
+          <div class="milk-top-row">
+            <div class="drink-pills" id="addDrinkPills">
+              <button type="button" class="drink-pill-btn active" data-drink="hot_latte">Hot Latte</button>
+              <button type="button" class="drink-pill-btn" data-drink="iced_latte">Iced Latte</button>
+              <button type="button" class="drink-pill-btn" data-drink="straight">Straight</button>
+            </div>
+            <div class="milk-grams-inline" id="addMilkGramsWrap">
+              <label for="addMilkGrams">Milk</label>
+              <div class="milk-grams-input-wrap">
+                <input type="number" id="addMilkGrams" step="5" min="0" inputmode="numeric" placeholder="160">
+                <span class="input-unit-suffix">g</span>
+              </div>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="yieldVal">Yield Out (g)</label>
-            <input type="number" id="yieldVal" step="0.1" value="36" required>
+          <div class="form-group" id="addEspSipGroup">
+            <label for="addEspSipNotes" style="font-size:0.74rem;color:var(--text-muted);">Straight Espresso Sip (optional)</label>
+            <input type="text" id="addEspSipNotes" placeholder="Quick taste before milk (e.g., bright berry, slightly sour)">
           </div>
         </div>
 
-        <div class="form-group" style="margin-bottom: 14px;">
-          <label for="brewComments">Tasting Notes / Comments</label>
-          <textarea id="brewComments" placeholder="e.g. Sweeter finish, balanced acidity..."></textarea>
+        <div class="form-group">
+          <label for="brewComments" id="addNotesLabel">Latte Notes &amp; Next Adjustments</label>
+          <textarea id="brewComments" rows="2" placeholder="Balanced sweetness? Grind finer/coarser next time?"></textarea>
         </div>
 
-        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Add Brew Entry</button>
+        <button type="submit" class="btn-primary" style="width:100%;padding:10px;border-radius:10px;">Save Brew Entry</button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: Edit Brew Attempt Entry -->
+  <!-- Modal: Edit Brew Attempt -->
   <div id="editBrewModal" class="modal-overlay">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>Edit Brew Attempt</h2>
-        <button class="close-btn" data-close="editBrewModal">&times;</button>
+        <h2>Edit Brew Entry</h2>
+        <button class="close-btn" data-close="editBrewModal" type="button">&times;</button>
       </div>
-      <form id="editBrewForm">
+      <form id="editBrewForm" style="display:flex;flex-direction:column;gap:10px;">
         <input type="hidden" id="editBrewCoffeeId">
         <input type="hidden" id="editBrewId">
-        
-        <div class="form-grid-3" style="margin-bottom: 10px;">
+        <input type="hidden" id="editBrewMethod" value="espresso">
+        <input type="hidden" id="editDrinkStyle" value="">
+
+        <div class="method-segmented" role="tablist" aria-label="Edit Brew Method">
+          <button type="button" id="editMethodEspBtn" class="method-seg-btn active-esp">Espresso</button>
+          <button type="button" id="editMethodPoBtn" class="method-seg-btn">Pour-Over</button>
+        </div>
+
+        <div class="form-grid-3">
           <div class="form-group">
             <label for="editGrindSettingSelect">Grind</label>
             <select id="editGrindSettingSelect" required></select>
           </div>
           <div class="form-group">
-            <label for="editTimeTakenInput">Time</label>
+            <label for="editDoseVal">Dose</label>
             <div class="input-unit-wrapper">
-              <input type="number" id="editTimeTakenInput" step="1" min="1" max="600" placeholder="25" required>
-              <span class="input-unit-suffix">s</span>
+              <input type="number" id="editDoseVal" step="0.1" min="0.1" inputmode="decimal" required>
+              <span class="input-unit-suffix">g</span>
             </div>
           </div>
           <div class="form-group">
-            <label for="editTempInput">Temp</label>
+            <label for="editYieldVal">Yield</label>
             <div class="input-unit-wrapper">
-              <input type="number" id="editTempInput" step="1" min="60" max="100" value="90" placeholder="90" required>
+              <input type="number" id="editYieldVal" step="0.1" min="0.1" inputmode="decimal" required>
+              <span class="input-unit-suffix">g</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="editTimeTakenInput" id="editTimeLabel">Time (sec)</label>
+            <div class="input-unit-wrapper">
+              <input type="text" id="editTimeTakenInput" inputmode="text">
+              <span class="input-unit-suffix" id="editTimeSuffix">s</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="editTempInput">Water Temp</label>
+            <div class="input-unit-wrapper">
+              <input type="number" id="editTempInput" step="0.5" min="50" max="100" inputmode="decimal">
               <span class="input-unit-suffix">°C</span>
             </div>
           </div>
         </div>
 
-        <div class="form-grid" style="margin-bottom: 10px;">
-          <div class="form-group">
-            <label for="editDoseVal">Dose In (g)</label>
-            <input type="number" id="editDoseVal" step="0.1" value="18" required>
+        <div class="live-helpers-row">
+          <span id="editLiveRatio" class="live-ratio-badge">Ratio 1:2.0</span>
+          <span id="editLiveTimeHelper" class="live-time-helper"></span>
+        </div>
+
+        <div id="editMilkSection" class="milk-section">
+          <div class="milk-top-row">
+            <div class="drink-pills" id="editDrinkPills">
+              <button type="button" class="drink-pill-btn" data-drink="hot_latte">Hot Latte</button>
+              <button type="button" class="drink-pill-btn" data-drink="iced_latte">Iced Latte</button>
+              <button type="button" class="drink-pill-btn" data-drink="straight">Straight</button>
+            </div>
+            <div class="milk-grams-inline" id="editMilkGramsWrap">
+              <label for="editMilkGrams">Milk</label>
+              <div class="milk-grams-input-wrap">
+                <input type="number" id="editMilkGrams" step="5" min="0" inputmode="numeric" placeholder="160">
+                <span class="input-unit-suffix">g</span>
+              </div>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="editYieldVal">Yield Out (g)</label>
-            <input type="number" id="editYieldVal" step="0.1" value="36" required>
+          <div class="form-group" id="editEspSipGroup">
+            <label for="editEspSipNotes" style="font-size:0.74rem;color:var(--text-muted);">Straight Espresso Sip (optional)</label>
+            <input type="text" id="editEspSipNotes" placeholder="Quick taste before milk">
           </div>
         </div>
 
-        <div class="form-group" style="margin-bottom: 14px;">
-          <label for="editBrewComments">Tasting Notes / Comments</label>
-          <textarea id="editBrewComments" placeholder="e.g. Sweeter finish, balanced acidity..."></textarea>
+        <div class="form-group">
+          <label for="editBrewComments" id="editNotesLabel">Notes</label>
+          <textarea id="editBrewComments" rows="3"></textarea>
         </div>
 
-        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Update Brew Entry</button>
+        <button type="submit" class="btn-primary" style="width:100%;padding:10px;border-radius:10px;">Save Brew Changes</button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL 3: Edit Coffee Details & Rating -->
-  <div id="editCoffeeModal" class="modal-overlay">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2>Edit Coffee Details</h2>
-        <button class="close-btn" data-close="editCoffeeModal">&times;</button>
-      </div>
-      <form id="editCoffeeForm">
-        <input type="hidden" id="editCoffeeId">
-        
-        <div class="form-group" style="margin-bottom: 10px;">
-          <label for="editCoffeeName">Coffee Name</label>
-          <input type="text" id="editCoffeeName" required>
-        </div>
-
-        <div class="form-grid" style="margin-bottom: 10px;">
-          <div class="form-group">
-            <label for="editCoffeeRating">Final Rating (1 to 5)</label>
-            <input type="number" id="editCoffeeRating" min="1" max="5" step="0.5" placeholder="e.g. 4.5">
-          </div>
-          <div class="form-group">
-            <label for="editCoffeeRoast">Roast Level</label>
-            <select id="editCoffeeRoast">
-              <option value="Unknown">Unknown</option>
-              <option value="Light">Light</option>
-              <option value="Light-Medium">Light-Medium</option>
-              <option value="Medium">Medium</option>
-              <option value="Medium-Dark">Medium-Dark</option>
-              <option value="Dark">Dark</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group" style="margin-bottom: 10px;">
-          <label>Coffee Bag Photo (Camera / Gallery)</label>
-          <div class="photo-upload-container">
-            <img id="editPhotoPreview" class="photo-preview-box" alt="Preview">
-            <input type="file" id="editCoffeePhotoInput" accept="image/*" style="font-size: 0.8rem;">
-          </div>
-        </div>
-
-        <div class="form-group" style="margin-bottom: 14px;">
-          <label for="editCoffeeFinalRecipe">Final Target Recipe</label>
-          <input type="text" id="editCoffeeFinalRecipe" placeholder="e.g. 5'1, 18g to 36-37g, 25s, 90°C">
-        </div>
-
-        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Update Coffee</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL 4: Unified Storage & Sync Modal -->
+  <!-- Modal: Settings (AI First-Try + GitHub Sync + Backup) -->
   <div id="storageModal" class="modal-overlay">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>Sync & Storage</h2>
-        <button class="close-btn" data-close="storageModal">&times;</button>
+        <h2>Settings &amp; Sync</h2>
+        <button class="close-btn" data-close="storageModal" type="button">&times;</button>
       </div>
 
       <div class="sync-section">
-        <div class="sync-title">GitHub Cloud Auto-Sync</div>
-        <div style="display: flex; gap: 8px;">
-          <button id="pushGithubBtn" class="btn-primary" style="flex: 1; justify-content: center;" type="button">Push to GitHub</button>
-          <button id="pullGithubBtn" class="btn-secondary" style="flex: 1; justify-content: center;" type="button">Pull from GitHub</button>
+        <div class="sync-title">✨ AI First-Try Settings (Gemini API)</div>
+        <p style="font-size:0.74rem;color:var(--text-muted);line-height:1.4;">Paste a free Gemini API key from aistudio.google.com/apikey to enable bag-photo reading & personalized first-try recipes. Saved only on this device (never pushed to GitHub).</p>
+        <form id="aiConfigForm" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="form-group">
+            <label for="geminiApiKey">Gemini API Key (Device-Only)</label>
+            <input type="password" id="geminiApiKey" placeholder="AIza..." autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="geminiModelSelect">Model</label>
+            <select id="geminiModelSelect">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended · Vision)</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Fastest)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (Highest Reasoning)</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="submit" class="btn-primary" style="flex:1;padding:7px;border-radius:8px;">Save AI Key</button>
+            <button type="button" id="clearAiKeyBtn" class="btn-secondary">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="sync-section">
+        <div class="sync-title">☁️ GitHub Live Sync</div>
+        <p style="font-size:0.74rem;color:var(--text-muted);line-height:1.4;">Configure your repo & Personal Access Token once on this device. Push checks for remote updates before writing so another device's edits aren't accidentally overwritten.</p>
+        <form id="githubForm" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ghOwner">GitHub User</label>
+              <input type="text" id="ghOwner" value="xilintao-cmd" required>
+            </div>
+            <div class="form-group">
+              <label for="ghRepo">Repo Name</label>
+              <input type="text" id="ghRepo" value="coffee-tracker" required>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ghBranch">Branch</label>
+              <input type="text" id="ghBranch" value="main" required>
+            </div>
+            <div class="form-group">
+              <label for="ghToken">Personal Access Token</label>
+              <input type="password" id="ghToken" placeholder="ghp_..." autocomplete="off">
+            </div>
+          </div>
+          <button type="submit" class="btn-secondary" style="width:100%;">Save GitHub Config</button>
+        </form>
+        <div style="display:flex;gap:8px;margin-top:2px;">
+          <button id="pushGithubBtn" class="btn-primary" style="flex:1;padding:8px;border-radius:8px;" type="button">Push to GitHub</button>
+          <button id="pullGithubBtn" class="btn-secondary" style="flex:1;" type="button">Pull from GitHub</button>
         </div>
       </div>
 
-      <form id="githubForm" class="sync-section">
-        <div class="sync-title">GitHub API Settings</div>
-        <div class="form-group">
-          <label for="ghOwner">GitHub Username</label>
-          <input type="text" id="ghOwner" placeholder="e.g. xilintao-cmd" required>
-        </div>
-        <div class="form-group">
-          <label for="ghRepo">Repository Name</label>
-          <input type="text" id="ghRepo" placeholder="e.g. coffee-tracker" required>
-        </div>
-        <div class="form-group">
-          <label for="ghBranch">Branch</label>
-          <input type="text" id="ghBranch" value="main" required>
-        </div>
-        <div class="form-group">
-          <label for="ghToken">Personal Access Token (PAT)</label>
-          <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" required>
-        </div>
-        <button type="submit" class="btn-secondary" style="width: 100%; justify-content: center;">Save Credentials</button>
-      </form>
-
       <div class="sync-section">
-        <div class="sync-title">Manual JSON Backup Files</div>
-        <div style="display: flex; gap: 8px;">
-          <button id="exportBtn" class="btn-secondary" style="flex: 1; justify-content: center;" type="button">Export JSON</button>
-          <button id="importBtn" class="btn-secondary" style="flex: 1; justify-content: center;" type="button">Import JSON</button>
-          <input type="file" id="importFileInput" accept=".json" style="display: none;">
+        <div class="sync-title">💾 Local Backup (JSON)</div>
+        <div style="display:flex;gap:8px;">
+          <button id="exportBtn" class="btn-secondary" style="flex:1;" type="button">Export JSON</button>
+          <button id="importBtn" class="btn-secondary" style="flex:1;" type="button">Import JSON</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
         </div>
+      </div>
+
+      <div class="settings-version">Coffee Journal · v2.0</div>
+    </div>
+  </div>
+
+  <!-- Modal: In-App Confirmation Dialog -->
+  <div id="confirmModal" class="modal-overlay">
+    <div class="modal-content" style="max-width:340px;">
+      <div class="modal-header">
+        <h2 id="confirmTitle">Confirm</h2>
+        <button class="close-btn" data-close="confirmModal" type="button">&times;</button>
+      </div>
+      <p id="confirmMessage" style="font-size:0.84rem;color:var(--text-secondary);line-height:1.45;"></p>
+      <div class="confirm-actions">
+        <button id="confirmCancelBtn" class="btn-secondary" type="button">Cancel</button>
+        <button id="confirmOkBtn" class="btn-danger" type="button">Confirm</button>
       </div>
     </div>
   </div>
 
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
   <script>
     (function () {
       'use strict';
 
+      const GH_CONFIG_KEY = 'coffee_journal_github_config_v1';
+      const GH_LAST_SHA_KEY = 'coffee_journal_last_sha_v1';
+      const AI_CONFIG_KEY = 'coffee_journal_ai_config_v1';
+      const ALLOWED_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro'];
+
+      const DEFAULT_DRAWING_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<rect width="100" height="100" fill="#f0f9fd" rx="16"/>' +
+        '<path d="M26 24 L74 24 L70 84 L30 84 Z" fill="#ffffff" stroke="#00a3e0" stroke-width="3" stroke-linejoin="round"/>' +
+        '<path d="M26 24 L32 14 L68 14 L74 24" fill="#d9f1fc" stroke="#00a3e0" stroke-width="3" stroke-linejoin="round"/>' +
+        '<rect x="37" y="42" width="26" height="22" rx="4" fill="#f0f9fd" stroke="#00a3e0" stroke-width="2.5"/>' +
+        '<circle cx="50" cy="53" r="5" fill="#00a3e0" opacity="0.45"/>' +
+        '</svg>'
+      );
+
+      const BRAND_BAG_PHOTOS = {
+        'c2': 'https://www.partnerscoffee.com/cdn/shop/files/Bedford_Front_Pack_Shot_.png_2.png?v=1787582315&width=800',
+        'c8': 'https://st.kofio.co/img_product/boeV9yxzHn2OwWv/18096/gQW4ePIRkTzKJsmVd96b_102573.png',
+        'c10': 'https://hydrangea.coffee/cdn/shop/files/Debbie_Peach_Coferment_Peach_Lavender.png?v=1736231090&width=800',
+        'c11': 'https://vertigocoffee.com/wp-content/uploads/2018/11/Baroque_web-1.png',
+        'c12': 'https://res.cloudinary.com/hbhhv9rz9/image/upload/f_auto,c_limit,w_800,q_auto/2024/2024%20Updated%20Packaging/Hayes%20Valley%20Espresso/M1_HayesValleyEspresso_Hero_1.png',
+        'c13': 'https://sightglasscoffee.com/cdn/shop/files/CrownPoint_1.png',
+        'c15': 'https://sightglasscoffee.com/cdn/shop/files/Toketee_1.png',
+        'c18': 'https://fellowproducts.com/cdn/shop/articles/03.10.26_drops_youtube_Olympia_PeruElEspiritu_930b34c1-d18b-4c9a-903c-9f76321dfab1.jpg?v=1773154560',
+        'c19': 'https://onyxcoffeelab.com/cdn/shop/files/monarch_a49496c5-566d-4cbb-bb8a-02b3b2f86a86_1200x.png?v=1725632202'
+      };
+
+      const INITIAL_SNAPSHOT = [];
+
+      let coffeeData = [];
+      let activeRatingFilter = 'all';
+      let currentPhotoBase64 = null;
+      let editingPhotoBase64 = null;
+      const expandedCardIds = new Set();
+      const cardMethodTabs = new Map();
+      let confirmCallback = null;
+      let toastTimer = null;
+
+      let activeLogCoffee = null;
+      let addFormDirty = false;
+      let editFormDirty = false;
+
+      // DOM References
+      const coffeeList = document.getElementById('coffeeList');
+      const searchInput = document.getElementById('searchInput');
+      const sortSelect = document.getElementById('sortSelect');
+      const ratingChips = document.querySelectorAll('#ratingFilterChips .chip-btn');
+
+      const addCoffeeModal = document.getElementById('addCoffeeModal');
+      const editCoffeeModal = document.getElementById('editCoffeeModal');
+      const addBrewModal = document.getElementById('addBrewModal');
+      const editBrewModal = document.getElementById('editBrewModal');
+      const storageModal = document.getElementById('storageModal');
+      const confirmModal = document.getElementById('confirmModal');
+      const toastBanner = document.getElementById('toastBanner');
+
+      const addCoffeeForm = document.getElementById('addCoffeeForm');
+      const editCoffeeForm = document.getElementById('editCoffeeForm');
+      const addBrewForm = document.getElementById('addBrewForm');
+      const editBrewForm = document.getElementById('editBrewForm');
+      const aiConfigForm = document.getElementById('aiConfigForm');
+      const githubForm = document.getElementById('githubForm');
+
+      const openAddCoffeeBtn = document.getElementById('openAddCoffeeBtn');
+      const openStorageModalBtn = document.getElementById('openStorageModalBtn');
+      const quickSyncBtn = document.getElementById('quickSyncBtn');
+      const pushGithubBtn = document.getElementById('pushGithubBtn');
+      const pullGithubBtn = document.getElementById('pullGithubBtn');
+      const exportBtn = document.getElementById('exportBtn');
+      const importBtn = document.getElementById('importBtn');
+      const importFileInput = document.getElementById('importFileInput');
+      const clearAiKeyBtn = document.getElementById('clearAiKeyBtn');
+
+      const grindSettingSelect = document.getElementById('grindSettingSelect');
+      const editGrindSettingSelect = document.getElementById('editGrindSettingSelect');
+
+      // --- Storage & Config Helpers ---
+
       const STORAGE_KEY = 'coffee_journal_data_v4';
-      const GH_CONFIG_KEY = 'coffee_journal_gh_config_v1';
-
-      // Drawing-Style Coffee Bag Placeholder SVG (Data URI)
-      const DEFAULT_DRAWING_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-          <rect width="100" height="100" fill="#faf9f6" rx="16"/>
-          <path d="M32 22 L68 22 L75 32 L72 82 Q72 85 68 85 L32 85 Q28 85 28 82 L25 32 Z" fill="#ffffff" stroke="#4a4a4d" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M30 26 L70 26" stroke="#4a4a4d" stroke-width="2"/>
-          <circle cx="63" cy="30" r="2.2" fill="none" stroke="#4a4a4d" stroke-width="1.5"/>
-          <rect x="34" y="40" width="32" height="36" rx="3" fill="#faf9f6" stroke="#d5d5d8" stroke-width="1.5"/>
-          <path d="M50 46 Q56 50 50 60 Q44 50 50 46 Z" fill="none" stroke="#00a3e0" stroke-width="1.8"/>
-          <path d="M50 48 L50 58" stroke="#00a3e0" stroke-width="1.5"/>
-          <circle cx="50" cy="67" r="1.5" fill="#00a3e0"/>
-        </svg>
-      `);
-
-      function utf8ToBase64(str) {
-        return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function (match, p1) {
-          return String.fromCharCode('0x' + p1);
-        }));
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(coffeeData));
+        } catch (e) {
+          showToast('Local storage full — try a smaller bag photo.');
+        }
+      }
+      async function loadData() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          try {
+            const parsed = JSON.parse(stored);
+            if (Array.isArray(parsed)) return parsed;
+          } catch (e) {}
+        }
+        try {
+          const res = await fetch('./coffees.json?t=' + Date.now(), { cache: 'no-store' });
+          if (res.ok) {
+            const jsonData = await res.json();
+            if (Array.isArray(jsonData)) {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(jsonData));
+              return jsonData;
+            }
+          }
+        } catch (e) {}
+        return [];
       }
 
-      function base64ToUtf8(str) {
-        return decodeURIComponent(Array.prototype.map.call(atob(str), function (c) {
-          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-        }).join(''));
+      function getAiConfig() {
+        try {
+          const raw = localStorage.getItem(AI_CONFIG_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getCoffeePhotoSrc(coffee) {
+        if (coffee && typeof coffee.photo === 'string' && coffee.photo.startsWith('data:image/')) {
+          return coffee.photo;
+        }
+        if (coffee && coffee.id && Object.prototype.hasOwnProperty.call(BRAND_BAG_PHOTOS, coffee.id)) {
+          const url = BRAND_BAG_PHOTOS[coffee.id];
+          if (typeof url === 'string' && url.startsWith('https://')) return url;
+        }
+        return DEFAULT_DRAWING_SVG;
+      }
+
+      function applyPhotoToImg(imgEl, coffee) {
+        const src = getCoffeePhotoSrc(coffee);
+        imgEl.referrerPolicy = 'no-referrer';
+        imgEl.onerror = () => {
+          if (imgEl.src !== DEFAULT_DRAWING_SVG) {
+            imgEl.onerror = null;
+            imgEl.src = DEFAULT_DRAWING_SVG;
+          }
+        };
+        imgEl.src = src;
+      }
+
+      // --- UI Helpers ---
+
+      function showToast(msg) {
+        toastBanner.textContent = msg;
+        toastBanner.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastBanner.classList.remove('visible'), 2800);
+      }
+
+      function showConfirm(title, message, onConfirm, confirmLabel) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        document.getElementById('confirmOkBtn').textContent = confirmLabel || 'Confirm';
+        confirmCallback = onConfirm;
+        openModal(confirmModal);
+      }
+
+      function openModal(el) { el.classList.add('open'); }
+      function closeModal(el) { el.classList.remove('open'); }
+      function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+      function parseTimeToSeconds(raw) {
+        if (raw === null || raw === undefined) return null;
+        const s = String(raw).trim().toLowerCase();
+        if (!s || s === 'n/a') return null;
+        const mmss = s.match(/^(\d+)\s*:\s*(\d{1,2})$/);
+        if (mmss) {
+          const mins = parseInt(mmss[1], 10);
+          const secs = parseInt(mmss[2], 10);
+          if (secs >= 0 && secs < 60) return mins * 60 + secs;
+        }
+        const pureSec = s.match(/^(\d+(?:\.\d+)?)\s*s?$/);
+        if (pureSec) return Math.round(parseFloat(pureSec[1]));
+        return null;
+      }
+
+      function formatSecondsToMmSs(secs) {
+        const m = Math.floor(secs / 60);
+        const s = secs % 60;
+        return `${m}:${String(s).padStart(2, '0')}`;
+      }
+
+      function formatBrewTimeDisplay(rawTime, method) {
+        const secs = parseTimeToSeconds(rawTime);
+        if (secs === null) return rawTime || 'N/A';
+        if (method === 'pourover' && secs >= 60) return formatSecondsToMmSs(secs);
+        return `${secs}s`;
+      }
+
+      function formatTimeForInput(rawTime, method) {
+        const secs = parseTimeToSeconds(rawTime);
+        if (secs === null) {
+          if (!rawTime || rawTime === 'N/A') return '';
+          return String(rawTime).replace(/s$/i, '');
+        }
+        if (method === 'pourover' && secs >= 60) return formatSecondsToMmSs(secs);
+        return String(secs);
+      }
+
+      function normalizeTimeForStorage(rawInput) {
+        const secs = parseTimeToSeconds(rawInput);
+        if (secs !== null && secs > 0) return `${secs}s`;
+        const trimmed = String(rawInput || '').trim();
+        if (!trimmed) return 'N/A';
+        return trimmed.endsWith('s') ? trimmed : `${trimmed}s`;
+      }
+
+      function inferBrewMethod(brew) {
+        if (brew && (brew.method === 'espresso' || brew.method === 'pourover')) {
+          return brew.method;
+        }
+        const dose = parseFloat(brew && brew.dose);
+        const yieldOut = parseFloat(brew && brew.yield);
+        const ratio = (dose > 0 && yieldOut > 0) ? (yieldOut / dose) : parseFloat(brew && brew.ratio);
+        const secs = parseTimeToSeconds(brew && brew.time);
+        const comments = String((brew && brew.comments) || '');
+        if ((ratio && ratio >= 5) || (yieldOut && yieldOut >= 80) || (secs && secs >= 75) || /pour[\s-]?over/i.test(comments)) {
+          return 'pourover';
+        }
+        return 'espresso';
+      }
+
+      function parseEspressoDetails(brew) {
+        if (brew && (brew.drinkStyle || brew.espressoNotes)) {
+          return {
+            drinkStyle: brew.drinkStyle || '',
+            milkGrams: brew.milkGrams || null,
+            espressoNotes: (brew.espressoNotes || '').trim(),
+            mainNotes: (brew.comments || '').trim(),
+            isStructured: true
+          };
+        }
+
+        const txt = String((brew && brew.comments) || '').trim();
+        if (!txt) {
+          return { drinkStyle: '', milkGrams: null, espressoNotes: '', mainNotes: '', isStructured: false };
+        }
+
+        const milkMatch =
+          txt.match(/\+?\s*(\d{2,3})\s*g\s*(?:whole\s+|soy\s+)?(?:milk|whole|soy|hot\s+latte|iced?\s+latte)/i) ||
+          txt.match(/milk\s*(?:to\s*)?(\d{2,3})\s*g/i);
+        const milkGrams = milkMatch ? parseInt(milkMatch[1], 10) : null;
+        const hasMilkKw = /\b(milk|latte|soy|whole)\b/i.test(txt);
+        const hasIce = !/no\s+ice/i.test(txt) && /\bice[d]?\b/i.test(txt);
+        const drinkStyle = hasMilkKw ? (hasIce ? 'iced_latte' : 'hot_latte') : '';
+
+        const lines = txt.split('\n').map(l => l.trim()).filter(Boolean);
+        const espLines = [];
+        const latteLines = [];
+        const otherLines = [];
+
+        lines.forEach(ln => {
+          const clean = ln.replace(/^[-•*]\s*/, '').trim();
+          const mEsp = clean.match(/^espresso\s*[:\s]\s*(.+)$/i);
+          const mLat = clean.match(/^(?:latte|with\s+\d+\s*g\s*milk|\+\s*\d+\s*g\s*milk)\s*[:,.\s]\s*(.+)$/i);
+          if (mEsp) {
+            espLines.push(mEsp[1].trim());
+          } else if (mLat) {
+            const rest = mLat[1].replace(/^[&,.\s]+/, '').trim();
+            if (rest) latteLines.push(rest);
+          } else {
+            otherLines.push(ln);
+          }
+        });
+
+        if (espLines.length > 0 && (latteLines.length > 0 || otherLines.length > 0 || drinkStyle)) {
+          return {
+            drinkStyle: drinkStyle,
+            milkGrams: milkGrams,
+            espressoNotes: espLines.join(' '),
+            mainNotes: latteLines.concat(otherLines).join('\n').trim(),
+            isStructured: true
+          };
+        }
+
+        if (latteLines.length > 0 && otherLines.length === 0) {
+          return {
+            drinkStyle: drinkStyle,
+            milkGrams: milkGrams,
+            espressoNotes: '',
+            mainNotes: latteLines.join('\n').trim(),
+            isStructured: false
+          };
+        }
+
+        return {
+          drinkStyle: drinkStyle,
+          milkGrams: milkGrams,
+          espressoNotes: '',
+          mainNotes: txt,
+          isStructured: false
+        };
+      }
+
+      function formatDrinkBadgeText(drinkStyle, milkGrams) {
+        if (drinkStyle === 'hot_latte') return milkGrams ? `Hot Latte · ${milkGrams}g` : 'Hot Latte';
+        if (drinkStyle === 'iced_latte') return milkGrams ? `Iced Latte · ${milkGrams}g` : 'Iced Latte';
+        if (drinkStyle === 'straight') return 'Straight';
+        return '';
+      }
+
+      function getTargetRecipes(coffee) {
+        if (coffee.targetRecipes && typeof coffee.targetRecipes === 'object') {
+          return {
+            espresso: coffee.targetRecipes.espresso || '',
+            pourover: coffee.targetRecipes.pourover || ''
+          };
+        }
+        const legacy = (coffee.finalRecipe || '').trim();
+        if (!legacy) return { espresso: '', pourover: '' };
+        const yieldMatch = legacy.match(/(?:to|→|->)\s*(\d+(?:\.\d+)?)\s*g/i);
+        const legacyYield = yieldMatch ? parseFloat(yieldMatch[1]) : 0;
+        const allPo = Array.isArray(coffee.brews) && coffee.brews.length > 0 &&
+          coffee.brews.every(b => inferBrewMethod(b) === 'pourover');
+        if (/pour[\s-]?over/i.test(legacy) || legacyYield >= 80 || allPo) {
+          return { espresso: '', pourover: legacy };
+        }
+        return { espresso: legacy, pourover: '' };
+      }
+
+      function setTargetRecipes(coffee, espStr, poStr) {
+        coffee.targetRecipes = {
+          espresso: (espStr || '').trim(),
+          pourover: (poStr || '').trim()
+        };
+        coffee.finalRecipe = coffee.targetRecipes.espresso || coffee.targetRecipes.pourover || '';
+      }
+
+      /**
+       * Non-destructively parses both legacy finalRecipe strings (like SEY Sike Bokasso, TANAT, Onyx)
+       * and newly pinned targets into structured parameters + clean readable note lines.
+       */
+      function parseTargetRecipeDisplay(rawText, method) {
+        const raw = String(rawText || '').trim();
+        if (!raw) return { hasParams: false, notes: [] };
+
+        const re = /^([0-9]+(?:'[0-9]*)?)\s*,\s*(\d+(?:\.\d+)?g)\s*(?:to|→|->)\s*([\d.-]+g)(?:\s*\((1:[\d.]+)\))?(?:\s*,\s*(\d+:\d+|\d+(?:\.\d+)?s))?(?:\s*,\s*(\d+(?:\.\d+)?°C))?(?:\s*,\s*((?:Hot|Iced)\s+Latte(?:\s*·\s*\d+g)?|Straight))?(.*)$/is;
+        const m = raw.match(re);
+        if (!m) {
+          return {
+            hasParams: false,
+            notes: raw.split('\n').map(s => s.trim()).filter(Boolean).map(t => ({ label: '', text: t }))
+          };
+        }
+
+        const grind = m[1].trim();
+        const doseYield = `${m[2]} → ${m[3]}`;
+        const ratio = m[4] ? m[4].trim() : '';
+        const time = m[5] ? formatBrewTimeDisplay(m[5].trim(), method) : '';
+        const temp = m[6] ? m[6].trim() : '';
+        const drinkBadge = m[7] ? m[7].trim() : '';
+        let rest = (m[8] || '').trim();
+        rest = rest.replace(/^\.\s*/, '').trim();
+
+        const notes = [];
+        if (rest) {
+          // Break clogged inline sections like ".)Espresso:" or "punchy. 1st +160g" onto clean lines
+          const normalized = rest
+            .replace(/([.)!])\s*(?=(?:Espresso|Esp|Iced Latte|Hot Latte|Latte)\s*:)/gi, '$1\n')
+            .replace(/\.\s+(?=1st\s+\+|2nd\s+(?:hot|ice))/gi, '.\n');
+
+          normalized.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+            const clean = line.replace(/^[-•*]\s*/, '').trim();
+            if (!clean) return;
+            const labelMatch = clean.match(/^(Espresso|Esp|Iced Latte|Hot Latte|Latte)\s*:\s*(.+)$/i);
+            if (labelMatch) {
+              const lbl = labelMatch[1].toLowerCase() === 'esp' ? 'Espresso' : labelMatch[1];
+              notes.push({ label: lbl, text: labelMatch[2].trim() });
+            } else {
+              notes.push({ label: '', text: clean });
+            }
+          });
+        }
+
+        return {
+          hasParams: true,
+          grind,
+          doseYield,
+          ratio,
+          time,
+          temp,
+          drinkBadge,
+          notes
+        };
+      }
+
+      function computeRatioString(dose, yieldOut) {
+        const d = parseFloat(dose);
+        const y = parseFloat(yieldOut);
+        if (!isNaN(d) && !isNaN(y) && d > 0 && y > 0) return (y / d).toFixed(1);
+        return null;
+      }
+
+      function populateGrindOptions(selectEl, extraLegacyValue) {
+        selectEl.replaceChildren();
+        const standardValues = [];
+        for (let i = 0; i <= 9; i++) {
+          standardValues.push(`${i}`, `${i}'1`, `${i}'2`);
+        }
+        if (extraLegacyValue && !standardValues.includes(extraLegacyValue)) {
+          const legacyOpt = document.createElement('option');
+          legacyOpt.value = extraLegacyValue;
+          legacyOpt.textContent = `${extraLegacyValue} (legacy)`;
+          selectEl.appendChild(legacyOpt);
+        }
+        standardValues.forEach(step => {
+          const opt = document.createElement('option');
+          opt.value = step;
+          opt.textContent = step;
+          selectEl.appendChild(opt);
+        });
+      }
+
+      function makeDivider() {
+        const d = document.createElement('span');
+        d.className = 'metric-divider';
+        d.setAttribute('aria-hidden', 'true');
+        return d;
+      }
+
+      // --- Local Heuristic Fallback + Live Gemini API ---
+      function generateLocalFirstTryGuess(coffee, method) {
+        const nameLower = (coffee.name || '').toLowerCase();
+        const roast = (coffee.roastLevel || 'Unknown').toLowerCase();
+
+        if (method === 'pourover') {
+          if (roast === 'dark' || roast === 'medium-dark') {
+            return {
+              grind: "9'2", dose: 18, yield: 270, time: '2:45', temp: 89,
+              drinkStyle: '', milkGrams: null,
+              rationale: `Darker roast (${coffee.roastLevel}): cooler 89°C water and a 1:15 ratio prevent bitterness while keeping body round.`
+            };
+          }
+          return {
+            grind: "9'2", dose: 18, yield: 285, time: '2:50', temp: 92,
+            drinkStyle: '', milkGrams: null,
+            rationale: `Calibrated to your TANAT Pour-Over logs (9'2, 1:15–1:16) with 92°C for ${coffee.roastLevel || 'light-medium'} clarity.`
+          };
+        }
+
+        if (roast === 'light') {
+          const isUltraLight = /sey|tanat|hydrangea|dak|ethiop|burundi|kenya|geisha|gesha/.test(nameLower);
+          return {
+            grind: isUltraLight ? "4'1" : "4'2",
+            dose: 18,
+            yield: isUltraLight ? 46 : 44,
+            time: '30',
+            temp: isUltraLight ? 94 : 93,
+            drinkStyle: 'hot_latte',
+            milkGrams: 160,
+            rationale: isUltraLight
+              ? `Matched to your light washed/floral beans (SEY at 3'1–4'2, 94°C, ~1:2.6): finer grind + hotter water + longer pull to open sweetness.`
+              : `Light roast baseline from your journal: 4'2 grind, 1:2.4 ratio at 93°C to balance acidity before adding 160g milk.`
+          };
+        }
+        if (roast === 'light-medium') {
+          return {
+            grind: "5'1", dose: 18, yield: 45, time: '29', temp: 93,
+            drinkStyle: 'hot_latte', milkGrams: 160,
+            rationale: `Matched to your Goodboybob / DAK Light-Medium targets (5'1, 18g → 45g, 93°C) with 160g milk.`
+          };
+        }
+        if (roast === 'dark' || roast === 'medium-dark') {
+          return {
+            grind: "6'2", dose: 18, yield: 38, time: '26', temp: 90,
+            drinkStyle: 'hot_latte', milkGrams: 160,
+            rationale: `Matched to your Big Mug / Vertigo / Blue Bottle darker roasts (6'2–7, 1:2.1 at 90°C) for sweet chocolatey lattes.`
+          };
+        }
+        return {
+          grind: "5'1", dose: 18, yield: 40, time: '28', temp: 91,
+          drinkStyle: 'hot_latte', milkGrams: 160,
+          rationale: `Balanced medium baseline from your dialed-in history (5'1, 1:2.2 at 91°C) with 160g milk.`
+        };
+      }
+
+      // Option A: Direct Gemini API (multimodal vision + user's dialed-in history)
+      // TODO(security): Static GitHub Pages PWA has no backend proxy; user stores their personal
+      // free-tier Gemini API key in device localStorage (never synced to GitHub) and sends it
+      // via the x-goog-api-key header (never in query params).
+      async function requestAiFirstTry(coffee, method) {
+        const cfg = getAiConfig();
+        if (!cfg || !cfg.apiKey) {
+          const local = generateLocalFirstTryGuess(coffee, method);
+          local.sourceLabel = '✨ Local History Estimate (Add Gemini Key in Settings for Bag Vision)';
+          return local;
+        }
+
+        const model = ALLOWED_GEMINI_MODELS.includes(cfg.model) ? cfg.model : 'gemini-2.5-flash';
+        const historySummary = coffeeData
+          .filter(c => c.id !== coffee.id && Array.isArray(c.brews) && c.brews.length > 0)
+          .slice(0, 12)
+          .map(c => {
+            const targets = getTargetRecipes(c);
+            const t = method === 'pourover' ? targets.pourover : targets.espresso;
+            const matchingBrew = c.brews.find(b => inferBrewMethod(b) === method);
+            if (!t && !matchingBrew) return null;
+            const sample = t || `${matchingBrew.grind}, ${matchingBrew.dose}g->${matchingBrew.yield}g, ${matchingBrew.time}, ${matchingBrew.temp}`;
+            return `- ${c.name} (${c.roastLevel || 'Unknown'} roast): ${sample}`;
+          })
+          .filter(Boolean)
+          .join('\n');
+
+        const promptText = [
+          `You are a specialty coffee barista helping dial in a NEW coffee bag for ${method === 'pourover' ? 'Pour-Over' : 'Espresso'}.`,
+          `Coffee Name: ${coffee.name}`,
+          `Roast Level: ${coffee.roastLevel || 'Unknown'}`,
+          `Grinder Dial Scale: 0 to 9 with 3 ticks per integer (0, 0'1, 0'2, 1, 1'1, 1'2, ... 9'2). Lower number = finer; higher = coarser.`,
+          historySummary ? `User's previously dialed-in ${method === 'pourover' ? 'Pour-Over' : 'Espresso'} recipes on this same grinder:\n${historySummary}` : '',
+          `If a coffee bag photo is attached, read origin, process, variety, roast level, and tasting notes from the bag.`,
+          `Return ONLY valid JSON with these exact keys:`,
+          `{"grind":"5'1","dose":18,"yield":42,"time":"28","temp":93,"drinkStyle":"hot_latte","milkGrams":160,"rationale":"1-2 concise sentences citing bag traits and user history."}`,
+          method === 'pourover'
+            ? `For Pour-Over: time should be m:ss (e.g. "2:50"), drinkStyle "", milkGrams null.`
+            : `For Espresso: time should be integer seconds as string (e.g. "28"), drinkStyle one of "hot_latte", "iced_latte", "straight", milkGrams 140-180 for latte or null for straight.`
+        ].filter(Boolean).join('\n\n');
+
+        const parts = [{ text: promptText }];
+        if (coffee.photo && typeof coffee.photo === 'string') {
+          const imgMatch = coffee.photo.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+          if (imgMatch) {
+            parts.push({ inline_data: { mime_type: imgMatch[1], data: imgMatch[2] } });
+          }
+        }
+
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': cfg.apiKey
+          },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              temperature: 0.3
+            }
+          })
+        });
+
+        if (!res.ok) {
+          let errMsg = `HTTP ${res.status}`;
+          try {
+            const errBody = await res.json();
+            if (errBody && errBody.error && errBody.error.message) errMsg = errBody.error.message;
+          } catch (e) {}
+          throw new Error(errMsg);
+        }
+
+        const data = await res.json();
+        const rawText = data && data.candidates && data.candidates[0] &&
+          data.candidates[0].content && data.candidates[0].content.parts &&
+          data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+        if (!rawText) throw new Error('Empty Gemini response');
+
+        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+        const parsed = JSON.parse(cleaned);
+        const fallback = generateLocalFirstTryGuess(coffee, method);
+
+        const validGrind = typeof parsed.grind === 'string' && /^[0-9](?:'[12])?$/.test(parsed.grind.trim())
+          ? parsed.grind.trim() : fallback.grind;
+        const doseNum = parseFloat(parsed.dose);
+        const yieldNum = parseFloat(parsed.yield);
+        const tempNum = parseFloat(parsed.temp);
+        const milkNum = parseFloat(parsed.milkGrams);
+        const validDrink = ['hot_latte', 'iced_latte', 'straight'].includes(parsed.drinkStyle)
+          ? parsed.drinkStyle : fallback.drinkStyle;
+        const rawTimeStr = parsed.time !== undefined && parsed.time !== null ? String(parsed.time).trim() : fallback.time;
+        const timeSec = parseTimeToSeconds(rawTimeStr);
+
+        return {
+          grind: validGrind,
+          dose: (!isNaN(doseNum) && doseNum >= 5 && doseNum <= 40) ? Math.round(doseNum * 10) / 10 : fallback.dose,
+          yield: (!isNaN(yieldNum) && yieldNum >= 15 && yieldNum <= 650) ? Math.round(yieldNum * 10) / 10 : fallback.yield,
+          time: timeSec !== null ? formatTimeForInput(timeSec, method) : fallback.time,
+          temp: (!isNaN(tempNum) && tempNum >= 80 && tempNum <= 100) ? Math.round(tempNum * 2) / 2 : fallback.temp,
+          drinkStyle: method === 'espresso' ? validDrink : '',
+          milkGrams: (method === 'espresso' && validDrink !== 'straight' && !isNaN(milkNum) && milkNum >= 40 && milkNum <= 350)
+            ? Math.round(milkNum) : (method === 'espresso' && validDrink !== 'straight' ? 160 : null),
+          rationale: typeof parsed.rationale === 'string' && parsed.rationale.trim()
+            ? parsed.rationale.trim() : fallback.rationale,
+          sourceLabel: `✨ Gemini (${model})${parts.length > 1 ? ' · Read Bag Photo' : ''}`
+        };
+      }
+
+      // --- Modal Form Helpers ---
+
+      function syncDrinkAndNotesUI(prefix) {
+        const isAdd = prefix === 'add';
+        const method = document.getElementById(isAdd ? 'addBrewMethod' : 'editBrewMethod').value;
+        const drinkStyle = document.getElementById(isAdd ? 'addDrinkStyle' : 'editDrinkStyle').value;
+        const milkSection = document.getElementById(isAdd ? 'addMilkSection' : 'editMilkSection');
+        const milkGramsWrap = document.getElementById(isAdd ? 'addMilkGramsWrap' : 'editMilkGramsWrap');
+        const espSipGroup = document.getElementById(isAdd ? 'addEspSipGroup' : 'editEspSipGroup');
+        const notesLabel = document.getElementById(isAdd ? 'addNotesLabel' : 'editNotesLabel');
+        const pillsWrap = document.getElementById(isAdd ? 'addDrinkPills' : 'editDrinkPills');
+
+        pillsWrap.querySelectorAll('.drink-pill-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.drink === drinkStyle);
+        });
+
+        if (method === 'pourover') {
+          milkSection.style.display = 'none';
+          notesLabel.textContent = 'Pour-Over Notes & Adjustments';
+          return;
+        }
+
+        milkSection.style.display = 'flex';
+        const isLatte = drinkStyle === 'hot_latte' || drinkStyle === 'iced_latte';
+        milkGramsWrap.style.display = isLatte ? 'flex' : 'none';
+        espSipGroup.style.display = isLatte ? 'flex' : 'none';
+
+        if (drinkStyle === 'hot_latte') {
+          notesLabel.textContent = 'Hot Latte Notes & Adjustments';
+        } else if (drinkStyle === 'iced_latte') {
+          notesLabel.textContent = 'Iced Latte Notes & Adjustments';
+        } else {
+          notesLabel.textContent = 'Espresso Notes & Adjustments';
+        }
+      }
+
+      function setSegmentedMethod(prefix, method) {
+        const isAdd = prefix === 'add';
+        document.getElementById(isAdd ? 'addBrewMethod' : 'editBrewMethod').value = method;
+        const espBtn = document.getElementById(isAdd ? 'addMethodEspBtn' : 'editMethodEspBtn');
+        const poBtn = document.getElementById(isAdd ? 'addMethodPoBtn' : 'editMethodPoBtn');
+        const timeLabel = document.getElementById(isAdd ? 'addTimeLabel' : 'editTimeLabel');
+        const timeSuffix = document.getElementById(isAdd ? 'addTimeSuffix' : 'editTimeSuffix');
+        const timeInput = document.getElementById(isAdd ? 'timeTakenInput' : 'editTimeTakenInput');
+
+        espBtn.classList.toggle('active-esp', method === 'espresso');
+        poBtn.classList.toggle('active-po', method === 'pourover');
+
+        if (method === 'pourover') {
+          timeLabel.textContent = 'Time (m:ss or sec)';
+          timeSuffix.textContent = '';
+          timeInput.placeholder = 'e.g., 2:45 or 165';
+        } else {
+          timeLabel.textContent = 'Time (sec)';
+          timeSuffix.textContent = 's';
+          timeInput.placeholder = 'e.g., 28';
+        }
+        syncDrinkAndNotesUI(prefix);
+        updateLiveHelpers(prefix);
+      }
+
+      function updateLiveHelpers(prefix) {
+        const isAdd = prefix === 'add';
+        const method = document.getElementById(isAdd ? 'addBrewMethod' : 'editBrewMethod').value;
+        const dose = document.getElementById(isAdd ? 'doseVal' : 'editDoseVal').value;
+        const yieldOut = document.getElementById(isAdd ? 'yieldVal' : 'editYieldVal').value;
+        const rawTime = document.getElementById(isAdd ? 'timeTakenInput' : 'editTimeTakenInput').value;
+        const ratioEl = document.getElementById(isAdd ? 'addLiveRatio' : 'editLiveRatio');
+        const timeHelperEl = document.getElementById(isAdd ? 'addLiveTimeHelper' : 'editLiveTimeHelper');
+
+        const r = computeRatioString(dose, yieldOut);
+        ratioEl.textContent = r ? `Ratio 1:${r}` : 'Ratio —';
+
+        const secs = parseTimeToSeconds(rawTime);
+        if (secs !== null && secs >= 60 && method === 'pourover') {
+          timeHelperEl.textContent = `= ${formatSecondsToMmSs(secs)} (${secs}s)`;
+        } else if (secs !== null && method === 'espresso') {
+          timeHelperEl.textContent = `= ${secs}s`;
+        } else {
+          timeHelperEl.textContent = '';
+        }
+      }
+
+      function getMethodDefaults(method) {
+        if (method === 'pourover') {
+          return { grind: "9'2", dose: 18, yield: 285, time: '2:45', temp: 92, drinkStyle: '', milkGrams: null };
+        }
+        return { grind: "5'1", dose: 18, yield: 40, time: '28', temp: 92, drinkStyle: 'hot_latte', milkGrams: 160 };
+      }
+
+      function applyPrefillForMethod(coffee, method) {
+        const bannerText = document.getElementById('addPrefillBannerText');
+        const rationaleBox = document.getElementById('addAiRationale');
+        rationaleBox.classList.remove('visible');
+
+        const latestForMethod = coffee.brews.find(b => inferBrewMethod(b) === method);
+        if (latestForMethod) {
+          populateGrindOptions(grindSettingSelect, latestForMethod.grind);
+          grindSettingSelect.value = latestForMethod.grind;
+          document.getElementById('doseVal').value = latestForMethod.dose;
+          document.getElementById('yieldVal').value = latestForMethod.yield;
+          document.getElementById('timeTakenInput').value = formatTimeForInput(latestForMethod.time, method);
+          let rawTemp = latestForMethod.temp || '';
+          if (rawTemp.endsWith('°C')) rawTemp = rawTemp.slice(0, -2);
+          document.getElementById('tempInput').value = rawTemp || '92';
+
+          if (method === 'espresso') {
+            const parsed = parseEspressoDetails(latestForMethod);
+            const ds = parsed.drinkStyle || 'hot_latte';
+            document.getElementById('addDrinkStyle').value = ds;
+            document.getElementById('addMilkGrams').value = parsed.milkGrams || (ds !== 'straight' ? 160 : '');
+          } else {
+            document.getElementById('addDrinkStyle').value = '';
+            document.getElementById('addMilkGrams').value = '';
+          }
+
+          const label = method === 'pourover' ? 'Pour-Over' : 'Espresso';
+          bannerText.textContent = `Prefilled from last ${label} (${latestForMethod.timestamp || 'recent'})`;
+        } else {
+          const defs = getMethodDefaults(method);
+          populateGrindOptions(grindSettingSelect);
+          grindSettingSelect.value = defs.grind;
+          document.getElementById('doseVal').value = defs.dose;
+          document.getElementById('yieldVal').value = defs.yield;
+          document.getElementById('timeTakenInput').value = defs.time;
+          document.getElementById('tempInput').value = defs.temp;
+          document.getElementById('addDrinkStyle').value = defs.drinkStyle;
+          document.getElementById('addMilkGrams').value = defs.milkGrams || '';
+          bannerText.textContent = coffee.brews.length === 0
+            ? 'New bean — tap ✨ AI First Try for a guess'
+            : `First ${method === 'pourover' ? 'Pour-Over' : 'Espresso'} on this bean`;
+        }
+
+        document.getElementById('addEspSipNotes').value = '';
+        document.getElementById('brewComments').value = '';
+        syncDrinkAndNotesUI('add');
+        updateLiveHelpers('add');
       }
 
       function compressImage(file, maxSide, quality, callback) {
@@ -1011,20 +2311,13 @@
             let w = img.width;
             let h = img.height;
             if (w > h) {
-              if (w > maxSide) {
-                h = Math.round((h * maxSide) / w);
-                w = maxSide;
-              }
+              if (w > maxSide) { h = Math.round(h * maxSide / w); w = maxSide; }
             } else {
-              if (h > maxSide) {
-                w = Math.round((w * maxSide) / h);
-                h = maxSide;
-              }
+              if (h > maxSide) { w = Math.round(w * maxSide / h); h = maxSide; }
             }
             canvas.width = w;
             canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             callback(canvas.toDataURL('image/jpeg', quality));
           };
           img.src = e.target.result;
@@ -1032,429 +2325,19 @@
         reader.readAsDataURL(file);
       }
 
-      // Full Default Dataset with roastLevel: "Unknown"
-      const DEFAULT_DATASET = [
-        {
-          id: "c1",
-          name: "Vertigo Guatemala Hunapu",
-          rating: 2,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "5'1, 18g to 36-37g",
-          brews: [
-            { id: "b1_1", grind: "5'1", dose: 15.6, yield: 31.0, ratio: "2.0", time: "22s", temp: "90°C", comments: "Intense, harsh, sour", timestamp: "Log 1" },
-            { id: "b1_2", grind: "5", dose: 16.0, yield: 32.0, ratio: "2.0", time: "25s", temp: "90°C", comments: "Intense, less sour", timestamp: "Log 2" },
-            { id: "b1_3", grind: "5", dose: 16.0, yield: 39.0, ratio: "2.4", time: "23s", temp: "90°C", comments: "(might’ve loosened tamp). Intense, bitter", timestamp: "Log 3" },
-            { id: "b1_4", grind: "5", dose: 18.0, yield: 36.0, ratio: "2.0", time: "27s", temp: "90°C", comments: "Still intense. Sweeter.", timestamp: "Log 4" },
-            { id: "b1_5", grind: "5", dose: 18.0, yield: 37.0, ratio: "2.1", time: "27s", temp: "91°C", comments: "91C. more sour", timestamp: "Log 5" },
-            { id: "b1_6", grind: "5", dose: 18.0, yield: 31.0, ratio: "1.7", time: "26s", temp: "90°C", comments: "cold portafilter. Intense sour, but not too bad.", timestamp: "Log 6" },
-            { id: "b1_7", grind: "5'1", dose: 18.0, yield: 36.0, ratio: "2.0", time: "22s", temp: "90°C", comments: "A lil more sour than 5'?", timestamp: "Log 7" },
-            { id: "b1_8", grind: "5'1", dose: 18.0, yield: 39.0, ratio: "2.2", time: "23s", temp: "90°C", comments: "Too bitter.", timestamp: "Log 8" }
-          ]
-        },
-        {
-          id: "c2",
-          name: "Partners Bedford",
-          rating: 3.5,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "6, 16g to 32-34g, 90°C",
-          brews: [
-            { id: "b2_1", grind: "5'1", dose: 18.0, yield: 32.0, ratio: "1.8", time: "30s", temp: "90°C", comments: "(scale error). Sour.", timestamp: "Log 1" },
-            { id: "b2_2", grind: "5'2", dose: 18.0, yield: 36.0, ratio: "2.0", time: "38s", temp: "90°C", comments: "(?32+X)s. Good.", timestamp: "Log 2" },
-            { id: "b2_3", grind: "6", dose: 17.0, yield: 34.0, ratio: "2.0", time: "23s", temp: "90°C", comments: "(?17+X)s. A little sour?", timestamp: "Log 3" },
-            { id: "b2_4", grind: "6", dose: 15.0, yield: 32.0, ratio: "2.1", time: "18s", temp: "90°C", comments: "90C. good!", timestamp: "Log 4" },
-            { id: "b2_5", grind: "6", dose: 16.0, yield: 34.0, ratio: "2.1", time: "19s", temp: "90°C", comments: "90C. Sour? Good!", timestamp: "Log 5" },
-            { id: "b2_6", grind: "6", dose: 18.0, yield: 37.0, ratio: "2.1", time: "23s", temp: "90°C", comments: "90C. Bitter.", timestamp: "Log 6" }
-          ]
-        },
-        {
-          id: "c3",
-          name: "嫣红",
-          rating: 4,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "",
-          brews: [
-            { id: "b3_1", grind: "6", dose: 16.0, yield: 32.5, ratio: "2.0", time: "21s", temp: "90°C", comments: "Sour.", timestamp: "Log 1" },
-            { id: "b3_2", grind: "6", dose: 16.0, yield: 37.0, ratio: "2.3", time: "20s", temp: "90°C", comments: "Good!", timestamp: "Log 2" }
-          ]
-        },
-        {
-          id: "c4",
-          name: "兰溪",
-          rating: 3.5,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "",
-          brews: [
-            { id: "b4_1", grind: "6", dose: 16.0, yield: 36.7, ratio: "2.3", time: "20s", temp: "90°C", comments: "Sour.", timestamp: "Log 1" },
-            { id: "b4_2", grind: "5'2", dose: 16.0, yield: 36.6, ratio: "2.3", time: "14s", temp: "90°C", comments: "Sour.", timestamp: "Log 2" },
-            { id: "b4_3", grind: "5'1", dose: 16.0, yield: 37.1, ratio: "2.3", time: "17s", temp: "90°C", comments: "Good? A bit intense.", timestamp: "Log 3" }
-          ]
-        },
-        {
-          id: "c5",
-          name: "采莳",
-          rating: 3,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "",
-          brews: [
-            { id: "b5_1", grind: "6", dose: 16.0, yield: 35.8, ratio: "2.2", time: "20s", temp: "90°C", comments: "A little sour.", timestamp: "Log 1" },
-            { id: "b5_2", grind: "5'2", dose: 16.0, yield: 34.6, ratio: "2.2", time: "21s", temp: "90°C", comments: "Sour.", timestamp: "Log 2" },
-            { id: "b5_3", grind: "5'2", dose: 16.0, yield: 38.9, ratio: "2.4", time: "30s", temp: "90°C", comments: "?!", timestamp: "Log 3" }
-          ]
-        },
-        {
-          id: "c6",
-          name: "永昌意",
-          rating: 3.5,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "",
-          brews: [
-            { id: "b6_1", grind: "6", dose: 16.0, yield: 31.3, ratio: "2.0", time: "25s", temp: "90°C", comments: "A little bitter.", timestamp: "Log 1" },
-            { id: "b6_2", grind: "6'1", dose: 16.0, yield: 30.1, ratio: "1.9", time: "18s", temp: "90°C", comments: "Sour.", timestamp: "Log 2" },
-            { id: "b6_3", grind: "6'1", dose: 16.0, yield: 35.5, ratio: "2.2", time: "25s", temp: "90°C", comments: "Good. A tiny bitter.", timestamp: "Log 3" }
-          ]
-        },
-        {
-          id: "c7",
-          name: "蜜韵",
-          rating: 4,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "",
-          brews: [
-            { id: "b7_1", grind: "5'2", dose: 16.0, yield: 38.5, ratio: "2.4", time: "23s", temp: "90°C", comments: "A tiny tiny bitter.", timestamp: "Log 1" },
-            { id: "b7_2", grind: "5'2", dose: 18.6, yield: 41.3, ratio: "2.2", time: "27s", temp: "90°C", comments: "Good!", timestamp: "Log 2" }
-          ]
-        },
-        {
-          id: "c8",
-          name: "DAK Peach on the beach",
-          rating: 5,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "5'1, 18g to 39.5g, 25s, 90°C. Good!",
-          brews: [
-            { id: "b8_1", grind: "5'2", dose: 16.0, yield: 33.7, ratio: "2.1", time: "18s", temp: "90°C", comments: "A little sour.", timestamp: "Log 1" },
-            { id: "b8_2", grind: "5'1", dose: 16.0, yield: 36.3, ratio: "2.3", time: "20s", temp: "90°C", comments: "Bitter.", timestamp: "Log 2" },
-            { id: "b8_3", grind: "5'1", dose: 16.0, yield: 35.8, ratio: "2.2", time: "19s", temp: "90°C", comments: "Good. A little sour?", timestamp: "Log 3" },
-            { id: "b8_4", grind: "5'1", dose: 18.0, yield: 39.5, ratio: "2.2", time: "25s", temp: "90°C", comments: "FINAL 🌟 Good!", timestamp: "Log 4" },
-            { id: "b8_5", grind: "5'1", dose: 16.0, yield: 33.6, ratio: "2.1", time: "18s", temp: "90°C", comments: "Good!", timestamp: "Log 5" }
-          ]
-        },
-        {
-          id: "c9",
-          name: "新寨 铁皮卡日晒（3mo old）",
-          rating: 3.5,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "",
-          brews: [
-            { id: "b9_1", grind: "4'2", dose: 18.0, yield: 39.2, ratio: "2.2", time: "30s", temp: "90°C", comments: "A little bitter. 5x milk is good.", timestamp: "Log 1" },
-            { id: "b9_2", grind: "5", dose: 17.8, yield: 36.0, ratio: "2.0", time: "24s", temp: "90°C", comments: "Too acidic.", timestamp: "Log 2" },
-            { id: "b9_3", grind: "5", dose: 18.2, yield: 37.3, ratio: "2.0", time: "24s", temp: "90°C", comments: "Good!", timestamp: "Log 3" }
-          ]
-        },
-        {
-          id: "c10",
-          name: "Hydrangea Peach Lavender Puchao",
-          rating: 3.5,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "Goes better in Americano / (not too much) coconut milk",
-          brews: [
-            { id: "b10_1", grind: "5", dose: 18.0, yield: 38.9, ratio: "2.2", time: "12s", temp: "90°C", comments: "Good! Maybe a tiny acidic?", timestamp: "Log 1" },
-            { id: "b10_2", grind: "4'1", dose: 18.0, yield: 41.2, ratio: "2.3", time: "15s", temp: "90°C", comments: "Good!! Goes better in Americano.", timestamp: "Log 2" }
-          ]
-        },
-        {
-          id: "c11",
-          name: "Vertigo Baroque",
-          rating: 4,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "7, 18g to 40g, 30s, 90°C. Go well with 180g milk hot latte.",
-          brews: [
-            { id: "b11_1", grind: "7", dose: 18.0, yield: 40.0, ratio: "2.2", time: "30s", temp: "90°C", comments: "Good! Can be coarser. 180g hot latte.", timestamp: "Log 1" }
-          ]
-        },
-        {
-          id: "c12",
-          name: "Blue Bottle Hayes Valley",
-          rating: 4,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "6'2, 18g to 40g, 26s, 90°C + 5 ice + milk to 220g",
-          brews: [
-            { id: "b12_1", grind: "6'2", dose: 18.0, yield: 40.0, ratio: "2.2", time: "26s", temp: "90°C", comments: "5 ice + milk to 220g", timestamp: "Log 1" }
-          ]
-        },
-        {
-          id: "c13",
-          name: "Sight glass Crown Point",
-          rating: 4,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "",
-          brews: [
-            { id: "b13_1", grind: "6", dose: 17.0, yield: 40.0, ratio: "2.4", time: "18s", temp: "90°C", comments: "Not bad, can be finer.", timestamp: "Log 1" },
-            { id: "b13_2", grind: "5'2", dose: 18.0, yield: 40.0, ratio: "2.2", time: "24s", temp: "90°C", comments: "5 ice + milk to 240g", timestamp: "Log 2" }
-          ]
-        },
-        {
-          id: "c14",
-          name: "云景咖啡",
-          rating: 3.5,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "",
-          brews: [
-            { id: "b14_1", grind: "7", dose: 18.0, yield: 39.6, ratio: "2.2", time: "22s", temp: "90°C", comments: "", timestamp: "Log 1" }
-          ]
-        },
-        {
-          id: "c15",
-          name: "Sight glass Toketee",
-          rating: 3.5,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "Stop at 36g, otherwise a bit bitter. Ice better than hot.",
-          brews: [
-            { id: "b15_1", grind: "7", dose: 18.0, yield: 45.0, ratio: "2.5", time: "15s", temp: "90°C", comments: "Drip blend", timestamp: "Log 1" },
-            { id: "b15_2", grind: "5'2", dose: 18.0, yield: 44.0, ratio: "2.4", time: "23s", temp: "90°C", comments: "", timestamp: "Log 2" },
-            { id: "b15_3", grind: "5'1", dose: 18.0, yield: 39.0, ratio: "2.2", time: "24s", temp: "90°C", comments: "Stop at 36g. 5 ice + milk to 210g.", timestamp: "Log 3" }
-          ]
-        },
-        {
-          id: "c16",
-          name: "Heart Ethiopia Gerba Dogo Sodu",
-          rating: 4,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "",
-          brews: [
-            { id: "b16_1", grind: "5'", dose: 18.0, yield: 39.3, ratio: "2.2", time: "25s", temp: "90°C", comments: "Good. Maybe a tiny bitter", timestamp: "Log 1" },
-            { id: "b16_2", grind: "5'", dose: 19.0, yield: 40.0, ratio: "2.1", time: "33s?", temp: "90°C", comments: "Need to be coarser. Distribution uneven.", timestamp: "Log 2" },
-            { id: "b16_3", grind: "5'1", dose: 20.0, yield: 42.0, ratio: "2.1", time: "29s", temp: "90°C", comments: "", timestamp: "Log 3" },
-            { id: "b16_4", grind: "5'2", dose: 20.0, yield: 41.0, ratio: "2.1", time: "28s", temp: "90°C", comments: "", timestamp: "Log 4" }
-          ]
-        },
-        {
-          id: "c17",
-          name: "Heart Kenya Gichathaini AB",
-          rating: 3,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "",
-          brews: [
-            { id: "b17_1", grind: "5'1", dose: 20.0, yield: 42.0, ratio: "2.1", time: "18s", temp: "90°C", comments: "", timestamp: "Log 1" },
-            { id: "b17_2", grind: "5", dose: 20.0, yield: 40.0, ratio: "2.0", time: "18s", temp: "90°C", comments: "", timestamp: "Log 2" },
-            { id: "b17_3", grind: "4'2", dose: 20.0, yield: 43.7, ratio: "2.2", time: "22s", temp: "90°C", comments: "", timestamp: "Log 3" }
-          ]
-        },
-        {
-          id: "c18",
-          name: "Olympia Espiritu Wari",
-          rating: 4,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "",
-          brews: [
-            { id: "b18_1", grind: "4'1", dose: 17.8, yield: 40.0, ratio: "2.2", time: "38s", temp: "90°C", comments: "", timestamp: "Log 1" },
-            { id: "b18_2", grind: "4'2", dose: 18.0, yield: 39.0, ratio: "2.2", time: "32s", temp: "90°C", comments: "", timestamp: "Log 2" },
-            { id: "b18_3", grind: "4'2", dose: 18.0, yield: 37.7, ratio: "2.1", time: "28s", temp: "90°C", comments: "", timestamp: "Log 3" }
-          ]
-        },
-        {
-          id: "c19",
-          name: "Onyx Monarch",
-          rating: 3.5,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "5'1, 17g to 36g, 25s, 90°C + 120g whole milk + 4 ice (A lot richer!)",
-          brews: [
-            { id: "b19_1", grind: "5", dose: 17.8, yield: 37.8, ratio: "2.1", time: "35s", temp: "90°C", comments: "", timestamp: "Log 1" },
-            { id: "b19_2", grind: "5'1", dose: 18.0, yield: 39.9, ratio: "2.2", time: "32s", temp: "90°C", comments: "Kinda plain", timestamp: "Log 2" },
-            { id: "b19_3", grind: "6", dose: 18.0, yield: 47.0, ratio: "2.6", time: "26s", temp: "90°C", comments: "+ 4x milk. Better. Maybe whole milk.", timestamp: "Log 3" },
-            { id: "b19_4", grind: "5'2", dose: 18.0, yield: 38.5, ratio: "2.1", time: "25s", temp: "90°C", comments: "+130g soy, no ice.", timestamp: "Log 4" },
-            { id: "b19_5", grind: "5'2", dose: 18.0, yield: 48.0, ratio: "2.7", time: "30s", temp: "90°C", comments: "130g whole. 2 ice.", timestamp: "Log 5" },
-            { id: "b19_6", grind: "5'1", dose: 17.0, yield: 36.0, ratio: "2.1", time: "25s", temp: "90°C", comments: "120g whole. 4 ice. A lot richer!!", timestamp: "Log 6" }
-          ]
-        },
-        {
-          id: "c20",
-          name: "Nirvana Querocoto",
-          rating: 4,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "4'2, 18g to 47.6g, 35s, 90°C (+120g water + 8 ice. Good!)",
-          brews: [
-            { id: "b20_1", grind: "5", dose: 18.0, yield: 39.0, ratio: "2.2", time: "26s", temp: "90°C", comments: "Too acidic", timestamp: "Log 1" },
-            { id: "b20_2", grind: "4'2", dose: 18.0, yield: 47.6, ratio: "2.6", time: "35s", temp: "90°C", comments: "Espresso good. +120g water + 8 ice.", timestamp: "Log 2" }
-          ]
-        },
-        {
-          id: "c21",
-          name: "Coffee Buff 米兰庄园",
-          rating: 4,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "4'2, 18.1g to 40g, 21s, 90°C (+145g milk & 10 mini ice)",
-          brews: [
-            { id: "b21_1", grind: "4'2", dose: 18.1, yield: 40.0, ratio: "2.2", time: "21s", temp: "90°C", comments: "+145g milk & 10 mini ice. Good!", timestamp: "Log 1" }
-          ]
-        },
-        {
-          id: "c22",
-          name: "M2M 热带公路",
-          rating: 3.5,
-          roastLevel: "Unknown",
-          photo: null,
-          finalRecipe: "",
-          brews: [
-            { id: "b22_1", grind: "4'2", dose: 17.9, yield: 43.6, ratio: "2.4", time: "36s", temp: "90°C", comments: "Too bitter", timestamp: "Log 1" },
-            { id: "b22_2", grind: "5", dose: 17.9, yield: 39.6, ratio: "2.2", time: "34s", temp: "90°C", comments: "Ok.", timestamp: "Log 2" },
-            { id: "b22_3", grind: "5'1", dose: 18.2, yield: 39.3, ratio: "2.2", time: "25s", temp: "90°C", comments: "Good. A tiny acidic", timestamp: "Log 3" }
-          ]
-        }
-      ];
-
-      let coffeeData = [];
-      let activeRatingFilter = 'all';
-      let tempUploadedPhoto = null;
-      let tempEditUploadedPhoto = null;
-
-      // DOM Elements
-      const coffeeList = document.getElementById('coffeeList');
-      const searchInput = document.getElementById('searchInput');
-      const sortSelect = document.getElementById('sortSelect');
-      const chipBtns = document.querySelectorAll('.chip-btn');
-
-      const exportBtn = document.getElementById('exportBtn');
-      const importBtn = document.getElementById('importBtn');
-      const importFileInput = document.getElementById('importFileInput');
-      const grindSettingSelect = document.getElementById('grindSettingSelect');
-
-      // Header Quick Buttons & Storage Modal
-      const quickSyncBtn = document.getElementById('quickSyncBtn');
-      const openStorageModalBtn = document.getElementById('openStorageModalBtn');
-      const storageModal = document.getElementById('storageModal');
-      const pushGithubBtn = document.getElementById('pushGithubBtn');
-      const pullGithubBtn = document.getElementById('pullGithubBtn');
-      const githubForm = document.getElementById('githubForm');
-
-      // Modals
-      const addCoffeeModal = document.getElementById('addCoffeeModal');
-      const addBrewModal = document.getElementById('addBrewModal');
-      const editBrewModal = document.getElementById('editBrewModal');
-      const editCoffeeModal = document.getElementById('editCoffeeModal');
-
-      const openAddCoffeeBtn = document.getElementById('openAddCoffeeBtn');
-      const addCoffeeForm = document.getElementById('addCoffeeForm');
-      const addBrewForm = document.getElementById('addBrewForm');
-      const editBrewForm = document.getElementById('editBrewForm');
-      const editCoffeeForm = document.getElementById('editCoffeeForm');
-
-      const coffeePhotoInput = document.getElementById('coffeePhotoInput');
-      const addPhotoPreview = document.getElementById('addPhotoPreview');
-      const editCoffeePhotoInput = document.getElementById('editCoffeePhotoInput');
-      const editPhotoPreview = document.getElementById('editPhotoPreview');
-
-      const editGrindSettingSelect = document.getElementById('editGrindSettingSelect');
-
-      function populateGrindOptions() {
-        grindSettingSelect.replaceChildren();
-        if (editGrindSettingSelect) editGrindSettingSelect.replaceChildren();
-        for (let i = 1; i <= 12; i++) {
-          const steps = [`${i}`, `${i}'1`, `${i}'2`];
-          steps.forEach(step => {
-            const opt = document.createElement('option');
-            opt.value = step;
-            opt.textContent = step;
-            if (step === "5'1") opt.selected = true;
-            grindSettingSelect.appendChild(opt);
-
-            if (editGrindSettingSelect) {
-              const opt2 = opt.cloneNode(true);
-              editGrindSettingSelect.appendChild(opt2);
-            }
-          });
-        }
-      }
-
-      async function loadData() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              parsed.forEach(c => {
-                if (!c.roastLevel) c.roastLevel = "Unknown";
-
-                // Clear any non-custom photo URLs so all beans fall back to the cute drawing illustration
-                if (!c.photo || !c.photo.startsWith('data:image')) {
-                  c.photo = null;
-                }
-              });
-
-              const vertigo = parsed.find(c => c.id === 'c1' || c.name.includes('Vertigo Guatemala Hunapu'));
-              if (vertigo && (!vertigo.finalRecipe || vertigo.finalRecipe.trim() === '')) {
-                vertigo.finalRecipe = "5'1, 18g to 36-37g";
-              }
-              saveDataToStorage(parsed);
-              return parsed;
-            }
-          }
-        } catch (e) {
-          console.error(e);
-        }
-
-        try {
-          const response = await fetch('./coffees.json');
-          if (response.ok) {
-            const fetchedData = await response.json();
-            if (Array.isArray(fetchedData) && fetchedData.length > 0) {
-              saveDataToStorage(fetchedData);
-              return fetchedData;
-            }
-          }
-        } catch (e) {
-          console.error('Failed to load coffees.json:', e);
-        }
-
-        saveDataToStorage(DEFAULT_DATASET);
-        return DEFAULT_DATASET;
-      }
-
-      function saveDataToStorage(data) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        } catch (e) {
-          alert('Local storage is full or disabled.');
-        }
-      }
-
-      function saveData() {
-        saveDataToStorage(coffeeData);
-      }
-
-      function getGhConfig() {
-        try {
-          const raw = localStorage.getItem(GH_CONFIG_KEY);
-          return raw ? JSON.parse(raw) : null;
-        } catch (e) {
-          return null;
-        }
-      }
-
       function formatRatingStars(num) {
-        if (!num) return 'Unrated';
+        if (!num || isNaN(num)) return 'Unrated';
         return `★ ${num}/5`;
       }
+
+      function makeMethodPill(method, micro) {
+        const pill = document.createElement('span');
+        pill.className = `method-pill ${method === 'pourover' ? 'po' : 'esp'}${micro ? ' micro' : ''}`;
+        pill.textContent = method === 'pourover' ? 'PO' : 'ESP';
+        return pill;
+      }
+
+      // --- Rendering ---
 
       function renderList() {
         coffeeList.replaceChildren();
@@ -1462,34 +2345,25 @@
         const query = searchInput.value.trim().toLowerCase();
         const sortMode = sortSelect.value;
 
-        // 1. Text Search Filter
         let filtered = coffeeData.filter(c => c.name.toLowerCase().includes(query));
 
-        // 2. Rating Filter Pills
         if (activeRatingFilter !== 'all') {
           const minVal = parseFloat(activeRatingFilter);
           filtered = filtered.filter(c => c.rating && c.rating >= minVal);
         }
 
-        // 3. Sorting
         filtered.sort((a, b) => {
-          if (sortMode === 'rating_desc') {
-            return (b.rating || 0) - (a.rating || 0);
-          } else if (sortMode === 'rating_asc') {
-            return (a.rating || 0) - (b.rating || 0);
-          } else if (sortMode === 'name_asc') {
-            return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
-          } else if (sortMode === 'name_desc') {
-            return b.name.localeCompare(a.name, undefined, { sensitivity: 'base' });
-          } else if (sortMode === 'brews_desc') {
-            return b.brews.length - a.brews.length;
-          }
-          return 0; // Default order
+          if (sortMode === 'rating_desc') return (b.rating || 0) - (a.rating || 0);
+          if (sortMode === 'rating_asc') return (a.rating || 0) - (b.rating || 0);
+          if (sortMode === 'name_asc') return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+          if (sortMode === 'name_desc') return b.name.localeCompare(a.name, undefined, { sensitivity: 'base' });
+          if (sortMode === 'brews_desc') return b.brews.length - a.brews.length;
+          return 0;
         });
 
         if (filtered.length === 0) {
           const empty = document.createElement('div');
-          empty.className = 'empty-state card';
+          empty.className = 'empty-state';
           empty.textContent = query || activeRatingFilter !== 'all'
             ? 'No coffee beans match your search/filter criteria.'
             : 'No entries found. Click "+ New" to add one.';
@@ -1500,17 +2374,26 @@
         filtered.forEach(coffee => {
           const card = document.createElement('div');
           card.className = 'coffee-card';
+          if (expandedCardIds.has(coffee.id)) card.classList.add('expanded');
           card.dataset.id = coffee.id;
 
-          // Header
+          const espCount = coffee.brews.filter(b => inferBrewMethod(b) === 'espresso').length;
+          const poCount = coffee.brews.filter(b => inferBrewMethod(b) === 'pourover').length;
+          const hasBothMethods = espCount > 0 && poCount > 0;
+          const latestMethod = coffee.brews.length > 0 ? inferBrewMethod(coffee.brews[0]) : 'espresso';
+          const activeCardMethod = hasBothMethods
+            ? (cardMethodTabs.get(coffee.id) || latestMethod)
+            : (poCount > 0 ? 'pourover' : 'espresso');
+
+          // Card Header
           const header = document.createElement('div');
           header.className = 'coffee-header';
 
-          // Thumbnail (Uploaded Photo or Drawing-Style Placeholder SVG)
           const thumb = document.createElement('img');
           thumb.className = 'coffee-thumb';
-          thumb.src = coffee.photo ? coffee.photo : DEFAULT_DRAWING_SVG;
           thumb.alt = coffee.name;
+          thumb.loading = 'lazy';
+          applyPhotoToImg(thumb, coffee);
 
           const infoDiv = document.createElement('div');
           infoDiv.className = 'coffee-info';
@@ -1539,6 +2422,13 @@
             metaDiv.appendChild(roastSpan);
           }
 
+          if (hasBothMethods) {
+            metaDiv.appendChild(makeMethodPill('espresso', true));
+            metaDiv.appendChild(makeMethodPill('pourover', true));
+          } else if (poCount > 0) {
+            metaDiv.appendChild(makeMethodPill('pourover', true));
+          }
+
           infoDiv.appendChild(nameEl);
           infoDiv.appendChild(metaDiv);
 
@@ -1551,50 +2441,182 @@
           header.appendChild(expandIcon);
 
           header.addEventListener('click', () => {
-            card.classList.toggle('expanded');
+            if (expandedCardIds.has(coffee.id)) {
+              expandedCardIds.delete(coffee.id);
+              card.classList.remove('expanded');
+            } else {
+              expandedCardIds.add(coffee.id);
+              card.classList.add('expanded');
+            }
           });
 
-          // Body
+          // Card Body
           const body = document.createElement('div');
           body.className = 'coffee-body';
 
-          if (coffee.finalRecipe) {
-            const recipeBox = document.createElement('div');
-            recipeBox.className = 'recipe-box';
-            
-            const contentDiv = document.createElement('div');
-            const tagSpan = document.createElement('span');
-            tagSpan.className = 'recipe-tag';
-            tagSpan.textContent = 'Target Recipe';
-            
-            const recipeText = document.createTextNode(coffee.finalRecipe);
-            contentDiv.appendChild(tagSpan);
-            contentDiv.appendChild(recipeText);
-            
-            const clearRecipeBtn = document.createElement('button');
-            clearRecipeBtn.className = 'delete-btn';
-            clearRecipeBtn.textContent = 'Clear';
-            clearRecipeBtn.addEventListener('click', (e) => {
+          // Clean 2-tab switcher (Espresso | Pour-Over) when coffee has BOTH methods
+          if (hasBothMethods) {
+            const tabBar = document.createElement('div');
+            tabBar.className = 'card-method-tabs';
+
+            const espTab = document.createElement('button');
+            espTab.type = 'button';
+            espTab.className = `card-method-tab${activeCardMethod === 'espresso' ? ' active-esp' : ''}`;
+            espTab.textContent = `Espresso (${espCount})`;
+            espTab.addEventListener('click', (e) => {
               e.stopPropagation();
-              if (confirm(`Clear target recipe for "${coffee.name}"?`)) {
-                coffee.finalRecipe = '';
-                saveData();
-                renderList();
-              }
+              cardMethodTabs.set(coffee.id, 'espresso');
+              renderList();
             });
 
-            recipeBox.appendChild(contentDiv);
-            recipeBox.appendChild(clearRecipeBtn);
-            body.appendChild(recipeBox);
+            const poTab = document.createElement('button');
+            poTab.type = 'button';
+            poTab.className = `card-method-tab${activeCardMethod === 'pourover' ? ' active-po' : ''}`;
+            poTab.textContent = `Pour-Over (${poCount})`;
+            poTab.addEventListener('click', (e) => {
+              e.stopPropagation();
+              cardMethodTabs.set(coffee.id, 'pourover');
+              renderList();
+            });
+
+            tabBar.appendChild(espTab);
+            tabBar.appendChild(poTab);
+            body.appendChild(tabBar);
           }
 
-          // Controls Bar
+          // Decluttered, Structured Target Recipe Box
+          const targets = getTargetRecipes(coffee);
+          const targetEntries = [];
+          if (hasBothMethods) {
+            if (activeCardMethod === 'espresso' && targets.espresso) {
+              targetEntries.push({ key: 'espresso', text: targets.espresso });
+            } else if (activeCardMethod === 'pourover' && targets.pourover) {
+              targetEntries.push({ key: 'pourover', text: targets.pourover });
+            }
+          } else {
+            if (targets.espresso) targetEntries.push({ key: 'espresso', text: targets.espresso });
+            if (targets.pourover) targetEntries.push({ key: 'pourover', text: targets.pourover });
+          }
+
+          if (targetEntries.length > 0) {
+            const targetBox = document.createElement('div');
+            targetBox.className = 'target-recipes-box';
+
+            targetEntries.forEach(entry => {
+              const parsedTarget = parseTargetRecipeDisplay(entry.text, entry.key);
+              const entryEl = document.createElement('div');
+              entryEl.className = 'target-entry';
+
+              // Header row: TARGET RECIPE + method pill (+ drink badge if parsed) on left, Clear on right
+              const entryHeader = document.createElement('div');
+              entryHeader.className = 'target-entry-header';
+
+              const headerLeft = document.createElement('div');
+              headerLeft.className = 'target-header-left';
+
+              const labelEl = document.createElement('span');
+              labelEl.className = 'target-header-label';
+              labelEl.textContent = 'Target Recipe';
+              headerLeft.appendChild(labelEl);
+              headerLeft.appendChild(makeMethodPill(entry.key, false));
+
+              if (parsedTarget.hasParams && parsedTarget.drinkBadge) {
+                const drinkPill = document.createElement('span');
+                drinkPill.className = 'milk-pill';
+                drinkPill.textContent = parsedTarget.drinkBadge;
+                headerLeft.appendChild(drinkPill);
+              }
+
+              const clearBtn = document.createElement('button');
+              clearBtn.type = 'button';
+              clearBtn.className = 'delete-btn';
+              clearBtn.textContent = 'Clear';
+              clearBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const mLabel = entry.key === 'pourover' ? 'Pour-Over' : 'Espresso';
+                showConfirm(
+                  `Clear ${mLabel} Target`,
+                  `Remove the pinned ${mLabel} target recipe for "${coffee.name}"?`,
+                  () => {
+                    const curr = getTargetRecipes(coffee);
+                    if (entry.key === 'pourover') setTargetRecipes(coffee, curr.espresso, '');
+                    else setTargetRecipes(coffee, '', curr.pourover);
+                    saveData();
+                    renderList();
+                    showToast(`Cleared ${mLabel} target recipe`);
+                  },
+                  'Clear'
+                );
+              });
+
+              entryHeader.appendChild(headerLeft);
+              entryHeader.appendChild(clearBtn);
+              entryEl.appendChild(entryHeader);
+
+              // Structured Parameters Bar
+              if (parsedTarget.hasParams) {
+                const paramsBar = document.createElement('div');
+                paramsBar.className = 'target-params-bar';
+
+                const gChip = document.createElement('span');
+                gChip.className = 'grind-chip';
+                gChip.textContent = parsedTarget.grind;
+                paramsBar.appendChild(gChip);
+
+                const dySpan = document.createElement('span');
+                dySpan.textContent = parsedTarget.doseYield;
+                paramsBar.appendChild(dySpan);
+
+                if (parsedTarget.time) {
+                  paramsBar.appendChild(makeDivider());
+                  const tSpan = document.createElement('span');
+                  tSpan.textContent = parsedTarget.time;
+                  paramsBar.appendChild(tSpan);
+                }
+
+                if (parsedTarget.temp || parsedTarget.ratio) {
+                  paramsBar.appendChild(makeDivider());
+                  const secSpan = document.createElement('span');
+                  secSpan.className = 'brew-secondary-metrics';
+                  secSpan.textContent = [parsedTarget.temp, parsedTarget.ratio].filter(Boolean).join(' · ');
+                  paramsBar.appendChild(secSpan);
+                }
+
+                entryEl.appendChild(paramsBar);
+              }
+
+              // Cleanly Separated Notes Stack
+              if (parsedTarget.notes && parsedTarget.notes.length > 0) {
+                const notesWrap = document.createElement('div');
+                notesWrap.className = parsedTarget.hasParams ? 'target-notes-stack' : 'brew-notes-stack';
+
+                parsedTarget.notes.forEach(n => {
+                  const lineEl = document.createElement('div');
+                  lineEl.className = 'target-note-line';
+                  if (n.label) {
+                    const lbl = document.createElement('span');
+                    lbl.className = 'note-label';
+                    lbl.textContent = `${n.label}:`;
+                    lineEl.appendChild(lbl);
+                  }
+                  lineEl.appendChild(document.createTextNode(n.text));
+                  notesWrap.appendChild(lineEl);
+                });
+                entryEl.appendChild(notesWrap);
+              }
+
+              targetBox.appendChild(entryEl);
+            });
+
+            body.appendChild(targetBox);
+          }
+
+          // Action Controls Bar
           const bodyHeader = document.createElement('div');
           bodyHeader.className = 'body-header';
 
           const leftActions = document.createElement('div');
-          leftActions.style.display = 'flex';
-          leftActions.style.gap = '8px';
+          leftActions.className = 'left-actions';
 
           const addBrewBtn = document.createElement('button');
           addBrewBtn.className = 'btn-secondary';
@@ -1602,7 +2624,7 @@
           addBrewBtn.textContent = '+ Log Brew';
           addBrewBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            openLogBrewModal(coffee.id, coffee.name);
+            openLogBrewModal(coffee, hasBothMethods ? activeCardMethod : null);
           });
 
           const editCoffeeBtn = document.createElement('button');
@@ -1619,14 +2641,22 @@
 
           const delCoffeeBtn = document.createElement('button');
           delCoffeeBtn.className = 'delete-btn';
-          delCoffeeBtn.textContent = 'Delete Coffee';
+          delCoffeeBtn.type = 'button';
+          delCoffeeBtn.textContent = 'Delete';
           delCoffeeBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (confirm(`Delete coffee "${coffee.name}" and all logs?`)) {
-              coffeeData = coffeeData.filter(c => c.id !== coffee.id);
-              saveData();
-              renderList();
-            }
+            showConfirm(
+              'Delete Coffee',
+              `Delete "${coffee.name}" and all ${coffee.brews.length} brew logs?`,
+              () => {
+                coffeeData = coffeeData.filter(c => c.id !== coffee.id);
+                expandedCardIds.delete(coffee.id);
+                saveData();
+                renderList();
+                showToast(`Deleted "${coffee.name}"`);
+              },
+              'Delete'
+            );
           });
 
           bodyHeader.appendChild(leftActions);
@@ -1637,68 +2667,137 @@
           const timeline = document.createElement('div');
           timeline.className = 'brew-timeline';
 
-          if (coffee.brews.length === 0) {
-            const emptyBrew = document.createElement('div');
-            emptyBrew.style.fontSize = '0.85rem';
-            emptyBrew.style.color = 'var(--text-muted)';
-            emptyBrew.style.padding = '12px 0';
-            emptyBrew.textContent = 'No brew logs recorded yet.';
-            timeline.appendChild(emptyBrew);
+          const visibleBrews = hasBothMethods
+            ? coffee.brews.filter(b => inferBrewMethod(b) === activeCardMethod)
+            : coffee.brews;
+
+          if (visibleBrews.length === 0) {
+            const emptyBox = document.createElement('div');
+            emptyBox.className = 'empty-card-cta';
+            const emptyMsg = document.createElement('span');
+            emptyMsg.textContent = 'No brew logs yet for this bean.';
+            const aiStartBtn = document.createElement('button');
+            aiStartBtn.type = 'button';
+            aiStartBtn.className = 'ai-guess-btn';
+            aiStartBtn.textContent = '✨ Get AI First-Try Settings';
+            aiStartBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openLogBrewModal(coffee, 'espresso');
+              document.getElementById('addAiGuessBtn').click();
+            });
+            emptyBox.appendChild(emptyMsg);
+            emptyBox.appendChild(aiStartBtn);
+            timeline.appendChild(emptyBox);
           } else {
-            coffee.brews.forEach(brew => {
+            visibleBrews.forEach(brew => {
+              const method = inferBrewMethod(brew);
+              const parsedEsp = method === 'espresso'
+                ? parseEspressoDetails(brew)
+                : { drinkStyle: '', milkGrams: null, espressoNotes: '', mainNotes: (brew.comments || '').trim(), isStructured: false };
+
               const brewEl = document.createElement('div');
               brewEl.className = 'brew-item';
 
-              const statsRow = document.createElement('div');
-              statsRow.className = 'brew-stats-row';
-              statsRow.textContent = `${brew.grind}  ·  ${brew.dose}g → ${brew.yield}g  ·  ${brew.time}  ·  ${brew.temp || '90°C'}`;
+              // Row 1: Badges left, Timestamp right
+              const topMeta = document.createElement('div');
+              topMeta.className = 'brew-top-meta';
 
-              brewEl.appendChild(statsRow);
+              const badgesLeft = document.createElement('div');
+              badgesLeft.className = 'brew-badges-left';
+              badgesLeft.appendChild(makeMethodPill(method, false));
 
-              if (brew.comments) {
-                const commentEl = document.createElement('div');
-                commentEl.className = 'brew-comments';
-                commentEl.textContent = brew.comments;
-                brewEl.appendChild(commentEl);
+              if (method === 'espresso') {
+                const drinkBadgeText = formatDrinkBadgeText(parsedEsp.drinkStyle, parsedEsp.milkGrams);
+                if (drinkBadgeText) {
+                  const milkPill = document.createElement('span');
+                  milkPill.className = 'milk-pill';
+                  milkPill.textContent = drinkBadgeText;
+                  badgesLeft.appendChild(milkPill);
+                }
               }
 
-              const brewFooter = document.createElement('div');
-              brewFooter.className = 'brew-footer';
+              const tsSpan = document.createElement('span');
+              tsSpan.className = 'brew-timestamp';
+              tsSpan.textContent = brew.timestamp || 'Recorded Log';
 
-              const timeSpan = document.createElement('span');
-              timeSpan.textContent = brew.timestamp || 'Recorded Log';
+              topMeta.appendChild(badgesLeft);
+              topMeta.appendChild(tsSpan);
+              brewEl.appendChild(topMeta);
 
-              const actionsDiv = document.createElement('div');
-              actionsDiv.className = 'brew-actions';
+              // Row 2: Grind chip + Dose→Yield | Time (left), Temp · Ratio (right)
+              const displayTime = formatBrewTimeDisplay(brew.time, method);
+              const ratioStr = computeRatioString(brew.dose, brew.yield) || brew.ratio;
 
-              const targetBtn = document.createElement('button');
-              targetBtn.className = 'target-btn';
-              targetBtn.textContent = 'Set Target';
-              targetBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const recipeStr = `${brew.grind}, ${brew.dose}g to ${brew.yield}g, ${brew.time}, ${brew.temp || '90°C'}${brew.comments ? '. ' + brew.comments : ''}`;
-                coffee.finalRecipe = recipeStr;
-                saveData();
-                renderList();
-                const updatedCard = coffeeList.querySelector(`[data-id="${coffee.id}"]`);
-                if (updatedCard) updatedCard.classList.add('expanded');
-              });
+              const numbersRow = document.createElement('div');
+              numbersRow.className = 'brew-numbers-row';
 
-              const delBrewBtn = document.createElement('button');
-              delBrewBtn.className = 'delete-btn';
-              delBrewBtn.textContent = 'Delete';
-              delBrewBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (confirm(`Delete brew entry (${brew.grind}, ${brew.dose}g → ${brew.yield}g)?`)) {
-                  coffee.brews = coffee.brews.filter(b => b.id !== brew.id);
-                  saveData();
-                  renderList();
-                  const updatedCard = coffeeList.querySelector(`[data-id="${coffee.id}"]`);
-                  if (updatedCard) updatedCard.classList.add('expanded');
+              const primaryMetrics = document.createElement('div');
+              primaryMetrics.className = 'brew-primary-metrics';
+
+              const grindChip = document.createElement('span');
+              grindChip.className = 'grind-chip';
+              grindChip.textContent = brew.grind;
+
+              const doseYieldSpan = document.createElement('span');
+              doseYieldSpan.textContent = `${brew.dose}g → ${brew.yield}g`;
+
+              const timeValSpan = document.createElement('span');
+              timeValSpan.textContent = displayTime;
+
+              primaryMetrics.appendChild(grindChip);
+              primaryMetrics.appendChild(doseYieldSpan);
+              primaryMetrics.appendChild(makeDivider());
+              primaryMetrics.appendChild(timeValSpan);
+
+              const secondaryMetrics = document.createElement('div');
+              secondaryMetrics.className = 'brew-secondary-metrics';
+              const secParts = [];
+              if (brew.temp) secParts.push(brew.temp);
+              if (ratioStr) secParts.push(`1:${ratioStr}`);
+              secondaryMetrics.textContent = secParts.join(' · ');
+
+              numbersRow.appendChild(primaryMetrics);
+              numbersRow.appendChild(secondaryMetrics);
+              brewEl.appendChild(numbersRow);
+
+              // Row 3: Structured notes with plain bold primary labels
+              if (parsedEsp.espressoNotes || parsedEsp.mainNotes) {
+                const notesStack = document.createElement('div');
+                notesStack.className = 'brew-notes-stack';
+
+                if (parsedEsp.espressoNotes) {
+                  const sipEl = document.createElement('div');
+                  sipEl.className = 'brew-note-line';
+                  const lbl = document.createElement('span');
+                  lbl.className = 'note-label';
+                  lbl.textContent = 'Espresso:';
+                  sipEl.appendChild(lbl);
+                  sipEl.appendChild(document.createTextNode(parsedEsp.espressoNotes));
+                  notesStack.appendChild(sipEl);
                 }
-              });
+
+                if (parsedEsp.mainNotes) {
+                  const mainEl = document.createElement('div');
+                  mainEl.className = parsedEsp.espressoNotes ? 'brew-note-line' : 'brew-note-line plain-note';
+                  if (parsedEsp.espressoNotes) {
+                    const lbl = document.createElement('span');
+                    lbl.className = 'note-label';
+                    lbl.textContent = parsedEsp.drinkStyle === 'iced_latte' ? 'Iced Latte:' : 'Latte:';
+                    mainEl.appendChild(lbl);
+                  }
+                  mainEl.appendChild(document.createTextNode(parsedEsp.mainNotes));
+                  notesStack.appendChild(mainEl);
+                }
+
+                brewEl.appendChild(notesStack);
+              }
+
+              // Row 4: Quiet right-aligned actions
+              const actionsRow = document.createElement('div');
+              actionsRow.className = 'brew-actions-row';
 
               const editBrewBtn = document.createElement('button');
+              editBrewBtn.type = 'button';
               editBrewBtn.className = 'target-btn';
               editBrewBtn.textContent = 'Edit';
               editBrewBtn.addEventListener('click', (e) => {
@@ -1706,13 +2805,58 @@
                 openEditBrewModal(coffee.id, brew);
               });
 
-              actionsDiv.appendChild(editBrewBtn);
-              actionsDiv.appendChild(targetBtn);
-              actionsDiv.appendChild(delBrewBtn);
+              const targetBtn = document.createElement('button');
+              targetBtn.type = 'button';
+              targetBtn.className = 'target-btn';
+              targetBtn.textContent = 'Set Target';
+              targetBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const ratioPart = ratioStr ? ` (1:${ratioStr})` : '';
+                const dTxt = method === 'espresso'
+                  ? formatDrinkBadgeText(parsedEsp.drinkStyle, parsedEsp.milkGrams) : '';
+                const drinkPart = dTxt ? `, ${dTxt}` : '';
+                const noteLines = [];
+                if (parsedEsp.espressoNotes) noteLines.push(`Espresso: ${parsedEsp.espressoNotes}`);
+                if (parsedEsp.mainNotes) {
+                  const mPrefix = parsedEsp.espressoNotes
+                    ? (parsedEsp.drinkStyle === 'iced_latte' ? 'Iced Latte: ' : 'Latte: ')
+                    : '';
+                  noteLines.push(`${mPrefix}${parsedEsp.mainNotes}`);
+                }
+                const headStr = `${brew.grind}, ${brew.dose}g → ${brew.yield}g${ratioPart}, ${displayTime}, ${brew.temp || '90°C'}${drinkPart}`;
+                const recipeStr = noteLines.length > 0 ? `${headStr}\n${noteLines.join('\n')}` : headStr;
+                const curr = getTargetRecipes(coffee);
+                if (method === 'pourover') setTargetRecipes(coffee, curr.espresso, recipeStr);
+                else setTargetRecipes(coffee, recipeStr, curr.pourover);
+                saveData();
+                expandedCardIds.add(coffee.id);
+                renderList();
+                showToast(`Pinned ${method === 'pourover' ? 'Pour-Over' : 'Espresso'} target recipe`);
+              });
 
-              brewFooter.appendChild(timeSpan);
-              brewFooter.appendChild(actionsDiv);
-              brewEl.appendChild(brewFooter);
+              const delBrewBtn = document.createElement('button');
+              delBrewBtn.type = 'button';
+              delBrewBtn.className = 'delete-btn';
+              delBrewBtn.textContent = 'Delete';
+              delBrewBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                showConfirm(
+                  'Delete Brew Entry',
+                  `Delete brew (${brew.grind}, ${brew.dose}g → ${brew.yield}g)?`,
+                  () => {
+                    coffee.brews = coffee.brews.filter(b => b.id !== brew.id);
+                    saveData();
+                    renderList();
+                    showToast('Deleted brew entry');
+                  },
+                  'Delete'
+                );
+              });
+
+              actionsRow.appendChild(editBrewBtn);
+              actionsRow.appendChild(targetBtn);
+              actionsRow.appendChild(delBrewBtn);
+              brewEl.appendChild(actionsRow);
 
               timeline.appendChild(brewEl);
             });
@@ -1725,223 +2869,235 @@
         });
       }
 
-      function openModal(el) { el.classList.add('open'); }
-      function closeModal(el) { el.classList.remove('open'); }
+      // --- Modal Wiring ---
 
-      document.querySelectorAll('.close-btn').forEach(btn => {
+      document.querySelectorAll('[data-close]').forEach(btn => {
         btn.addEventListener('click', () => {
-          closeModal(document.getElementById(btn.dataset.close));
+          const m = document.getElementById(btn.dataset.close);
+          if (m) closeModal(m);
         });
       });
 
-      [addCoffeeModal, addBrewModal, editBrewModal, editCoffeeModal, storageModal].forEach(m => {
-        m.addEventListener('click', (e) => { if (e.target === m) closeModal(m); });
-      });
-
-      // Rating Filter Pill Chips
-      chipBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          chipBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          activeRatingFilter = btn.dataset.rating;
-          renderList();
+      document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) closeModal(overlay);
         });
       });
 
-      // Photo Upload Handlers
-      coffeePhotoInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        compressImage(file, 400, 0.75, (compressedDataUrl) => {
-          tempUploadedPhoto = compressedDataUrl;
-          addPhotoPreview.src = tempUploadedPhoto;
+      document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+        confirmCallback = null;
+        closeModal(confirmModal);
+      });
+
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        const cb = confirmCallback;
+        confirmCallback = null;
+        closeModal(confirmModal);
+        if (cb) cb();
+      });
+
+      // Drink pills wiring (Add & Edit)
+      ['add', 'edit'].forEach(prefix => {
+        const wrap = document.getElementById(prefix === 'add' ? 'addDrinkPills' : 'editDrinkPills');
+        const hidden = document.getElementById(prefix === 'add' ? 'addDrinkStyle' : 'editDrinkStyle');
+        const milkInput = document.getElementById(prefix === 'add' ? 'addMilkGrams' : 'editMilkGrams');
+        wrap.querySelectorAll('.drink-pill-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            hidden.value = btn.dataset.drink;
+            if ((btn.dataset.drink === 'hot_latte' || btn.dataset.drink === 'iced_latte') && !milkInput.value) {
+              milkInput.value = '160';
+            }
+            if (prefix === 'add') addFormDirty = true;
+            else editFormDirty = true;
+            syncDrinkAndNotesUI(prefix);
+          });
         });
       });
 
-      editCoffeePhotoInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        compressImage(file, 400, 0.75, (compressedDataUrl) => {
-          tempEditUploadedPhoto = compressedDataUrl;
-          editPhotoPreview.src = tempEditUploadedPhoto;
-        });
+      // AI First Try button
+      document.getElementById('addAiGuessBtn').addEventListener('click', async () => {
+        if (!activeLogCoffee) return;
+        const btn = document.getElementById('addAiGuessBtn');
+        const method = document.getElementById('addBrewMethod').value;
+        const origLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '✨ Thinking...';
+
+        let guess;
+        try {
+          guess = await requestAiFirstTry(activeLogCoffee, method);
+        } catch (err) {
+          guess = generateLocalFirstTryGuess(activeLogCoffee, method);
+          guess.sourceLabel = '✨ Local Estimate (Gemini Unavailable)';
+          showToast(`Gemini fallback: ${err.message}`);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origLabel;
+        }
+
+        populateGrindOptions(grindSettingSelect, guess.grind);
+        grindSettingSelect.value = guess.grind;
+        document.getElementById('doseVal').value = guess.dose;
+        document.getElementById('yieldVal').value = guess.yield;
+        document.getElementById('timeTakenInput').value = guess.time;
+        document.getElementById('tempInput').value = guess.temp;
+        if (method === 'espresso') {
+          document.getElementById('addDrinkStyle').value = guess.drinkStyle || 'hot_latte';
+          document.getElementById('addMilkGrams').value = guess.milkGrams || '';
+        }
+        addFormDirty = true;
+        syncDrinkAndNotesUI('add');
+        updateLiveHelpers('add');
+
+        document.getElementById('addAiRationaleTitle').textContent = guess.sourceLabel || '✨ AI Suggested Starting Point';
+        document.getElementById('addAiRationaleText').textContent = guess.rationale;
+        document.getElementById('addAiRationale').classList.add('visible');
+        document.getElementById('addPrefillBannerText').textContent = 'Applied AI first-try recipe';
       });
 
-      // Add Coffee Form
-      openAddCoffeeBtn.addEventListener('click', () => {
-        addCoffeeForm.reset();
-        tempUploadedPhoto = null;
-        addPhotoPreview.src = DEFAULT_DRAWING_SVG;
-        document.getElementById('coffeeRoast').value = 'Unknown';
-        openModal(addCoffeeModal);
-      });
-
-      addCoffeeForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const nameVal = document.getElementById('coffeeName').value.trim();
-        const ratingVal = parseFloat(document.getElementById('coffeeRating').value);
-        const roastVal = document.getElementById('coffeeRoast').value;
-        const recipeVal = document.getElementById('coffeeFinalRecipe').value.trim();
-
-        if (!nameVal) return;
-
-        const newCoffee = {
-          id: 'c_' + Date.now(),
-          name: nameVal,
-          rating: isNaN(ratingVal) ? null : ratingVal,
-          roastLevel: roastVal || 'Unknown',
-          photo: tempUploadedPhoto || null,
-          finalRecipe: recipeVal,
-          brews: []
-        };
-
-        coffeeData.unshift(newCoffee);
-        saveData();
-        closeModal(addCoffeeModal);
-        renderList();
-      });
-
-      // Edit Coffee Form
-      function openEditCoffeeModal(coffee) {
-        document.getElementById('editCoffeeId').value = coffee.id;
-        document.getElementById('editCoffeeName').value = coffee.name;
-        document.getElementById('editCoffeeRating').value = coffee.rating || '';
-        document.getElementById('editCoffeeRoast').value = coffee.roastLevel || 'Unknown';
-        document.getElementById('editCoffeeFinalRecipe').value = coffee.finalRecipe || '';
-        
-        tempEditUploadedPhoto = coffee.photo || null;
-        editPhotoPreview.src = coffee.photo ? coffee.photo : DEFAULT_DRAWING_SVG;
-        editCoffeePhotoInput.value = '';
-        
-        openModal(editCoffeeModal);
-      }
-
-      editCoffeeForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const coffeeId = document.getElementById('editCoffeeId').value;
-        const nameVal = document.getElementById('editCoffeeName').value.trim();
-        const ratingVal = parseFloat(document.getElementById('editCoffeeRating').value);
-        const roastVal = document.getElementById('editCoffeeRoast').value;
-        const recipeVal = document.getElementById('editCoffeeFinalRecipe').value.trim();
-
-        const coffee = coffeeData.find(c => c.id === coffeeId);
-        if (!coffee) return;
-
-        coffee.name = nameVal || coffee.name;
-        coffee.rating = isNaN(ratingVal) ? null : ratingVal;
-        coffee.roastLevel = roastVal || 'Unknown';
-        coffee.photo = tempEditUploadedPhoto;
-        coffee.finalRecipe = recipeVal;
-
-        saveData();
-        closeModal(editCoffeeModal);
-        renderList();
-
-        const updatedCard = coffeeList.querySelector(`[data-id="${coffee.id}"]`);
-        if (updatedCard) updatedCard.classList.add('expanded');
-      });
-
-      // Open Add Brew Modal
-      function openLogBrewModal(coffeeId, coffeeName) {
-        addBrewForm.reset();
-        document.getElementById('targetCoffeeId').value = coffeeId;
-        document.getElementById('targetCoffeeNameDisplay').value = coffeeName;
-        
-        document.getElementById('doseVal').value = 18;
-        document.getElementById('yieldVal').value = 36;
-        document.getElementById('tempInput').value = 90;
-        
+      // Log Brew Modal
+      function openLogBrewModal(coffee, forcedMethod) {
+        activeLogCoffee = coffee;
+        addFormDirty = false;
+        document.getElementById('targetCoffeeId').value = coffee.id;
+        document.getElementById('addBrewModalTitle').textContent = `Log Brew · ${coffee.name}`;
+        const defaultMethod = forcedMethod || (coffee.brews.length > 0 ? inferBrewMethod(coffee.brews[0]) : 'espresso');
+        setSegmentedMethod('add', defaultMethod);
+        applyPrefillForMethod(coffee, defaultMethod);
         openModal(addBrewModal);
       }
+
+      ['grindSettingSelect', 'doseVal', 'yieldVal', 'timeTakenInput', 'tempInput', 'addMilkGrams'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          addFormDirty = true;
+          updateLiveHelpers('add');
+        });
+      });
+
+      document.getElementById('addMethodEspBtn').addEventListener('click', () => {
+        setSegmentedMethod('add', 'espresso');
+        if (!addFormDirty && activeLogCoffee) applyPrefillForMethod(activeLogCoffee, 'espresso');
+      });
+
+      document.getElementById('addMethodPoBtn').addEventListener('click', () => {
+        setSegmentedMethod('add', 'pourover');
+        if (!addFormDirty && activeLogCoffee) applyPrefillForMethod(activeLogCoffee, 'pourover');
+      });
 
       addBrewForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const coffeeId = document.getElementById('targetCoffeeId').value;
+        const method = document.getElementById('addBrewMethod').value;
         const grind = grindSettingSelect.value;
         const rawTime = document.getElementById('timeTakenInput').value.trim();
         const rawTemp = document.getElementById('tempInput').value.trim();
         const dose = parseFloat(document.getElementById('doseVal').value);
         const yieldOut = parseFloat(document.getElementById('yieldVal').value);
+        const drinkStyle = method === 'espresso' ? document.getElementById('addDrinkStyle').value : '';
+        const rawMilk = parseFloat(document.getElementById('addMilkGrams').value);
+        const milkGrams = (method === 'espresso' && (drinkStyle === 'hot_latte' || drinkStyle === 'iced_latte') && !isNaN(rawMilk) && rawMilk > 0)
+          ? Math.round(rawMilk) : null;
+        const espressoNotes = (method === 'espresso' && (drinkStyle === 'hot_latte' || drinkStyle === 'iced_latte'))
+          ? document.getElementById('addEspSipNotes').value.trim() : '';
         const comments = document.getElementById('brewComments').value.trim();
 
         if (isNaN(dose) || isNaN(yieldOut) || dose <= 0 || yieldOut <= 0) {
-          alert('Please enter valid numbers for Dose and Yield.');
+          showToast('Please enter valid numbers for Dose and Yield.');
           return;
         }
 
         const coffee = coffeeData.find(c => c.id === coffeeId);
         if (!coffee) return;
 
-        let formattedTime = rawTime;
-        if (rawTime && !rawTime.endsWith('s')) {
-          formattedTime = `${rawTime}s`;
-        }
-
-        let formattedTemp = rawTemp ? `${rawTemp}°C` : '90°C';
-
-        const ratio = (yieldOut / dose).toFixed(1);
-        const timestamp = new Date().toLocaleString(undefined, {
-          month: 'short',
-          day: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit'
-        });
-
         const newBrew = {
           id: 'b_' + Date.now(),
+          method: method,
           grind: grind || 'N/A',
           dose: dose,
           yield: yieldOut,
-          ratio: ratio,
-          time: formattedTime || 'N/A',
-          temp: formattedTemp,
+          ratio: (yieldOut / dose).toFixed(1),
+          time: normalizeTimeForStorage(rawTime),
+          temp: rawTemp ? `${rawTemp}°C` : '92°C',
           comments: comments,
-          timestamp: timestamp
+          timestamp: new Date().toLocaleString(undefined, {
+            month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+          })
         };
+
+        if (method === 'espresso' && drinkStyle) {
+          newBrew.drinkStyle = drinkStyle;
+          if (milkGrams) newBrew.milkGrams = milkGrams;
+          if (espressoNotes) newBrew.espressoNotes = espressoNotes;
+        }
 
         coffee.brews.unshift(newBrew);
         saveData();
+        expandedCardIds.add(coffee.id);
+        cardMethodTabs.set(coffee.id, method);
         closeModal(addBrewModal);
         renderList();
-
-        const updatedCard = coffeeList.querySelector(`[data-id="${coffee.id}"]`);
-        if (updatedCard) updatedCard.classList.add('expanded');
+        showToast(`Logged ${method === 'pourover' ? 'Pour-Over' : 'Espresso'} brew!`);
       });
 
+      // Edit Brew Modal
       function openEditBrewModal(coffeeId, brew) {
+        editFormDirty = false;
+        const method = inferBrewMethod(brew);
+        const parsedEsp = method === 'espresso'
+          ? parseEspressoDetails(brew)
+          : { drinkStyle: '', milkGrams: null, espressoNotes: '', mainNotes: (brew.comments || '').trim() };
+
         document.getElementById('editBrewCoffeeId').value = coffeeId;
         document.getElementById('editBrewId').value = brew.id;
-        
+        populateGrindOptions(editGrindSettingSelect, brew.grind);
         editGrindSettingSelect.value = brew.grind;
-        // time might have 's'
-        let rawTime = brew.time;
-        if (rawTime && rawTime.endsWith('s')) rawTime = rawTime.slice(0, -1);
-        document.getElementById('editTimeTakenInput').value = rawTime !== 'N/A' ? rawTime : '';
-        
-        let rawTemp = brew.temp;
-        if (rawTemp && rawTemp.endsWith('°C')) rawTemp = rawTemp.slice(0, -2);
-        document.getElementById('editTempInput').value = rawTemp;
-        
         document.getElementById('editDoseVal').value = brew.dose;
         document.getElementById('editYieldVal').value = brew.yield;
-        document.getElementById('editBrewComments').value = brew.comments || '';
-        
+        document.getElementById('editTimeTakenInput').value = formatTimeForInput(brew.time, method);
+
+        let rawTemp = brew.temp || '';
+        if (rawTemp.endsWith('°C')) rawTemp = rawTemp.slice(0, -2);
+        document.getElementById('editTempInput').value = rawTemp;
+
+        document.getElementById('editDrinkStyle').value = parsedEsp.drinkStyle || '';
+        document.getElementById('editMilkGrams').value = parsedEsp.milkGrams || '';
+        document.getElementById('editEspSipNotes').value = parsedEsp.espressoNotes || '';
+        document.getElementById('editBrewComments').value = parsedEsp.mainNotes || '';
+
+        setSegmentedMethod('edit', method);
         openModal(editBrewModal);
       }
+
+      ['editDoseVal', 'editYieldVal', 'editTimeTakenInput'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          editFormDirty = true;
+          updateLiveHelpers('edit');
+        });
+      });
+
+      document.getElementById('editMethodEspBtn').addEventListener('click', () => setSegmentedMethod('edit', 'espresso'));
+      document.getElementById('editMethodPoBtn').addEventListener('click', () => setSegmentedMethod('edit', 'pourover'));
 
       editBrewForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const coffeeId = document.getElementById('editBrewCoffeeId').value;
         const brewId = document.getElementById('editBrewId').value;
+        const method = document.getElementById('editBrewMethod').value;
         const grind = editGrindSettingSelect.value;
         const rawTime = document.getElementById('editTimeTakenInput').value.trim();
         const rawTemp = document.getElementById('editTempInput').value.trim();
         const dose = parseFloat(document.getElementById('editDoseVal').value);
         const yieldOut = parseFloat(document.getElementById('editYieldVal').value);
+        const drinkStyle = method === 'espresso' ? document.getElementById('editDrinkStyle').value : '';
+        const rawMilk = parseFloat(document.getElementById('editMilkGrams').value);
+        const milkGrams = (method === 'espresso' && (drinkStyle === 'hot_latte' || drinkStyle === 'iced_latte') && !isNaN(rawMilk) && rawMilk > 0)
+          ? Math.round(rawMilk) : null;
+        const espressoNotes = (method === 'espresso' && (drinkStyle === 'hot_latte' || drinkStyle === 'iced_latte'))
+          ? document.getElementById('editEspSipNotes').value.trim() : '';
         const comments = document.getElementById('editBrewComments').value.trim();
 
         if (isNaN(dose) || isNaN(yieldOut) || dose <= 0 || yieldOut <= 0) {
-          alert('Please enter valid numbers for Dose and Yield.');
+          showToast('Please enter valid numbers for Dose and Yield.');
           return;
         }
 
@@ -1950,37 +3106,151 @@
         const brew = coffee.brews.find(b => b.id === brewId);
         if (!brew) return;
 
-        let formattedTime = rawTime;
-        if (rawTime && !rawTime.endsWith('s')) formattedTime = `${rawTime}s`;
-        let formattedTemp = rawTemp ? `${rawTemp}°C` : '90°C';
-        const ratio = (yieldOut / dose).toFixed(1);
-
+        brew.method = method;
         brew.grind = grind || 'N/A';
         brew.dose = dose;
         brew.yield = yieldOut;
-        brew.ratio = ratio;
-        brew.time = formattedTime || 'N/A';
-        brew.temp = formattedTemp;
+        brew.ratio = (yieldOut / dose).toFixed(1);
+        brew.time = normalizeTimeForStorage(rawTime);
+        brew.temp = rawTemp ? `${rawTemp}°C` : '92°C';
         brew.comments = comments;
 
+        if (method === 'espresso' && drinkStyle) {
+          brew.drinkStyle = drinkStyle;
+          if (milkGrams) brew.milkGrams = milkGrams;
+          else delete brew.milkGrams;
+          if (espressoNotes) brew.espressoNotes = espressoNotes;
+          else delete brew.espressoNotes;
+        } else {
+          delete brew.drinkStyle;
+          delete brew.milkGrams;
+          delete brew.espressoNotes;
+        }
+
         saveData();
+        expandedCardIds.add(coffee.id);
         closeModal(editBrewModal);
         renderList();
-
-        const updatedCard = coffeeList.querySelector(`[data-id="${coffee.id}"]`);
-        if (updatedCard) updatedCard.classList.add('expanded');
+        showToast('Saved brew changes');
       });
 
-      // Search & Sort Handlers
-      searchInput.addEventListener('input', renderList);
-      sortSelect.addEventListener('change', renderList);
+      // Add New Coffee Modal
+      openAddCoffeeBtn.addEventListener('click', () => {
+        addCoffeeForm.reset();
+        currentPhotoBase64 = null;
+        document.getElementById('addPhotoPreview').src = DEFAULT_DRAWING_SVG;
+        openModal(addCoffeeModal);
+      });
 
-      // Export Backup JSON
+      document.getElementById('coffeePhotoInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        compressImage(file, 450, 0.72, (b64) => {
+          currentPhotoBase64 = b64;
+          document.getElementById('addPhotoPreview').src = b64;
+        });
+      });
+
+      addCoffeeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('coffeeName').value.trim();
+        if (!name) return;
+        const ratingVal = document.getElementById('coffeeRating').value;
+        const newCoffee = {
+          id: 'c_' + Date.now(),
+          name: name,
+          rating: ratingVal ? parseFloat(ratingVal) : null,
+          roastLevel: document.getElementById('coffeeRoast').value,
+          photo: currentPhotoBase64,
+          finalRecipe: '',
+          targetRecipes: { espresso: '', pourover: '' },
+          brews: []
+        };
+        coffeeData.unshift(newCoffee);
+        saveData();
+        expandedCardIds.add(newCoffee.id);
+        closeModal(addCoffeeModal);
+        renderList();
+        showToast(`Added "${name}" — tap ✨ AI First Try to dial in!`);
+      });
+
+      // Edit Coffee Modal
+      function openEditCoffeeModal(coffee) {
+        document.getElementById('editCoffeeId').value = coffee.id;
+        document.getElementById('editCoffeeName').value = coffee.name;
+        document.getElementById('editCoffeeRoast').value = coffee.roastLevel || 'Unknown';
+        document.getElementById('editCoffeeRating').value = coffee.rating !== null ? coffee.rating : '';
+        const targets = getTargetRecipes(coffee);
+        document.getElementById('editEspressoTarget').value = targets.espresso;
+        document.getElementById('editPouroverTarget').value = targets.pourover;
+        editingPhotoBase64 = coffee.photo || null;
+        applyPhotoToImg(document.getElementById('editPhotoPreview'), coffee);
+        document.getElementById('editCoffeePhotoInput').value = '';
+        openModal(editCoffeeModal);
+      }
+
+      document.getElementById('editCoffeePhotoInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        compressImage(file, 450, 0.72, (b64) => {
+          editingPhotoBase64 = b64;
+          document.getElementById('editPhotoPreview').src = b64;
+        });
+      });
+
+      editCoffeeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const coffee = coffeeData.find(c => c.id === document.getElementById('editCoffeeId').value);
+        if (!coffee) return;
+        const ratingVal = document.getElementById('editCoffeeRating').value;
+        coffee.name = document.getElementById('editCoffeeName').value.trim();
+        coffee.roastLevel = document.getElementById('editCoffeeRoast').value;
+        coffee.rating = ratingVal ? parseFloat(ratingVal) : null;
+        coffee.photo = editingPhotoBase64;
+        setTargetRecipes(
+          coffee,
+          document.getElementById('editEspressoTarget').value,
+          document.getElementById('editPouroverTarget').value
+        );
+        saveData();
+        closeModal(editCoffeeModal);
+        renderList();
+        showToast('Saved coffee details');
+      });
+
+      // Settings / AI Config / Backup / Sync
+      openStorageModalBtn.addEventListener('click', () => {
+        const aiCfg = getAiConfig() || {};
+        document.getElementById('geminiApiKey').value = aiCfg.apiKey || '';
+        document.getElementById('geminiModelSelect').value = ALLOWED_GEMINI_MODELS.includes(aiCfg.model)
+          ? aiCfg.model : 'gemini-2.5-flash';
+        if (typeof getGhConfig === 'function') {
+          const cfg = getGhConfig() || {};
+          document.getElementById('ghOwner').value = cfg.owner || 'xilintao-cmd';
+          document.getElementById('ghRepo').value = cfg.repo || 'coffee-tracker';
+          document.getElementById('ghBranch').value = cfg.branch || 'main';
+          document.getElementById('ghToken').value = cfg.token || '';
+        }
+        openModal(storageModal);
+      });
+
+      aiConfigForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const apiKey = document.getElementById('geminiApiKey').value.trim();
+        const model = document.getElementById('geminiModelSelect').value;
+        localStorage.setItem(AI_CONFIG_KEY, JSON.stringify({ apiKey, model }));
+        showToast(apiKey ? 'Saved Gemini API key on this device!' : 'Cleared Gemini API key');
+      });
+
+      clearAiKeyBtn.addEventListener('click', () => {
+        localStorage.removeItem(AI_CONFIG_KEY);
+        document.getElementById('geminiApiKey').value = '';
+        showToast('Removed Gemini API key from this device');
+      });
+
       exportBtn.addEventListener('click', () => {
-        const jsonStr = JSON.stringify(coffeeData, null, 2);
-        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify(coffeeData, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
-
         const a = document.createElement('a');
         a.href = url;
         a.download = `coffee_journal_backup_${new Date().toISOString().slice(0, 10)}.json`;
@@ -1988,9 +3258,9 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+        showToast('Exported JSON backup');
       });
 
-      // Import Backup JSON
       importBtn.addEventListener('click', () => {
         importFileInput.click();
       });
@@ -1998,93 +3268,128 @@
       importFileInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
+        showConfirm(
+          'Import Backup JSON',
+          'Importing a backup JSON file will replace the coffee data on this device. Proceed?',
+          () => {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+              try {
+                const imported = JSON.parse(event.target.result);
+                if (Array.isArray(imported)) {
+                  coffeeData = imported;
+                  saveData();
+                  renderList();
+                  closeModal(storageModal);
+                  showToast(`Imported ${imported.length} coffees!`);
+                } else {
+                  showToast('Invalid backup file format.');
+                }
+              } catch (err) {
+                showToast('Error parsing backup JSON file.');
+              }
+            };
+            reader.readAsText(file);
+          },
+          'Import'
+        );
+        importFileInput.value = '';
+      });
 
-        if (!confirm('Importing a backup JSON file will replace your current coffee database. Do you want to proceed?')) {
-          importFileInput.value = '';
-          return;
+      function utf8ToBase64(str) {
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+
+      function base64ToUtf8(str) {
+        return decodeURIComponent(escape(atob(str)));
+      }
+
+      function getGhConfig() {
+        try {
+          const raw = localStorage.getItem(GH_CONFIG_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
         }
+      }
 
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          try {
-            const imported = JSON.parse(event.target.result);
-            if (Array.isArray(imported)) {
-              coffeeData = parsed;
-              saveData();
-              renderList();
-              alert('Successfully imported coffee data!');
-            } else {
-              alert('Invalid backup file format.');
-            }
-          } catch (err) {
-            alert('Error parsing backup file.');
-          }
-        };
-        reader.readAsText(file);
-      });
+      function getLastGhSha() {
+        return localStorage.getItem(GH_LAST_SHA_KEY) || '';
+      }
 
-      /**
-       * GitHub REST API Auto Sync Integration
-       */
-      openStorageModalBtn.addEventListener('click', () => {
-        const cfg = getGhConfig() || {};
-        document.getElementById('ghOwner').value = cfg.owner || 'xilintao-cmd';
-        document.getElementById('ghRepo').value = cfg.repo || 'coffee-tracker';
-        document.getElementById('ghBranch').value = cfg.branch || 'main';
-        document.getElementById('ghToken').value = cfg.token || '';
-        openModal(storageModal);
-      });
+      function setLastGhSha(sha) {
+        if (sha) localStorage.setItem(GH_LAST_SHA_KEY, sha);
+      }
 
       quickSyncBtn.addEventListener('click', () => {
         const cfg = getGhConfig();
         if (!cfg || !cfg.token || !cfg.owner || !cfg.repo) {
           openStorageModalBtn.click();
         } else {
-          pushGithubBtn.click();
+          performGithubPush(false);
         }
       });
 
       githubForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        // TODO(security): Static GitHub Pages PWA stores user's fine-grained PAT in device localStorage
+        // because there is no server-side BFF. Token is only sent via Authorization: Bearer header.
         const cfg = {
           owner: document.getElementById('ghOwner').value.trim(),
           repo: document.getElementById('ghRepo').value.trim(),
-          branch: document.getElementById('ghBranch').value.trim(),
+          branch: document.getElementById('ghBranch').value.trim() || 'main',
           token: document.getElementById('ghToken').value.trim()
         };
         localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
-        alert('GitHub API Settings Saved!');
+        showToast('GitHub Sync settings saved on this device');
       });
 
-      // Push to GitHub API
-      pushGithubBtn.addEventListener('click', async () => {
+      async function performGithubPush(forceOverwrite) {
         const cfg = getGhConfig();
         if (!cfg || !cfg.token || !cfg.owner || !cfg.repo) {
-          alert('Please enter your Repo Name and GitHub Personal Access Token (PAT) first.');
+          showToast('Please enter your GitHub Repo & Token in Settings first.');
           openStorageModalBtn.click();
           return;
         }
 
         const path = 'coffees.json';
-        const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`;
+        const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
+        const branch = cfg.branch || 'main';
         const contentStr = JSON.stringify(coffeeData, null, 2);
         const base64Content = utf8ToBase64(contentStr);
 
+        quickSyncBtn.disabled = true;
+        pushGithubBtn.disabled = true;
+        showToast('Checking GitHub before pushing...');
+
         try {
           let currentSha = null;
-          const getRes = await fetch(`${url}?ref=${cfg.branch}`, {
+          const getRes = await fetch(`${url}?ref=${encodeURIComponent(branch)}`, {
             headers: { 'Authorization': `Bearer ${cfg.token}` }
           });
 
           if (getRes.ok) {
-            const data = await getRes.json();
-            currentSha = data.sha;
+            const remoteData = await getRes.json();
+            currentSha = remoteData.sha;
+          }
+
+          const lastKnownSha = getLastGhSha();
+          if (!forceOverwrite && lastKnownSha && currentSha && currentSha !== lastKnownSha) {
+            quickSyncBtn.disabled = false;
+            pushGithubBtn.disabled = false;
+            showConfirm(
+              'GitHub Has Newer Changes',
+              'coffees.json on GitHub was updated since this device last synced. Cancel and tap "Pull from GitHub" to avoid overwriting another device, or confirm to overwrite GitHub with this device.',
+              () => { performGithubPush(true); },
+              'Force Push'
+            );
+            return;
           }
 
           const payload = {
             message: 'Update coffee journal database via Web App',
             content: base64Content,
-            branch: cfg.branch
+            branch: branch
           };
           if (currentSha) payload.sha = currentSha;
 
@@ -2098,57 +3403,81 @@
           });
 
           if (putRes.ok) {
-            alert('✅ Successfully committed and pushed coffees.json to GitHub!');
+            const putData = await putRes.json();
+            if (putData && putData.content && putData.content.sha) {
+              setLastGhSha(putData.content.sha);
+            }
+            showToast('Synced coffees.json to GitHub!');
           } else {
-            const errData = await putRes.json();
-            alert(`GitHub Push Failed: ${errData.message || putRes.statusText}`);
+            const errData = await putRes.json().catch(() => ({}));
+            showToast(`GitHub Push failed: ${errData.message || putRes.statusText}`);
           }
         } catch (err) {
-          alert(`Network error committing to GitHub: ${err.message}`);
+          showToast(`Network error pushing to GitHub: ${err.message}`);
+        } finally {
+          quickSyncBtn.disabled = false;
+          pushGithubBtn.disabled = false;
         }
-      });
+      }
 
-      // Pull from GitHub API
-      pullGithubBtn.addEventListener('click', async () => {
+      pushGithubBtn.addEventListener('click', () => performGithubPush(false));
+
+      pullGithubBtn.addEventListener('click', () => {
         const cfg = getGhConfig();
         if (!cfg || !cfg.owner || !cfg.repo) {
-          alert('Please configure your GitHub repository details first.');
+          showToast('Please configure your GitHub repo details first.');
           openStorageModalBtn.click();
           return;
         }
-
-        if (!confirm('Pulling latest data from GitHub will update your local database. Proceed?')) return;
-
-        const path = 'coffees.json';
-        const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}?ref=${cfg.branch}`;
-        
-        try {
-          const headers = {};
-          if (cfg.token) headers['Authorization'] = `Bearer ${cfg.token}`;
-
-          const res = await fetch(url, { headers });
-          if (!res.ok) {
-            alert('Failed to pull coffees.json from GitHub.');
-            return;
-          }
-
-          const fileData = await res.json();
-          const jsonText = base64ToUtf8(fileData.content);
-          const parsed = JSON.parse(jsonText);
-
-          if (Array.isArray(parsed)) {
-            coffeeData = parsed;
-            saveData();
-            renderList();
-            alert('📥 Successfully pulled and updated coffee journal from GitHub!');
-          }
-        } catch (err) {
-          alert(`Error pulling from GitHub: ${err.message}`);
-        }
+        showConfirm(
+          'Pull Latest from GitHub',
+          'Replace your local data on this device with the latest coffees.json from GitHub?',
+          async () => {
+            const branch = cfg.branch || 'main';
+            const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/coffees.json?ref=${encodeURIComponent(branch)}`;
+            try {
+              const headers = {};
+              if (cfg.token) headers['Authorization'] = `Bearer ${cfg.token}`;
+              const res = await fetch(url, { headers });
+              if (!res.ok) {
+                showToast('Failed to pull coffees.json from GitHub.');
+                return;
+              }
+              const fileData = await res.json();
+              const parsed = JSON.parse(base64ToUtf8(fileData.content));
+              if (Array.isArray(parsed)) {
+                coffeeData = parsed;
+                if (fileData.sha) setLastGhSha(fileData.sha);
+                saveData();
+                renderList();
+                closeModal(storageModal);
+                showToast(`Pulled ${parsed.length} coffees from GitHub!`);
+              } else {
+                showToast('Unexpected coffees.json format on GitHub.');
+              }
+            } catch (err) {
+              showToast(`Error pulling from GitHub: ${err.message}`);
+            }
+          },
+          'Pull Latest'
+        );
       });
 
-      // Init
-      populateGrindOptions();
+      // Search, Filter & Sort
+      searchInput.addEventListener('input', renderList);
+      sortSelect.addEventListener('change', renderList);
+      ratingChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          ratingChips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          activeRatingFilter = chip.dataset.rating;
+          renderList();
+        });
+      });
+
+
+
+      // Init Live App
       loadData().then(data => {
         coffeeData = data;
         renderList();
