@@ -1499,11 +1499,17 @@
             <input type="password" id="geminiApiKey" placeholder="AIza..." autocomplete="off">
           </div>
           <div class="form-group">
-            <label for="geminiModelSelect">Model</label>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <label for="geminiModelSelect">Model</label>
+              <button type="button" id="refreshGeminiModelsBtn" class="target-btn" style="font-size:0.72rem;">↻ Fetch Live Models</button>
+            </div>
             <select id="geminiModelSelect">
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended · Vision)</option>
-              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Fastest)</option>
-              <option value="gemini-2.5-pro">gemini-2.5-pro (Highest Reasoning)</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash (Recommended · Free Tier)</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen (Gemini 4 · Fast)</option>
+              <option value="gemini-4-neon">gemini-4-neon (Gemini 4 · Frontier)</option>
+              <option value="gemini-4-carbon">gemini-4-carbon (Gemini 4 · Strongest)</option>
+              <option value="gemini-4-argon">gemini-4-argon (Gemini 4 · Reasoning)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Free Tier · Fastest)</option>
             </select>
           </div>
           <div style="display:flex;gap:8px;">
@@ -1554,7 +1560,7 @@
         </div>
       </div>
 
-      <div class="settings-version">Coffee Journal · v2.0</div>
+      <div class="settings-version">Coffee Journal · v2.1</div>
     </div>
   </div>
 
@@ -1581,7 +1587,56 @@
       const GH_CONFIG_KEY = 'coffee_journal_github_config_v1';
       const GH_LAST_SHA_KEY = 'coffee_journal_last_sha_v1';
       const AI_CONFIG_KEY = 'coffee_journal_ai_config_v1';
-      const ALLOWED_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro'];
+      const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash';
+      const DEFAULT_GEMINI_MODELS = [
+        { id: 'gemini-3.8-flash', label: 'gemini-3.8-flash (Recommended · Free Tier)' },
+        { id: 'gemini-4-hydrogen', label: 'gemini-4-hydrogen (Gemini 4 · Fast)' },
+        { id: 'gemini-4-neon', label: 'gemini-4-neon (Gemini 4 · Frontier)' },
+        { id: 'gemini-4-carbon', label: 'gemini-4-carbon (Gemini 4 · Strongest)' },
+        { id: 'gemini-4-argon', label: 'gemini-4-argon (Gemini 4 · Reasoning)' },
+        { id: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite (Free Tier · Fastest)' }
+      ];
+
+      function isValidGeminiModelId(id) {
+        return typeof id === 'string' && /^[a-zA-Z0-9._-]{3,80}$/.test(id) && !id.includes('..');
+      }
+
+      function resolveSafeGeminiModel(rawModel) {
+        if (!isValidGeminiModelId(rawModel) || /^gemini-2\.5/i.test(rawModel)) {
+          return DEFAULT_GEMINI_MODEL;
+        }
+        return rawModel;
+      }
+
+      function populateGeminiModelSelect(cachedModels, selectedModel) {
+        const sel = document.getElementById('geminiModelSelect');
+        if (!sel) return;
+        const seen = new Set();
+        const items = [];
+        const addItem = (id, label) => {
+          if (!isValidGeminiModelId(id) || seen.has(id)) return;
+          seen.add(id);
+          items.push({ id, label: label || id });
+        };
+        if (Array.isArray(cachedModels) && cachedModels.length > 0) {
+          cachedModels.forEach(m => {
+            if (typeof m === 'string') addItem(m, m);
+            else if (m && m.id) addItem(m.id, m.label || m.id);
+          });
+        }
+        DEFAULT_GEMINI_MODELS.forEach(m => addItem(m.id, m.label));
+        if (selectedModel && isValidGeminiModelId(selectedModel) && !seen.has(selectedModel)) {
+          items.unshift({ id: selectedModel, label: selectedModel });
+        }
+        sel.replaceChildren();
+        items.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.id;
+          opt.textContent = item.label;
+          sel.appendChild(opt);
+        });
+        sel.value = seen.has(selectedModel) ? selectedModel : DEFAULT_GEMINI_MODEL;
+      }
 
       const DEFAULT_DRAWING_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
@@ -2065,7 +2120,7 @@
           return local;
         }
 
-        const model = ALLOWED_GEMINI_MODELS.includes(cfg.model) ? cfg.model : 'gemini-2.5-flash';
+        const model = resolveSafeGeminiModel(cfg.model);
         const historySummary = coffeeData
           .filter(c => c.id !== coffee.id && Array.isArray(c.brews) && c.brews.length > 0)
           .slice(0, 12)
@@ -3222,8 +3277,7 @@
       openStorageModalBtn.addEventListener('click', () => {
         const aiCfg = getAiConfig() || {};
         document.getElementById('geminiApiKey').value = aiCfg.apiKey || '';
-        document.getElementById('geminiModelSelect').value = ALLOWED_GEMINI_MODELS.includes(aiCfg.model)
-          ? aiCfg.model : 'gemini-2.5-flash';
+        populateGeminiModelSelect(aiCfg.cachedModels, resolveSafeGeminiModel(aiCfg.model));
         if (typeof getGhConfig === 'function') {
           const cfg = getGhConfig() || {};
           document.getElementById('ghOwner').value = cfg.owner || 'xilintao-cmd';
@@ -3234,12 +3288,94 @@
         openModal(storageModal);
       });
 
-      aiConfigForm.addEventListener('submit', (e) => {
+      async function fetchLiveGeminiModels(apiKey, silent) {
+        if (!apiKey) {
+          if (!silent) showToast('Paste your Gemini API key first, then tap Fetch Live Models.');
+          return null;
+        }
+        const btn = document.getElementById('refreshGeminiModelsBtn');
+        const origText = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.textContent = 'Loading...'; }
+        try {
+          const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100', {
+            headers: { 'x-goog-api-key': apiKey }
+          });
+          if (!res.ok) {
+            let msg = `HTTP ${res.status}`;
+            try {
+              const err = await res.json();
+              if (err && err.error && err.error.message) msg = err.error.message;
+            } catch (e) {}
+            throw new Error(msg);
+          }
+          const data = await res.json();
+          const rawModels = Array.isArray(data && data.models) ? data.models : [];
+          const liveModels = rawModels
+            .filter(m =>
+              m && typeof m.name === 'string' &&
+              Array.isArray(m.supportedGenerationMethods) &&
+              m.supportedGenerationMethods.includes('generateContent') &&
+              /^models\/gemini-/i.test(m.name) &&
+              !/embedding|imagen|veo|tts|audio|live|aqa/i.test(m.name)
+            )
+            .map(m => {
+              const id = m.name.replace(/^models\//, '');
+              const disp = m.displayName ? `${id} (${m.displayName})` : id;
+              return { id, label: disp };
+            })
+            .filter(m => isValidGeminiModelId(m.id))
+            .sort((a, b) => b.id.localeCompare(a.id, undefined, { numeric: true }));
+
+          if (liveModels.length === 0) {
+            if (!silent) showToast('No compatible Gemini text/vision models returned for this key.');
+            return null;
+          }
+
+          const currentSel = document.getElementById('geminiModelSelect').value;
+          const preferred = liveModels.some(m => m.id === currentSel)
+            ? currentSel
+            : (liveModels.find(m => /flash/i.test(m.id)) || liveModels[0]).id;
+
+          populateGeminiModelSelect(liveModels, preferred);
+
+          const prev = getAiConfig() || {};
+          localStorage.setItem(AI_CONFIG_KEY, JSON.stringify({
+            apiKey: apiKey,
+            model: preferred,
+            cachedModels: liveModels
+          }));
+          if (!silent) showToast(`Loaded ${liveModels.length} live models for your API key!`);
+          return liveModels;
+        } catch (err) {
+          if (!silent) showToast(`Could not fetch models: ${err.message}`);
+          return null;
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = origText; }
+        }
+      }
+
+      const refreshGeminiModelsBtn = document.getElementById('refreshGeminiModelsBtn');
+      if (refreshGeminiModelsBtn) {
+        refreshGeminiModelsBtn.addEventListener('click', () => {
+          const apiKey = document.getElementById('geminiApiKey').value.trim();
+          fetchLiveGeminiModels(apiKey, false);
+        });
+      }
+
+      aiConfigForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const apiKey = document.getElementById('geminiApiKey').value.trim();
-        const model = document.getElementById('geminiModelSelect').value;
-        localStorage.setItem(AI_CONFIG_KEY, JSON.stringify({ apiKey, model }));
-        showToast(apiKey ? 'Saved Gemini API key on this device!' : 'Cleared Gemini API key');
+        const model = resolveSafeGeminiModel(document.getElementById('geminiModelSelect').value);
+        const prev = getAiConfig() || {};
+        localStorage.setItem(AI_CONFIG_KEY, JSON.stringify({
+          apiKey,
+          model,
+          cachedModels: prev.cachedModels || []
+        }));
+        showToast(apiKey ? `Saved Gemini key (${model})` : 'Cleared Gemini API key');
+        if (apiKey && (!prev.cachedModels || prev.cachedModels.length === 0)) {
+          fetchLiveGeminiModels(apiKey, true);
+        }
       });
 
       clearAiKeyBtn.addEventListener('click', () => {
