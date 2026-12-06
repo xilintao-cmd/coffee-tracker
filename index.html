@@ -2,62 +2,67 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Coffee Journal</title>
-  <!-- Modern Tech Google Font: Space Grotesk + Noto Sans SC for Chinese -->
+  <!-- Warm Editorial Fonts: Space Grotesk + Instrument Serif + Newsreader + JetBrains Mono + Noto Sans SC -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Standalone & PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="CoffeeJournal">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
   <style>
     :root {
-      --bg-color: #faf9f6;
-      --card-bg: #ffffff;
-      --text-primary: #1c1c1e;
-      --text-secondary: #48484a;
-      --text-muted: #8e8e93;
+      --bg-color: #f6f3ec;
+      --card-bg: #fffefb;
+      --text-primary: #26221e;
+      --text-secondary: #564f48;
+      --text-muted: #8b8278;
       --accent-blue: #00a3e0;
       --accent-blue-hover: #0088bc;
       --accent-blue-light: #f0f9fd;
-      --accent-blue-border: rgba(0, 163, 224, 0.28);
+      --accent-blue-border: rgba(0, 163, 224, 0.26);
       --esp-color: #b45309;
       --esp-bg: #fef3c7;
-      --esp-border: rgba(217, 119, 6, 0.30);
+      --esp-border: rgba(217, 119, 6, 0.28);
       --po-color: #0284c7;
       --po-bg: #e0f2fe;
-      --po-border: rgba(2, 132, 199, 0.28);
+      --po-border: rgba(2, 132, 199, 0.26);
       --milk-color: #7c5338;
       --milk-bg: #f6efe9;
       --milk-border: rgba(124, 83, 56, 0.22);
       --ai-color: #6d28d9;
       --ai-bg: #f5f3ff;
       --ai-border: rgba(109, 40, 217, 0.26);
-      --border-color: #e5e5ea;
-      --border-subtle: #f0f0f2;
-      --divider-strong: #d1d1d6;
+      --border-color: #e6dfd4;
+      --border-subtle: #efeae1;
+      --divider-strong: #d5ccc0;
+      --ink-btn-bg: #26221e;
+      --ink-btn-fg: #fffefb;
       --danger-color: #d93829;
       --radius-card: 14px;
       --radius-btn: 8px;
       --font-body: 'Space Grotesk', 'Noto Sans SC', -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Instrument Serif', 'New York', Georgia, serif;
+      --font-card-serif: 'Newsreader', 'New York', 'Iowan Old Style', Georgia, 'Noto Serif SC', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-      --bg-color: #121214;
-      --card-bg: #1c1c1e;
-      --text-primary: #f2f2f7;
-      --text-secondary: #d1d1d6;
-      --text-muted: #98989f;
+      --bg-color: #161412;
+      --card-bg: #201d1a;
+      --text-primary: #f5f0e8;
+      --text-secondary: #cfc6ba;
+      --text-muted: #968d82;
       --accent-blue: #22b8f0;
       --accent-blue-hover: #38c4f7;
       --accent-blue-light: #0f2935;
-      --accent-blue-border: rgba(34, 184, 240, 0.35);
+      --accent-blue-border: rgba(34, 184, 240, 0.34);
       --esp-color: #fbbf24;
       --esp-bg: rgba(217, 119, 6, 0.20);
       --esp-border: rgba(251, 191, 36, 0.32);
@@ -70,9 +75,11 @@
       --ai-color: #c4b5fd;
       --ai-bg: rgba(109, 40, 217, 0.22);
       --ai-border: rgba(196, 181, 253, 0.30);
-      --border-color: #2c2c2e;
-      --border-subtle: #242426;
-      --divider-strong: #3a3a3c;
+      --border-color: #332e28;
+      --border-subtle: #292520;
+      --divider-strong: #463f37;
+      --ink-btn-bg: #f5f0e8;
+      --ink-btn-fg: #161412;
       --danger-color: #ff453a;
     }
     }
@@ -95,12 +102,16 @@
       appearance: textfield;
     }
 
+    html {
+      background-color: var(--bg-color);
+    }
+
     body {
       font-family: var(--font-body);
       background-color: var(--bg-color);
       color: var(--text-primary);
       line-height: 1.5;
-      padding: env(safe-area-inset-top, 20px) 16px env(safe-area-inset-bottom, 28px) 16px;
+      padding: calc(env(safe-area-inset-top, 0px) + 18px) 16px calc(env(safe-area-inset-bottom, 0px) + 28px) 16px;
       display: flex;
       justify-content: center;
       min-height: 100vh;
@@ -144,49 +155,150 @@
       flex-shrink: 0;
     }
 
-    /* Header */
+    /* 1A · Kyoto Monograph Editorial Masthead */
+    .masthead {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 2px;
+    }
+
+    .masthead-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .masthead-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .masthead-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 2px 0;
-      gap: 8px;
+      padding: 0 0 11px 0;
+      border-bottom: 1px solid var(--border-color);
+      gap: 10px;
     }
 
     header h1 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text-primary);
       display: flex;
-      align-items: center;
-      gap: 5px;
+      align-items: baseline;
+      gap: 6px;
+      line-height: 1.05;
+      color: var(--text-primary);
       white-space: nowrap;
       flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    .title-sans {
+      font-size: 1.46rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .title-serif {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.58rem;
+      letter-spacing: -0.01em;
+      color: var(--text-secondary);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 7px;
       flex-shrink: 0;
     }
 
-    .btn-text-nav {
-      background: none;
-      border: none;
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 5px 8px;
-      border-radius: var(--radius-btn);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.15s ease;
+    .action-dock {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 2px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
     }
 
-    .btn-text-nav:hover { background-color: var(--border-subtle); }
+    .dock-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .dock-btn:hover {
+      color: var(--accent-blue);
+      background-color: var(--accent-blue-light);
+    }
+
+    .dock-btn:disabled {
+      opacity: 0.45;
+      cursor: wait;
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 14px;
+      background-color: var(--border-color);
+    }
+
+    .btn-ink {
+      padding: 7px 13px;
+      background-color: var(--ink-btn-bg);
+      color: var(--ink-btn-fg);
+      border: none;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09);
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-ink:active { opacity: 0.85; }
+
+    .btn-ink-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-blue);
+    }
 
     .btn-primary {
       padding: 6px 14px;
@@ -206,56 +318,59 @@
     .btn-primary:active { opacity: 0.85; }
 
     .btn-secondary {
-      padding: 6px 11px;
+      padding: 5px 12px;
       background-color: transparent;
       color: var(--text-primary);
       border: 1px solid var(--border-color);
-      border-radius: 8px;
+      border-radius: 999px;
       font-family: var(--font-body);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-secondary:hover { border-color: var(--text-muted); }
 
-    /* Hero Banner */
-    .hero-drawing-banner {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 2px 0;
-    }
-
-    .cute-hero-svg {
-      width: 100%;
-      height: auto;
-      max-height: 52px;
-      display: block;
-    }
-
-    /* Filter & Sort */
+    /* Filter & Editorial Underline Search */
     .filter-section {
       display: flex;
       flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-editorial {
+      display: flex;
+      align-items: center;
       gap: 9px;
+      padding: 7px 2px 8px 2px;
+      border-bottom: 1px solid var(--border-color);
+      transition: border-color 0.15s ease;
+    }
+
+    .search-editorial:focus-within {
+      border-bottom-color: var(--text-primary);
+    }
+
+    .search-editorial-icon {
+      color: var(--text-muted);
+      display: inline-flex;
+      flex-shrink: 0;
     }
 
     .search-box {
       width: 100%;
-      padding: 10px 15px;
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      background-color: var(--card-bg);
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background-color: transparent;
       color: var(--text-primary);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
       font-family: var(--font-body);
     }
 
-    .search-box:focus { border-color: var(--accent-blue); }
     .search-box::placeholder { color: var(--text-muted); }
 
     .filter-pills-row {
@@ -268,7 +383,7 @@
     .filter-chips-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
@@ -277,11 +392,11 @@
     .filter-chips-group::-webkit-scrollbar { display: none; }
 
     .chip-btn {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
+      background-color: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
       padding: 4px 10px;
-      border-radius: 14px;
+      border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
@@ -290,16 +405,20 @@
       font-family: var(--font-body);
     }
 
+    .chip-btn:hover {
+      color: var(--text-primary);
+    }
+
     .chip-btn.active {
-      background-color: var(--accent-blue);
-      color: #ffffff;
-      border-color: var(--accent-blue);
+      background-color: var(--ink-btn-bg);
+      color: var(--ink-btn-fg);
+      border-color: var(--ink-btn-bg);
     }
 
     .sort-dropdown-custom {
       position: relative;
       flex-shrink: 0;
-      max-width: 108px;
+      max-width: 112px;
     }
 
     .sort-select-custom {
@@ -307,12 +426,13 @@
       -webkit-appearance: none;
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      padding: 4px 18px 4px 8px;
-      border-radius: 14px;
-      font-size: 0.74rem;
+      color: var(--text-secondary);
+      padding: 4px 19px 4px 9px;
+      border-radius: 7px;
+      font-size: 0.69rem;
       font-weight: 600;
-      font-family: var(--font-body);
+      letter-spacing: 0.02em;
+      font-family: var(--font-mono);
       cursor: pointer;
       outline: none;
       width: 100%;
@@ -323,16 +443,16 @@
       right: 7px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       color: var(--text-muted);
       pointer-events: none;
     }
 
-    /* Coffee Cards */
+    /* Cohesive Monograph Coffee Cards */
     .coffee-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .coffee-card {
@@ -340,6 +460,7 @@
       border: 1px solid var(--border-color);
       border-radius: var(--radius-card);
       overflow: hidden;
+      box-shadow: 0 1px 3px rgba(24, 24, 27, 0.03);
     }
 
     .coffee-header {
@@ -352,11 +473,11 @@
     }
 
     .coffee-thumb {
-      width: 68px;
-      height: 68px;
-      border-radius: 12px;
+      width: 64px;
+      height: 64px;
+      border-radius: 11px;
       object-fit: cover;
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-subtle);
       background-color: var(--bg-color);
       flex-shrink: 0;
     }
@@ -364,16 +485,43 @@
     .coffee-info {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       flex: 1;
       min-width: 0;
     }
 
+    .coffee-title-line {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .coffee-name {
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.3;
+      font-family: var(--font-body);
+      font-size: 0.99rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.26;
+      color: var(--text-primary);
       word-break: break-word;
+    }
+
+    .rating-corner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--accent-blue-light);
+      border: 1px solid var(--accent-blue-border);
+      color: var(--accent-blue);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .coffee-meta {
@@ -381,33 +529,37 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       color: var(--text-muted);
-    }
-
-    .rating-stars {
-      color: var(--accent-blue);
-      font-weight: 600;
     }
 
     .roast-badge {
-      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
       font-weight: 600;
-      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
       border: 1px solid var(--border-color);
       padding: 1px 6px;
-      border-radius: 5px;
+      border-radius: 4px;
       background-color: var(--bg-color);
     }
 
     .expand-icon {
-      font-size: 0.75rem;
       color: var(--text-muted);
-      transition: transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, color 0.15s ease;
       flex-shrink: 0;
     }
 
-    .coffee-card.expanded .expand-icon { transform: rotate(180deg); }
+    .coffee-card.expanded .expand-icon {
+      transform: rotate(180deg);
+      color: var(--text-primary);
+    }
 
     .coffee-body {
       display: none;
@@ -550,11 +702,12 @@
     }
 
     .target-header-label {
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-weight: 600;
       color: var(--accent-blue);
       text-transform: uppercase;
-      font-size: 0.69rem;
-      letter-spacing: 0.06em;
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
     }
 
     .target-params-bar {
@@ -633,7 +786,9 @@
     }
 
     .brew-timestamp {
-      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.01em;
       color: var(--text-muted);
       white-space: nowrap;
       flex-shrink: 0;
@@ -653,8 +808,8 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-size: 0.91rem;
+      font-weight: 600;
       color: var(--text-primary);
       letter-spacing: -0.01em;
     }
@@ -663,7 +818,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-primary);
       background-color: var(--bg-color);
@@ -688,7 +844,8 @@
     }
 
     .brew-secondary-metrics {
-      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 500;
       color: var(--text-muted);
       white-space: nowrap;
@@ -1290,36 +1447,46 @@
 </head>
 <body>
   <main class="container">
-    <header>
-      <h1>🩵 Coffee Journal</h1>
-      <div class="header-actions">
-        <button id="quickSyncBtn" class="btn-text-nav" type="button">Sync</button>
-        <button id="openStorageModalBtn" class="btn-text-nav" type="button">Settings</button>
-        <button id="openAddCoffeeBtn" class="btn-primary" type="button">+ New</button>
+    <div class="masthead">
+      <div class="masthead-meta">
+        <span class="masthead-kicker"><span class="masthead-dot"></span>BREW ARCHIVE</span>
+        <span id="mastheadStats">0 BAGS · 0 LOGS</span>
       </div>
-    </header>
-
-    <div class="hero-drawing-banner">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 50" class="cute-hero-svg">
-        <path d="M125 14 Q122 9 118 12 Q115 15 125 22 Q135 15 132 12 Q128 9 125 14 Z" fill="#00a3e0" opacity="0.85"/>
-        <path d="M160 8 Q157 3 153 6 Q150 9 160 16 Q170 9 167 6 Q163 3 160 8 Z" fill="#00a3e0" opacity="0.6"/>
-        <path d="M195 16 Q193 12 189 14 Q187 16 195 22 Q203 16 201 14 Q197 12 195 16 Z" fill="#00a3e0" opacity="0.75"/>
-        <path d="M144 24 L176 24 Q180 24 178 42 Q176 49 160 49 Q144 49 142 42 Z" fill="#ffffff" stroke="#4a4a4d" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M176 29 Q185 29 184 36 Q183 42 175 41" fill="none" stroke="#4a4a4d" stroke-width="2" stroke-linecap="round"/>
-        <path d="M160 32 Q158 29 155 31 Q153 33 160 38 Q167 33 165 31 Q162 29 160 32 Z" fill="#00a3e0"/>
-        <g transform="translate(90, 30) rotate(-25)">
-          <ellipse cx="0" cy="0" rx="5" ry="8" fill="none" stroke="#4a4a4d" stroke-width="1.8"/>
-          <path d="M0 -6 Q-2 0 0 6" fill="none" stroke="#4a4a4d" stroke-width="1.3"/>
-        </g>
-        <g transform="translate(230, 32) rotate(20)">
-          <ellipse cx="0" cy="0" rx="5" ry="8" fill="none" stroke="#4a4a4d" stroke-width="1.8"/>
-          <path d="M0 -6 Q-2 0 0 6" fill="none" stroke="#4a4a4d" stroke-width="1.3"/>
-        </g>
-      </svg>
+      <header>
+        <h1><span class="title-sans">Coffee</span><span class="title-serif">Journal</span></h1>
+        <div class="header-actions">
+          <div class="action-dock">
+            <button id="quickSyncBtn" class="dock-btn" type="button" title="Sync" aria-label="Sync">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                <path d="M16 16h5v5"/>
+              </svg>
+            </button>
+            <span class="dock-divider" aria-hidden="true"></span>
+            <button id="openStorageModalBtn" class="dock-btn" type="button" title="Settings" aria-label="Settings">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </button>
+          </div>
+          <button id="openAddCoffeeBtn" class="btn-ink" type="button"><span class="btn-ink-dot"></span>New</button>
+        </div>
+      </header>
     </div>
 
     <div class="filter-section">
-      <input type="text" id="searchInput" class="search-box" placeholder="Search coffee beans...">
+      <div class="search-editorial">
+        <span class="search-editorial-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
+        <input type="text" id="searchInput" class="search-box" placeholder="Search beans, roasters, origins...">
+      </div>
       <div class="filter-pills-row">
         <div class="filter-chips-group" id="ratingFilterChips">
           <button class="chip-btn active" data-rating="all" type="button">All</button>
@@ -1765,7 +1932,7 @@
         </div>
       </div>
 
-      <div class="settings-version">Coffee Journal · v2.3</div>
+      <div class="settings-version">Coffee Journal · v2.5</div>
     </div>
   </div>
 
@@ -2850,9 +3017,27 @@
         reader.readAsDataURL(file);
       }
 
-      function formatRatingStars(num) {
-        if (!num || isNaN(num)) return 'Unrated';
-        return `★ ${num}/5`;
+      function makeStarSvg(size) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('width', String(size || 14));
+        svg.setAttribute('height', String(size || 14));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'currentColor');
+        svg.setAttribute('aria-hidden', 'true');
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', 'M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z');
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function makeRatingCornerPill(num) {
+        if (!num || isNaN(num)) return null;
+        const pill = document.createElement('span');
+        pill.className = 'rating-corner-pill';
+        pill.appendChild(makeStarSvg(13));
+        pill.appendChild(document.createTextNode(String(num)));
+        return pill;
       }
 
       function makeMethodPill(method, micro) {
@@ -2862,9 +3047,34 @@
         return pill;
       }
 
+      function makeChevronSvg() {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('width', '15');
+        svg.setAttribute('height', '15');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '1.9');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        const poly = document.createElementNS(ns, 'polyline');
+        poly.setAttribute('points', '6 9 12 15 18 9');
+        svg.appendChild(poly);
+        return svg;
+      }
+
       // --- Rendering ---
 
       function renderList() {
+        const mastheadStatsEl = document.getElementById('mastheadStats');
+        if (mastheadStatsEl) {
+          const totalBags = coffeeData.length;
+          const totalLogs = coffeeData.reduce((acc, c) => acc + (Array.isArray(c.brews) ? c.brews.length : 0), 0);
+          mastheadStatsEl.textContent = `${totalBags} ${totalBags === 1 ? 'BAG' : 'BAGS'} · ${totalLogs} ${totalLogs === 1 ? 'LOG' : 'LOGS'}`;
+        }
+
         coffeeList.replaceChildren();
 
         const query = searchInput.value.trim().toLowerCase();
@@ -2923,27 +3133,34 @@
           const infoDiv = document.createElement('div');
           infoDiv.className = 'coffee-info';
 
+          const titleLine = document.createElement('div');
+          titleLine.className = 'coffee-title-line';
+
           const nameEl = document.createElement('div');
           nameEl.className = 'coffee-name';
           nameEl.textContent = coffee.name;
+          titleLine.appendChild(nameEl);
+
+          const ratingPill = makeRatingCornerPill(coffee.rating);
+          if (ratingPill) titleLine.appendChild(ratingPill);
 
           const metaDiv = document.createElement('div');
           metaDiv.className = 'coffee-meta';
 
-          const starsSpan = document.createElement('span');
-          starsSpan.className = 'rating-stars';
-          starsSpan.textContent = formatRatingStars(coffee.rating);
+          if (!ratingPill) {
+            const unratedSpan = document.createElement('span');
+            unratedSpan.textContent = 'Unrated ·';
+            metaDiv.appendChild(unratedSpan);
+          }
 
           const badgeSpan = document.createElement('span');
-          badgeSpan.textContent = `· ${coffee.brews.length} ${coffee.brews.length === 1 ? 'brew' : 'brews'}`;
-
-          metaDiv.appendChild(starsSpan);
+          badgeSpan.textContent = `${coffee.brews.length} ${coffee.brews.length === 1 ? 'brew' : 'brews'}`;
           metaDiv.appendChild(badgeSpan);
 
           if (coffee.roastLevel && coffee.roastLevel !== 'Unknown') {
             const roastSpan = document.createElement('span');
             roastSpan.className = 'roast-badge';
-            roastSpan.textContent = `${coffee.roastLevel} Roast`;
+            roastSpan.textContent = coffee.roastLevel;
             metaDiv.appendChild(roastSpan);
           }
 
@@ -2954,12 +3171,12 @@
             metaDiv.appendChild(makeMethodPill('pourover', true));
           }
 
-          infoDiv.appendChild(nameEl);
+          infoDiv.appendChild(titleLine);
           infoDiv.appendChild(metaDiv);
 
           const expandIcon = document.createElement('span');
           expandIcon.className = 'expand-icon';
-          expandIcon.textContent = '▼';
+          expandIcon.appendChild(makeChevronSvg());
 
           header.appendChild(thumb);
           header.appendChild(infoDiv);
